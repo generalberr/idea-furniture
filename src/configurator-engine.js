@@ -81,6 +81,25 @@ export function prepare(light, dark, cfg) {
     if (u > 0.95 && (i & 7) === 0) fabricL.push(lum[i]);
     if (w > 0.95) woodL.push(lum[i]);
   }
+  // 3. close hairline gaps (seams and creases read as not-fabric in the dark photo)
+  {
+    const gC = canvasOf(W, H);
+    const gX = gC.getContext("2d");
+    const g = gX.createImageData(W, H);
+    for (let i = 0, j = 3; i < n; i += 1, j += 4) g.data[j] = Math.round(up[i] * 255);
+    gX.putImageData(g, 0, 0);
+    const bC = canvasOf(W, H);
+    const bX = bC.getContext("2d");
+    bX.filter = "blur(1.5px)";
+    bX.drawImage(gC, 0, 0);
+    const B = bX.getImageData(0, 0, W, H).data;
+    const fy = cfg.floorY || H;
+    for (let i = 0, j = 3; i < n; i += 1, j += 4) {
+      if (wd[i] > 0.3 || (i / W) >= fy) continue;
+      const fill = clamp((B[j] / 255 - 0.45) / 0.25);
+      if (fill > up[i]) up[i] = fill;
+    }
+  }
   const refF = percentile(fabricL, 0.97);
   const refW = percentile(woodL, 0.9);
 
@@ -89,6 +108,7 @@ export function prepare(light, dark, cfg) {
   const partOut = parts.map(() => mk());
   const [woodC, woodD] = mk();
   const [shadeC, shadeD] = mk();
+  const [allC, allD] = mk();
   for (let i = 0, j = 0; i < n; i += 1, j += 4) {
     let rest = up[i];
     parts.forEach((part, k) => {
@@ -100,6 +120,7 @@ export function prepare(light, dark, cfg) {
     const b = rest;
     bodyD.data[j] = bodyD.data[j + 1] = bodyD.data[j + 2] = 255; bodyD.data[j + 3] = Math.round(b * 255);
     woodD.data[j] = woodD.data[j + 1] = woodD.data[j + 2] = 255; woodD.data[j + 3] = Math.round(wd[i] * 255);
+    allD.data[j + 3] = Math.round(clamp(up[i] + wd[i]) * 255);
     const s = wd[i] > 0.5 ? lum[i] / refW : lum[i] / refF;
     const v = Math.round(clamp(s) * 255);
     shadeD.data[j] = shadeD.data[j + 1] = shadeD.data[j + 2] = v; shadeD.data[j + 3] = 255;
@@ -109,7 +130,8 @@ export function prepare(light, dark, cfg) {
   partOut.forEach(([c, d], k) => { c.getContext("2d").putImageData(d, 0, 0); partMasks[parts[k].key] = c; });
   woodC.getContext("2d").putImageData(woodD, 0, 0);
   shadeC.getContext("2d").putImageData(shadeD, 0, 0);
-  return { W, H, light, body: bodyC, parts: partMasks, wood: woodC, shade: shadeC };
+  allC.getContext("2d").putImageData(allD, 0, 0);
+  return { W, H, light, body: bodyC, parts: partMasks, wood: woodC, shade: shadeC, all: allC };
 }
 
 /** A seamless tile: the image mirrored 2 x 2, scaled so one copy is `size` px wide. */
@@ -151,10 +173,24 @@ export function render(canvas, prep, tiles, opts = {}) {
   canvas.width = prep.W; canvas.height = prep.H;
   const ctx = canvas.getContext("2d");
   ctx.drawImage(prep.light, 0, 0, prep.W, prep.H);
-  if (tiles.body) layer(ctx, prep, prep.body, tiles.body);
+  const layers = [];
+  if (tiles.body) layers.push([prep.body, tiles.body]);
   Object.entries(prep.parts).forEach(([key, mask]) => {
     const t = (tiles.parts && tiles.parts[key]) || tiles.body;
-    if (t) layer(ctx, prep, mask, t);
+    if (t) layers.push([mask, t]);
   });
-  if (tiles.wood) layer(ctx, prep, prep.wood, tiles.wood, opts.woodVeil);
+  if (tiles.wood) layers.push([prep.wood, tiles.wood, opts.woodVeil]);
+  if (!layers.length) return;
+  // The masks of neighbouring parts add up to exactly the upholstery, so instead of
+  // stacking them (which lets the photo show through at shared edges) cut the painted
+  // areas out of the photo and add the layers into the hole.
+  if (tiles.body && tiles.wood) {
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.drawImage(prep.all, 0, 0);
+    ctx.globalCompositeOperation = "lighter";
+    layers.forEach(([mask, tile, veil]) => layer(ctx, prep, mask, tile, veil));
+  } else {
+    layers.forEach(([mask, tile, veil]) => layer(ctx, prep, mask, tile, veil));
+  }
+  ctx.globalCompositeOperation = "source-over";
 }

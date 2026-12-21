@@ -36,7 +36,6 @@ export function useLayer(onClose) {
     // Only the top-most layer answers Escape.
     const onKey = (e) => { if (e.key === "Escape" && openLayers[openLayers.length - 1] === me) onClose(); };
     document.addEventListener("keydown", onKey);
-    const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const el = ref.current;
     if (el) {
@@ -47,7 +46,8 @@ export function useLayer(onClose) {
       const i = openLayers.indexOf(me);
       if (i >= 0) openLayers.splice(i, 1);
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = overflow;
+      // Unlock only when the last open layer has closed, whatever order they close in.
+      if (!openLayers.length) document.body.style.overflow = "";
       if (prev && prev.focus) prev.focus({ preventScroll: true });
     };
   }, [onClose]);

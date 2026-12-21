@@ -17,34 +17,6 @@ const usePlace = () => {
 
 /* ====================================================================== Home */
 
-const SHAPES = [
-  { label: "A sofa for the long wall", w: 260, d: 95, h: 78 },
-  { label: "A dining table for ten", w: 280, d: 105, h: 76 },
-  { label: "A wardrobe, floor to ceiling", w: 180, d: 62, h: 270 },
-  { label: "A bedside that fits the gap", w: 46, d: 40, h: 58 },
-  { label: "A media wall, end to end", w: 340, d: 42, h: 55 },
-];
-
-function ShapeCycle() {
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return undefined;
-    const t = setInterval(() => setI((n) => (n + 1) % SHAPES.length), 3200);
-    return () => clearInterval(t);
-  }, []);
-  const s = SHAPES[i];
-  return (
-    <div className="iso-wrap">
-      <IsoBox w={s.w} d={s.d} h={s.h} label={s.label} />
-      <div className="iso-caption">
-        <strong>{s.label}</strong>
-        <span>{s.w} × {s.d} × {s.h} cm</span>
-      </div>
-    </div>
-  );
-}
-
 const ROOM_PICKS = { "Living Room": "Deep L Corner Sofa", Bedroom: "Walnut Platform Bed", Entryway: "Oak Slim Cabinet" };
 
 export function Home() {
@@ -119,20 +91,6 @@ export function Home() {
               {featured.slice(0, 5).map((p, i) => <ProductCard key={p.id} p={p} eager={i < 2} />)}
             </div>
           )}
-        </div>
-      </section>
-
-      <section className="section section--dark on-dark">
-        <div className="wrap bespoke-band">
-          <div>
-            <h2 className="h1">Can't find it? We'll build it.</h2>
-            <p className="lead">Most of what leaves our workshop was never in a catalogue. Give us the wall, the corner or the awkward gap, and tell us what it has to do. We'll come back with a drawing and a price.</p>
-            <div className="btn-row">
-              <Link className="btn btn--light" to="/bespoke">Start your brief</Link>
-              <Link className="link" to="/workshop">How we work</Link>
-            </div>
-          </div>
-          <ShapeCycle />
         </div>
       </section>
 

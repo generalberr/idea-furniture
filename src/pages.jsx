@@ -3,13 +3,8 @@ import { Link, useLocation, useParams, useSearchParams } from "react-router-dom"
 import { useShop, money, waLink, photoFor, badgeFor, parseDims, requestText } from "./data";
 import { Pic, ProductCard, CardSkeletons, QuoteForm, Lightbox, WhatsAppIcon, useQuote, useTitle } from "./site";
 import { FabricLibrary, FabricPicker, FabricStrip, Swatch, useFabrics, fabricName, TYPE_LABEL } from "./fabrics";
+import { WoodLibrary, WoodPicker, WoodStrip, WoodPhoto, WoodCredits, WOODS, woodName } from "./woods";
 
-const WOODS = [
-  { key: "Walnut", img: "/wood-walnut.jpg", text: "Dark, warm and richly figured. The wood most of our pieces start from." },
-  { key: "Oak", img: "/wood-oak.jpg", text: "Pale gold with a strong, straight grain. Hard-wearing and calm." },
-  { key: "Ash", img: "/wood-ash.jpg", text: "Light and open-grained, with a sweeping cathedral figure." },
-  { key: "Ebonized", img: "/wood-ebonized.jpg", text: "Stained near-black so the grain still reads through the colour." },
-];
 
 // Pieces that are upholstered, so a fabric can be chosen for them.
 const UPHOLSTERY = /sofa|corner|u-shape|linen|boucl|velvet|fabric|upholster|cushion|headboard|leather|chenille|tufted/i;
@@ -135,19 +130,11 @@ export function Home() {
           <div className="section__head">
             <div>
               <h2 className="h2">The wood</h2>
-              <p className="lead">Four finishes cover most of what we make. If you have another timber in mind, ask.</p>
+              <p className="lead">{WOODS.length} solid timbers, from pale ash to near-black wenge, each in seven finishes.</p>
             </div>
-            <Link className="link" to="/materials#wood">More about the wood</Link>
+            <Link className="link" to="/materials#wood">See all the woods</Link>
           </div>
-          <div className="woods">
-            {WOODS.map((w) => (
-              <div className="wood" key={w.key}>
-                <Pic src={w.img} alt={`${w.key} grain`} />
-                <h3>{w.key}</h3>
-                <p>{w.text}</p>
-              </div>
-            ))}
-          </div>
+          <WoodStrip />
         </div>
       </section>
 
@@ -271,10 +258,12 @@ export function Piece() {
   const [copied, setCopied] = useState(false);
   const [fabric, setFabric] = useState(null);
   const [picking, setPicking] = useState(false);
+  const [wood, setWood] = useState(null); // { w, f }
+  const [pickingWood, setPickingWood] = useState(false);
   const { status: fabricStatus, list: fabricList } = useFabrics(false);
   useTitle(p ? p.name : loading ? "" : "Piece not found");
 
-  useEffect(() => { setCi(0); setSize(""); setFabric(null); }, [slug]);
+  useEffect(() => { setCi(0); setSize(""); setFabric(null); setWood(null); }, [slug]);
   useEffect(() => {
     document.body.classList.add("has-buybar");
     return () => document.body.classList.remove("has-buybar");
@@ -289,7 +278,7 @@ export function Piece() {
   const dims = parseDims(p.dims);
   const badge = badgeFor(p.tag);
   const upholstered = UPHOLSTERY.test(`${p.name} ${p.mat} ${p.cat === "Bedroom" ? "" : p.desc}`);
-  const context = { piece: p.name, finish: color.n, size: activeSize, photo, fabric: fabric ? fabricName(fabric) : undefined };
+  const context = { piece: p.name, finish: color.n, size: activeSize, photo, fabric: fabric ? fabricName(fabric) : undefined, wood: wood ? woodName(wood.w, wood.f) : undefined };
   const wa = waLink(settings.whatsapp, requestText({ ...context, kind: "quote" }) + `\n${window.location.href}`);
   const related = products.filter((x) => x.cat === p.cat && x.id !== p.id && photoFor(x)).slice(0, 3);
 
@@ -356,6 +345,25 @@ export function Piece() {
             </div>
           )}
 
+          <div className="option">
+            <span className="option__label">Wood: <span>{wood ? woodName(wood.w, wood.f) : "as shown, or choose another"}</span></span>
+            {wood ? (
+              <div className="fchosen">
+                <WoodPhoto w={wood.w} finish={wood.f.key} />
+                <div>
+                  <b>{wood.w.name}</b>
+                  <span>{wood.f.name}</span>
+                </div>
+                <div className="fchosen__act">
+                  <button className="link" onClick={() => setPickingWood(true)}>Change</button>
+                  <button className="link" onClick={() => setWood(null)}>Remove</button>
+                </div>
+              </div>
+            ) : (
+              <button className="btn btn--ghost btn--block fchoose" onClick={() => setPickingWood(true)}>Choose from {WOODS.length} woods and 7 finishes</button>
+            )}
+          </div>
+
           {upholstered && (
             <div className="option">
               <span className="option__label">Fabric: <span>{fabric ? fabricName(fabric) : "choose any Warde fabric"}</span></span>
@@ -409,6 +417,7 @@ export function Piece() {
         <button className="btn" onClick={() => openQuote(context)}>Request a quote</button>
         {wa && <a className="btn btn--wa" href={wa} target="_blank" rel="noreferrer" aria-label="Ask on WhatsApp"><WhatsAppIcon /></a>}
       </div>
+      {pickingWood && <WoodPicker piece={p.name} selected={wood && wood.w.key} onClose={() => setPickingWood(false)} onPick={(w, f) => { setWood({ w, f }); setPickingWood(false); }} />}
       {picking && <FabricPicker piece={p.name} selected={fabric && fabric.number} onClose={() => setPicking(false)} onPick={(f) => { setFabric(f); setPicking(false); }} />}
       {zoom && photo && <Lightbox src={photo} alt={`${p.name} in ${color.n}`} onClose={() => setZoom(false)} />}
     </div>
@@ -447,14 +456,11 @@ export function Materials() {
           <div className="section__head">
             <div>
               <h2 className="h2">The wood</h2>
-              <p className="lead">We build in solid timber, never chipboard or veneer over board. These four cover most of what we make. If you have another wood in mind, ask.</p>
+              <p className="lead">We build in solid timber, never chipboard. Open a wood to read how it behaves and to preview it in seven finishes, from natural oil to ebonized black.</p>
             </div>
           </div>
-          <div className="woods">
-            {WOODS.map((w) => (
-              <div className="wood" key={w.key}><Pic src={w.img} alt={`${w.key} grain`} /><h3>{w.key}</h3><p>{w.text}</p></div>
-            ))}
-          </div>
+          <WoodLibrary />
+          <WoodCredits />
         </div>
       </section>
 
@@ -521,15 +527,11 @@ export function Workshop() {
           <div className="section__head">
             <div>
               <h2 className="h2">The wood</h2>
-              <p className="lead">We work in solid timber. These are the four finishes we use most.</p>
+              <p className="lead">We work in solid timber: {WOODS.length} woods, each in seven finishes. Here are a few.</p>
             </div>
             <Link className="link" to="/materials">See the wood and fabrics</Link>
           </div>
-          <div className="woods">
-            {WOODS.map((w) => (
-              <div className="wood" key={w.key}><Pic src={w.img} alt={`${w.key} grain`} /><h3>{w.key}</h3><p>{w.text}</p></div>
-            ))}
-          </div>
+          <WoodStrip />
         </div>
       </section>
 

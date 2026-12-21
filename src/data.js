@@ -272,7 +272,7 @@ export async function sendRequest(req) {
     finish: req.finish || null,
     size: req.size || null,
     message: String(req.message || "").trim().slice(0, 4000) || null,
-    details: { ...(req.details || {}), ...(req.fabric ? { fabric: req.fabric } : {}) },
+    details: { ...(req.details || {}), ...(req.wood ? { wood: req.wood } : {}), ...(req.fabric ? { fabric: req.fabric } : {}) },
   };
   try {
     const { error } = await supabase.from("requests").insert(row);
@@ -298,7 +298,10 @@ export function requestText(req) {
     lines.push(`Hello IDEA, I'd like a quote for the ${req.piece}.`);
     if (req.finish) lines.push(`Finish: ${req.finish}`);
     if (req.size) lines.push(`Size: ${req.size}`);
+    if (req.wood) lines.push(`Wood: ${req.wood}`);
     if (req.fabric) lines.push(`Fabric: ${req.fabric}`);
+  } else if (req.wood) {
+    lines.push(`Hello IDEA, I'd like a quote for a piece in ${req.wood.toLowerCase()}.`);
   } else if (req.fabric) {
     lines.push(`Hello IDEA, I'd like to ask about fabric ${req.fabric}.`);
   } else {

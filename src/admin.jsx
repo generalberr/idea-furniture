@@ -212,7 +212,7 @@ function Requests({ requests, requestsOk, reload, selectedId, select, say }) {
                 <button className="row" key={r.id} aria-current={r.id === selectedId} onClick={() => select(r.id)}>
                   <span style={{ minWidth: 0 }}>
                     <b>{r.name}</b>
-                    <p>{r.kind === "bespoke" ? "Bespoke: " : ""}{r.piece || (r.details && (r.details.type || (r.details.fabric && `Fabric ${r.details.fabric}`))) || "General question"} · {when(r.created_at)}</p>
+                    <p>{r.kind === "bespoke" ? "Bespoke: " : ""}{r.piece || (r.details && (r.details.type || r.details.wood || (r.details.fabric && `Fabric ${r.details.fabric}`))) || "General question"} · {when(r.created_at)}</p>
                   </span>
                   <span className={`status status--${r.status.replace(/\s/g, "-")}`}>{r.status}</span>
                 </button>
@@ -232,7 +232,8 @@ function Requests({ requests, requestsOk, reload, selectedId, select, say }) {
               {sel.piece && <><dt>Piece</dt><dd>{sel.piece}</dd></>}
               {d.type && <><dt>Making</dt><dd>{d.type}</dd></>}
               {(sel.size || d.size) && <><dt>Size</dt><dd>{sel.size || d.size}</dd></>}
-              {(sel.finish || d.wood) && <><dt>Finish / wood</dt><dd>{sel.finish || d.wood}</dd></>}
+              {sel.finish && <><dt>Finish</dt><dd>{sel.finish}</dd></>}
+              {d.wood && <><dt>Wood</dt><dd>{d.wood}</dd></>}
               {d.fabric && <><dt>Fabric</dt><dd>{d.fabric}</dd></>}
               {d.budget && <><dt>Budget</dt><dd>{d.budget}</dd></>}
               {sel.phone && <><dt>Phone</dt><dd><a className="link" href={`tel:${sel.phone.replace(/[^\d+]/g, "")}`}>{sel.phone}</a></dd></>}

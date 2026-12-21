@@ -204,17 +204,18 @@ function QuoteSheet({ context, onClose }) {
           </div>
           <button className="close" onClick={onClose} aria-label="Close"><CloseIcon /></button>
         </div>
-        {(context.piece || context.fabric) && (
+        {(context.piece || context.fabric || context.wood) && (
           <div className="sheet__piece">
             <Pic src={context.piece ? context.photo : context.fabricImg} alt="" />
             <div>
-              <b style={{ fontWeight: 500 }}>{context.piece || `Fabric ${context.fabric}`}</b>
+              <b style={{ fontWeight: 500 }}>{context.piece || (context.fabric ? `Fabric ${context.fabric}` : context.wood)}</b>
               <div className="muted">{[context.finish, context.size].filter(Boolean).join(", ")}</div>
+              {context.piece && context.wood && <div className="muted">Wood: {context.wood}</div>}
               {context.piece && context.fabric && <div className="muted">Fabric: {context.fabric}</div>}
             </div>
           </div>
         )}
-        <QuoteForm compact context={{ piece: context.piece, finish: context.finish, size: context.size, fabric: context.fabric }} />
+        <QuoteForm compact context={{ piece: context.piece, finish: context.finish, size: context.size, fabric: context.fabric, wood: context.wood }} />
       </div>
     </div>
   );

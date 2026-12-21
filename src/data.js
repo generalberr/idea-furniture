@@ -59,8 +59,8 @@ export const sortCategories = (cats) =>
 
 const one = (n, h, photo) => [{ n, h, photo }];
 const BEDS = ["Queen 160 cm", "King 180 cm", "Super king 200 cm"];
-const CORNERS = ["Standard L", "Large L", "Made to measure"];
-const WALLS = (a, b) => [`${a} cm`, `${b} cm`, "Full wall, made to measure"];
+const CORNERS = ["Standard L", "Large L"];
+const WALLS = (a, b) => [`${a} cm`, `${b} cm`];
 
 export const CATALOG = [
   { id: 1, cat: "Living Room", name: "Arc Sofa", mat: "Linen on a solid walnut base", price: 2400, tag: "Signature",
@@ -89,7 +89,7 @@ export const CATALOG = [
     dims: "W295 × D205 × H83 cm", sizes: CORNERS, colors: one("Ivory linen", "#E8E0D5", "/corner-clean.jpg") },
   { id: 37, cat: "Living Room", name: "Grand U-Shape Sofa", mat: "Linen, solid walnut side panels", price: 1350, tag: "",
     desc: "A modular U for a big room and a big family. Slate cushions sit inside solid walnut end panels, and the sections can be arranged to suit the space.",
-    dims: "W380 × D300 × H85 cm", sizes: ["Standard U", "Large U", "Made to measure"], colors: one("Slate", "#6B6B6B", "/corner-ushape.jpg") },
+    dims: "W380 × D300 × H85 cm", sizes: ["Standard U", "Large U"], colors: one("Slate", "#6B6B6B", "/corner-ushape.jpg") },
   { id: 11, cat: "Living Room", name: "Walnut Media Wall", mat: "Solid dark walnut", price: 800, tag: "Signature",
     desc: "A wall-hung media cabinet with a matching open shelf above. Closed doors for the boxes and cables, open bays for the things worth showing.",
     dims: "W220 × D40 × H160 cm", sizes: WALLS(220, 260), colors: one("Dark walnut", "#5C3D2E", "/tv-walnut.jpg") },
@@ -151,7 +151,7 @@ export const CATALOG = [
     dims: "W80 × D35 × H130 cm", sizes: ["70 cm", "80 cm", "100 cm"], colors: one("Natural oak", "#C9A96E", "/shoe-slim.jpg") },
   { id: 16, cat: "Entryway", name: "Ash Sideboard", mat: "Solid ash, brass handles", price: 350, tag: "",
     desc: "Long, low and four doors wide. Shoe storage inside, a console for keys and flowers on top.",
-    dims: "W160 × D40 × H55 cm", sizes: ["160 cm", "200 cm", "Made to measure"], colors: one("Smoked ash", "#9B8B7A", "/shoe-sideboard.jpg") },
+    dims: "W160 × D40 × H55 cm", sizes: ["160 cm", "200 cm"], colors: one("Smoked ash", "#9B8B7A", "/shoe-sideboard.jpg") },
 ];
 
 /** Carry size-specific photos over to a database row that predates them. */

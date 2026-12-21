@@ -20,7 +20,7 @@ const MenuIcon = () => (
 
 export function useTitle(title) {
   useEffect(() => {
-    document.title = title ? `${title} — IDEA Furniture` : "IDEA — Solid-wood furniture, made to measure in Lebanon";
+    document.title = title ? `${title} — IDEA Furniture` : "IDEA — Solid-wood furniture, made in Lebanon";
   }, [title]);
 }
 
@@ -99,68 +99,6 @@ export const CardSkeletons = ({ n = 6 }) => (
     ))}
   </div>
 );
-
-/* ---------------------------------------------------------- measured drawing */
-/* An isometric outline of a piece with its three dimensions called out, the way
-   a workshop drawing does. Used on every piece and in the bespoke brief. */
-
-function useTween(target, ms = 650) {
-  const [val, setVal] = useState(target);
-  const from = useRef(target);
-  const cur = useRef(target);
-  useEffect(() => {
-    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) { cur.current = target; setVal(target); return; }
-    from.current = cur.current;
-    const start = performance.now();
-    let raf;
-    const step = (now) => {
-      const t = Math.min(1, (now - start) / ms);
-      const e = 1 - Math.pow(1 - t, 3);
-      const next = from.current.map((a, i) => a + (target[i] - a) * e);
-      cur.current = next; setVal(next);
-      if (t < 1) raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [target[0], target[1], target[2], ms]);
-  return val;
-}
-
-export function IsoBox({ w, d, h, label }) {
-  const safe = [Math.max(10, Number(w) || 0), Math.max(10, Number(d) || 0), Math.max(10, Number(h) || 0)];
-  const [tw, td, th] = useTween(safe);
-  const VW = 440, VH = 320, M = 58;
-  const C = 0.866, S = 0.5;
-  const scale = Math.min((VW - 2 * M) / (C * (tw + td)), (VH - 2 * M) / (S * (tw + td) + th));
-  const W = tw * scale, D = td * scale, H = th * scale;
-  const ox = M + C * D + ((VW - 2 * M) - C * (W + D)) / 2;
-  const oy = VH - M - ((VH - 2 * M) - (S * (W + D) + H)) / 2;
-  const P = (x, y, z) => [ox + C * x - C * y, oy - S * x - S * y - z];
-  const pt = (a) => a.map((n) => n.toFixed(1)).join(",");
-  const O = P(0, 0, 0), X = P(W, 0, 0), Y = P(0, D, 0), XY = P(W, D, 0);
-  const Oz = P(0, 0, H), Xz = P(W, 0, H), Yz = P(0, D, H), XYz = P(W, D, H);
-  const off = 18;
-  const wA = [O[0] + S * off, O[1] + C * off], wB = [X[0] + S * off, X[1] + C * off];
-  const dA = [O[0] - S * off, O[1] + C * off], dB = [Y[0] - S * off, Y[1] + C * off];
-  const hA = [Y[0] - off, Y[1]], hB = [Yz[0] - off, Yz[1]];
-  const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-  const r = (n) => Math.round(n);
-  const tick = (p, dx, dy) => `M${(p[0] - dx).toFixed(1)},${(p[1] - dy).toFixed(1)}L${(p[0] + dx).toFixed(1)},${(p[1] + dy).toFixed(1)}`;
-  return (
-    <svg className="iso" viewBox={`0 0 ${VW} ${VH}`} role="img"
-      aria-label={`${label ? label + ": " : ""}${r(safe[0])} cm wide, ${r(safe[1])} cm deep, ${r(safe[2])} cm high`}>
-      <polygon className="face" points={[Oz, Xz, XYz, Yz].map(pt).join(" ")} />
-      <path className="hidden-edge" d={`M${pt(XY)}L${pt(X)}M${pt(XY)}L${pt(Y)}M${pt(XY)}L${pt(XYz)}`} />
-      <path className="edge" d={`M${pt(O)}L${pt(X)}L${pt(Xz)}L${pt(Oz)}ZM${pt(O)}L${pt(Y)}L${pt(Yz)}L${pt(Oz)}M${pt(Yz)}L${pt(XYz)}L${pt(Xz)}`} />
-      <path className="dim" d={`M${pt(wA)}L${pt(wB)}${tick(wA, 4, -7)}${tick(wB, 4, -7)}M${pt(dA)}L${pt(dB)}${tick(dA, 4, 7)}${tick(dB, 4, 7)}M${pt(hA)}L${pt(hB)}${tick(hA, 5, 0)}${tick(hB, 5, 0)}`} />
-      <text x={mid(wA, wB)[0] + 8} y={mid(wA, wB)[1] + 18} textAnchor="start">{r(tw)} cm</text>
-      <text x={mid(dA, dB)[0] - 8} y={mid(dA, dB)[1] + 18} textAnchor="end">{r(td)} cm</text>
-      <text x={hA[0] - 10} y={mid(hA, hB)[1] + 4} textAnchor="end">{r(th)} cm</text>
-    </svg>
-  );
-}
 
 /* -------------------------------------------------------------- quote dialog */
 
@@ -302,7 +240,6 @@ export function Lightbox({ src, alt, onClose }) {
 
 const NAV = [
   ["/collection", "Collection"],
-  ["/bespoke", "Bespoke"],
   ["/workshop", "Workshop"],
   ["/contact", "Contact"],
 ];
@@ -383,7 +320,7 @@ export function Footer() {
         <div className="footer__grid">
           <div>
             <Link to="/" className="wordmark">IDEA<span>.</span></Link>
-            <p className="footer__blurb">Solid-wood furniture, designed with you and built to your measurements in our own workshop in {place}.</p>
+            <p className="footer__blurb">Solid-wood furniture, made to order in our own workshop in {place}.</p>
           </div>
           <div>
             <h2>Collection</h2>
@@ -395,7 +332,6 @@ export function Footer() {
           <div>
             <h2>IDEA</h2>
             <ul>
-              <li><Link to="/bespoke">Bespoke pieces</Link></li>
               <li><Link to="/workshop">The workshop</Link></li>
               <li><Link to="/contact">Contact</Link></li>
             </ul>

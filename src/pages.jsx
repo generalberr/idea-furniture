@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { useShop, money, waLink, photoFor, badgeFor, parseDims, sendRequest, requestText, digits } from "./data";
-import { Pic, ProductCard, CardSkeletons, IsoBox, QuoteForm, Lightbox, WhatsAppIcon, useQuote, useTitle } from "./site";
+import { useShop, money, waLink, photoFor, badgeFor, parseDims, requestText } from "./data";
+import { Pic, ProductCard, CardSkeletons, QuoteForm, Lightbox, WhatsAppIcon, useQuote, useTitle } from "./site";
 
 const WOODS = [
   { key: "Walnut", img: "/wood-walnut.jpg", text: "Dark, warm and richly figured. The wood most of our pieces start from." },
@@ -37,7 +37,7 @@ export function Home() {
   useEffect(() => {
     const ld = {
       "@context": "https://schema.org", "@type": "FurnitureStore", name: "IDEA Furniture",
-      description: "Solid-wood furniture made to measure in Lebanon.",
+      description: "Solid-wood furniture made to order in Lebanon.",
       url: window.location.origin, image: window.location.origin + "/og-image.jpg",
       address: { "@type": "PostalAddress", addressCountry: "LB", ...(settings.city ? { addressLocality: settings.city } : {}), ...(settings.address ? { streetAddress: settings.address } : {}) },
       ...(settings.phone ? { telephone: settings.phone } : {}),
@@ -55,10 +55,10 @@ export function Home() {
         <div className="wrap hero__in">
           <div>
             <h1 className="display">Where every idea takes form.</h1>
-            <p className="hero__sub">Solid-wood furniture, designed with you and built to your measurements in our own workshop in {place}.</p>
+            <p className="hero__sub">Solid-wood furniture, made to order in our own workshop in {place}.</p>
             <div className="btn-row">
-              <Link className="btn btn--light" to="/bespoke">Start a bespoke piece</Link>
-              <Link className="btn btn--ghost-light" to="/collection">See the collection</Link>
+              <Link className="btn btn--light" to="/collection">See the collection</Link>
+              <button className="btn btn--ghost-light" onClick={() => openQuote({})}>Request a quote</button>
             </div>
           </div>
           {heroPiece && (
@@ -71,9 +71,9 @@ export function Home() {
 
       <section className="section">
         <div className="wrap intro">
-          <p className="statement">You bring the room and the idea. We draw it, choose the wood with you, and build it. One piece at a time, for one home.</p>
+          <p className="statement">Every piece is cut, joined and finished by hand in our own workshop. One piece at a time, for one home.</p>
           <ul className="facts">
-            <li><strong>Made to your measurements</strong><span>Every piece in the collection can be resized to the centimetre.</span></li>
+            <li><strong>Made to order</strong><span>Built for you once you order, never taken off a shelf.</span></li>
             <li><strong>Solid wood</strong><span>Walnut, oak and ash, chosen board by board.</span></li>
             <li><strong>Our own workshop</strong><span>Designed, built and finished under one roof.</span></li>
           </ul>
@@ -118,8 +118,8 @@ export function Home() {
             </div>
           </div>
           <ol className="steps">
-            <li><h3>Tell us the idea</h3><p>Pick a piece from the collection or describe your own. A photo, a sketch or a few measurements is enough to start.</p></li>
-            <li><h3>Choose the materials</h3><p>We go through wood, finish, fabric and exact dimensions with you, then confirm the drawing and the price.</p></li>
+            <li><h3>Choose a piece</h3><p>Pick a piece from the collection and send us a quote request or a WhatsApp message.</p></li>
+            <li><h3>Choose the materials</h3><p>We go through the wood, finish, fabric and size with you, then confirm the price.</p></li>
             <li><h3>We build it</h3><p>Your piece is cut, joined, finished and upholstered in our workshop. Nothing is taken off a shelf.</p></li>
             <li><h3>Delivered and installed</h3><p>We bring it to your home, place it, and make sure it sits right.</p></li>
           </ol>
@@ -230,7 +230,7 @@ export function Collection() {
         </label>
       </div>
       {loading ? <CardSkeletons /> : list.length === 0 ? (
-        <p className="empty">Nothing here yet. <Link className="link" to="/bespoke">Tell us what you need</Link> and we'll build it.</p>
+        <p className="empty">Nothing in this room yet. <Link className="link" to="/collection">See all pieces</Link></p>
       ) : (
         <div className="grid" style={{ paddingBottom: "clamp(56px, 8vw, 110px)" }}>
           {list.map((p, i) => <ProductCard key={p.id} p={p} eager={i < 3} />)}
@@ -270,7 +270,6 @@ export function Piece() {
   const context = { piece: p.name, finish: color.n, size: activeSize, photo };
   const wa = waLink(settings.whatsapp, requestText({ ...context, kind: "quote" }) + `\n${window.location.href}`);
   const related = products.filter((x) => x.cat === p.cat && x.id !== p.id && photoFor(x)).slice(0, 3);
-  const bespokeHref = `/bespoke?from=${encodeURIComponent(p.name)}${dims ? `&w=${dims.w}&d=${dims.d}&h=${dims.h}` : ""}`;
 
   const share = async () => {
     const data = { title: `${p.name} — IDEA Furniture`, url: window.location.href };
@@ -340,15 +339,7 @@ export function Piece() {
             {wa && <a className="btn btn--ghost btn--block" href={wa} target="_blank" rel="noreferrer"><WhatsAppIcon /> Ask about this piece on WhatsApp</a>}
           </div>
 
-          {dims && (
-            <div className="drawing">
-              <IsoBox w={dims.w} d={dims.d} h={dims.h} label={p.name} />
-              <div className="drawing__foot">
-                <span>As shown: {dims.w} × {dims.d} × {dims.h} cm</span>
-                <Link className="link" to={bespokeHref}>Change the measurements</Link>
-              </div>
-            </div>
-          )}
+          {dims && <p className="option muted">Dimensions as shown: {dims.w} × {dims.d} × {dims.h} cm (width × depth × height)</p>}
           {!dims && p.dims && <p className="option muted">Dimensions: {p.dims}</p>}
 
           <ul className="notes">
@@ -378,204 +369,6 @@ export function Piece() {
   );
 }
 
-/* =================================================================== Bespoke */
-
-const TYPES = [
-  { key: "Sofa", size: [220, 90, 75], soft: true },
-  { key: "Bed", size: [180, 210, 110], soft: true },
-  { key: "Dining table", size: [220, 100, 76] },
-  { key: "Coffee table", size: [120, 60, 40] },
-  { key: "Media wall", size: [220, 40, 50] },
-  { key: "Wardrobe", size: [200, 60, 240] },
-  { key: "Dresser", size: [130, 45, 80] },
-  { key: "Desk", size: [160, 70, 75] },
-  { key: "Shelving", size: [100, 35, 200] },
-  { key: "Entryway storage", size: [100, 38, 110] },
-  { key: "Something else", size: [120, 60, 80] },
-];
-const WOOD_CHOICES = ["Walnut", "Oak", "Ash", "Ebonized", "Painted", "Help me choose"];
-const FABRICS = ["Linen", "Bouclé", "Velvet", "Leather", "Help me choose"];
-const BUDGETS = ["Under $500", "$500 to $1,500", "$1,500 to $3,000", "Over $3,000", "Not sure yet"];
-
-const Chips = ({ options, value, onChange, label }) => (
-  <div className="chips" role="group" aria-label={label}>
-    {options.map((o) => (
-      <button type="button" key={o} className="chip" aria-pressed={value === o} onClick={() => onChange(value === o ? "" : o)}>{o}</button>
-    ))}
-  </div>
-);
-
-export function Bespoke() {
-  useTitle("Bespoke furniture");
-  const { settings } = useShop();
-  const [params] = useSearchParams();
-  const from = params.get("from") || "";
-  const num = (k) => { const n = Number(params.get(k)); return n > 0 && n < 2000 ? String(n) : ""; };
-  const [f, setF] = useState({
-    type: "", other: "", w: num("w"), d: num("d"), h: num("h"), wood: "", fabric: "", budget: "",
-    message: from ? `Based on the ${from}, with changes: ` : "", name: "", phone: "", area: "",
-  });
-  const [errors, setErrors] = useState({});
-  const [busy, setBusy] = useState(false);
-  const [result, setResult] = useState(null);
-  const set = (k) => (v) => setF((s) => ({ ...s, [k]: v && v.target ? v.target.value : v }));
-
-  const type = TYPES.find((t) => t.key === f.type);
-  const base = type ? type.size : [200, 80, 90];
-  const size = [Number(f.w) || base[0], Number(f.d) || base[1], Number(f.h) || base[2]];
-  const hasSize = f.w || f.d || f.h;
-  const sizeText = hasSize ? `${f.w || "?"} × ${f.d || "?"} × ${f.h || "?"} cm (W × D × H)` : "";
-  const typeText = f.type === "Something else" ? (f.other.trim() || "Something else") : f.type;
-
-  const submit = async (e) => {
-    e.preventDefault();
-    const er = {};
-    if (!f.type && !from) er.type = "Choose the kind of piece, or pick “Something else”.";
-    if (f.name.trim().length < 2) er.name = "Please tell us your name.";
-    if (digits(f.phone).length < 7) er.phone = "Please enter a phone number we can reach you on.";
-    setErrors(er);
-    if (Object.keys(er).length) {
-      const first = document.querySelector(er.type ? "#q-type" : "#q-contact");
-      if (first) first.scrollIntoView({ behavior: "smooth", block: "start" });
-      return;
-    }
-    setBusy(true);
-    const req = {
-      kind: "bespoke", name: f.name, phone: f.phone, area: f.area, message: f.message,
-      piece: from || null, size: sizeText || null, finish: f.wood || null,
-      details: { type: typeText || (from ? `Based on ${from}` : ""), size: sizeText, wood: f.wood, fabric: f.fabric, budget: f.budget },
-    };
-    const { saved } = await sendRequest(req);
-    const wa = waLink(settings.whatsapp, requestText(req));
-    setBusy(false);
-    if (!saved && !wa) { setResult({ failed: true }); return; }
-    setResult({ saved, wa, name: f.name.trim().split(" ")[0] });
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  if (result && !result.failed) {
-    return (
-      <div className="wrap section">
-        <div className="sent" role="status" style={{ maxWidth: 640 }}>
-          <h1 className="h1">{result.saved ? `Thank you, ${result.name}. Your brief is with us.` : "One more step"}</h1>
-          <p className="lead" style={{ marginTop: 18 }}>
-            {result.saved
-              ? "We'll read it, then come back to you with questions, a first drawing and a price."
-              : "Send your brief to us on WhatsApp so it reaches the workshop."}
-          </p>
-          <div className="btn-row">
-            {result.wa && <a className="btn btn--wa" href={result.wa} target="_blank" rel="noreferrer"><WhatsAppIcon /> {result.saved ? "Send photos or sketches on WhatsApp" : "Send on WhatsApp"}</a>}
-            <Link className="btn btn--ghost" to="/collection">Back to the collection</Link>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="wrap">
-      <header className="page-head">
-        <h1 className="h1">Tell us what to build.</h1>
-        <p className="lead">Answer what you can and skip what you can't. We'll work out the rest together, then send you a drawing and a price before anything is cut.</p>
-      </header>
-
-      <form className="brief" onSubmit={submit} noValidate>
-        <div>
-          <section className="brief__q" id="q-type">
-            <h2>What are we making?</h2>
-            <p>{from ? `Starting from the ${from}. Choose a type only if you want something different.` : "Pick the closest one."}</p>
-            <Chips label="Kind of piece" options={TYPES.map((t) => t.key)} value={f.type} onChange={set("type")} />
-            {f.type === "Something else" && (
-              <label className="field" style={{ marginTop: 14 }}>
-                <span>What is it?</span>
-                <input className="input" value={f.other} onChange={set("other")} placeholder="A window seat, a bar, a reception desk…" />
-              </label>
-            )}
-            {errors.type && <p className="error" style={{ marginTop: 10 }}>{errors.type}</p>}
-          </section>
-
-          <section className="brief__q">
-            <h2>How big?</h2>
-            <p>In centimetres. Rough numbers are fine, and you can leave this blank if you'd like us to measure.</p>
-            <div className="dims-in">
-              {[["w", "Width"], ["d", "Depth"], ["h", "Height"]].map(([k, label]) => (
-                <label className="field" key={k}>
-                  <span>{label}</span>
-                  <input className="input" type="number" inputMode="numeric" min="1" max="1500" value={f[k]} onChange={set(k)} placeholder={String(base[["w", "d", "h"].indexOf(k)])} />
-                </label>
-              ))}
-            </div>
-          </section>
-
-          <section className="brief__q">
-            <h2>Which wood?</h2>
-            <p>You can see and compare samples with us before deciding.</p>
-            <Chips label="Wood" options={WOOD_CHOICES} value={f.wood} onChange={set("wood")} />
-          </section>
-
-          {(!type || type.soft) && (
-            <section className="brief__q">
-              <h2>Any upholstery?</h2>
-              <p>For sofas, beds, benches and anything with a cushion.</p>
-              <Chips label="Upholstery" options={FABRICS} value={f.fabric} onChange={set("fabric")} />
-            </section>
-          )}
-
-          <section className="brief__q">
-            <h2>A budget in mind?</h2>
-            <p>It helps us suggest the right wood and construction. Skip it if you'd rather see a price first.</p>
-            <Chips label="Budget" options={BUDGETS} value={f.budget} onChange={set("budget")} />
-          </section>
-
-          <section className="brief__q">
-            <h2>Describe it in your own words</h2>
-            <p>Where it goes, what it has to hold, something you've seen and liked. You can send photos and sketches on WhatsApp after this step.</p>
-            <textarea className="textarea" value={f.message} onChange={set("message")} aria-label="Describe the piece" />
-          </section>
-
-          <section className="brief__q" id="q-contact">
-            <h2>Where do we reach you?</h2>
-            <p>We reply on WhatsApp or by phone.</p>
-            <div className="form">
-              <div className="form__row">
-                <label className="field">
-                  <span>Your name</span>
-                  <input className="input" value={f.name} onChange={set("name")} autoComplete="name" aria-invalid={!!errors.name} />
-                  {errors.name && <span className="error">{errors.name}</span>}
-                </label>
-                <label className="field">
-                  <span>Phone or WhatsApp</span>
-                  <input className="input" type="tel" inputMode="tel" placeholder="+961" value={f.phone} onChange={set("phone")} autoComplete="tel" aria-invalid={!!errors.phone} />
-                  {errors.phone && <span className="error">{errors.phone}</span>}
-                </label>
-              </div>
-              <label className="field">
-                <span>Town or area <em>(optional)</em></span>
-                <input className="input" value={f.area} onChange={set("area")} autoComplete="address-level2" />
-              </label>
-              {result && result.failed && <p className="notice notice--bad" role="alert">We couldn't send your brief just now. Please check your connection and try again.</p>}
-              <button className="btn" type="submit" disabled={busy}>{busy ? "Sending…" : "Send my brief"}</button>
-            </div>
-          </section>
-        </div>
-
-        <aside className="sheet-card on-dark" aria-label="Your brief so far">
-          <h2>Your brief</h2>
-          <IsoBox w={size[0]} d={size[1]} h={size[2]} label="Your piece" />
-          {!hasSize && <p className="small" style={{ color: "rgba(244,241,237,.6)" }}>{type ? `A typical ${type.key.toLowerCase()} is shown.` : "A typical size is shown."} Enter your own to see it change.</p>}
-          <dl>
-            <div><dt>Piece</dt><dd>{typeText || (from ? `Based on ${from}` : "Not chosen yet")}</dd></div>
-            <div><dt>Size</dt><dd>{hasSize ? `${f.w || "?"} × ${f.d || "?"} × ${f.h || "?"} cm` : "To be measured"}</dd></div>
-            <div><dt>Wood</dt><dd>{f.wood || "To be decided"}</dd></div>
-            {(!type || type.soft) && <div><dt>Upholstery</dt><dd>{f.fabric || "To be decided"}</dd></div>}
-            {f.budget && <div><dt>Budget</dt><dd>{f.budget}</dd></div>}
-          </dl>
-        </aside>
-      </form>
-    </div>
-  );
-}
-
 /* ================================================================== Workshop */
 
 export function Workshop() {
@@ -599,10 +392,9 @@ export function Workshop() {
         <div className="wrap split split--top">
           <p className="statement">We don't hold stock. Nothing here is waiting in a warehouse for a buyer.</p>
           <div className="prose">
-            <p>IDEA is a furniture workshop in {place}. Each piece is drawn, cut, joined, finished and upholstered for the person who ordered it, and only after they've approved the drawing.</p>
-            <p>That is why a sofa can be made twelve centimetres narrower to clear your doorway, a wardrobe can run wall to wall and floor to ceiling, and a dining table can be sized for the family you actually have.</p>
-            <p>The collection on this site is a starting point. Order a piece as it is, change it, or bring us something that isn't here at all.</p>
-            <p><Link className="link" to="/bespoke">Start a bespoke brief</Link></p>
+            <p>IDEA is a furniture workshop in {place}. Each piece is cut, joined, finished and upholstered for the person who ordered it, once they've agreed the price.</p>
+            <p>Choose a piece from the collection, pick the finish and size, and we build it for you.</p>
+            <p><Link className="link" to="/collection">Browse the collection</Link></p>
           </div>
         </div>
       </section>
@@ -611,9 +403,9 @@ export function Workshop() {
         <div className="wrap">
           <div className="section__head"><h2 className="h2">What you can count on</h2></div>
           <ul className="promise">
-            <li><h3>Your measurements</h3><p>We build to the centimetre. If the piece has to fit an alcove, a slope or a stair, it will.</p></li>
+            <li><h3>Solid wood</h3><p>Walnut, oak and ash, chosen board by board. No chipboard hidden inside.</p></li>
             <li><h3>Your materials</h3><p>You choose the wood, the finish and the fabric from real samples, not from a screen.</p></li>
-            <li><h3>Agreed before we cut</h3><p>You see the drawing and the price first. We start building when you say yes.</p></li>
+            <li><h3>Agreed before we cut</h3><p>You see the price first. We start building when you say yes.</p></li>
           </ul>
         </div>
       </section>

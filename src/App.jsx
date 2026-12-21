@@ -2,7 +2,7 @@ import React, { Suspense, lazy } from "react";
 import { BrowserRouter, Routes, Route, Outlet, Navigate, useLocation } from "react-router-dom";
 import { ShopProvider } from "./data";
 import { Header, Footer, WhatsAppFab, ScrollToTop, QuoteProvider } from "./site";
-import { Home, Collection, Piece, Workshop, Contact, NotFound } from "./pages";
+import { Home, Collection, Piece, Materials, Workshop, Contact, NotFound } from "./pages";
 
 const Admin = lazy(() => import("./admin"));
 
@@ -32,6 +32,8 @@ export default function App() {
             <Route path="/collection" element={<Collection />} />
             <Route path="/piece/:slug" element={<Piece />} />
             <Route path="/bespoke" element={<Navigate to="/collection" replace />} />
+            <Route path="/materials" element={<Materials />} />
+            <Route path="/fabrics" element={<Navigate to="/materials#fabrics" replace />} />
             <Route path="/workshop" element={<Workshop />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />

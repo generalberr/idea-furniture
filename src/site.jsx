@@ -25,11 +25,16 @@ export function useTitle(title) {
 }
 
 /** Close on Escape, lock page scroll, and put focus inside while a layer is open. */
+const openLayers = [];
+
 export function useLayer(onClose) {
   const ref = useRef(null);
   useEffect(() => {
     const prev = document.activeElement;
-    const onKey = (e) => { if (e.key === "Escape") onClose(); };
+    const me = {};
+    openLayers.push(me);
+    // Only the top-most layer answers Escape.
+    const onKey = (e) => { if (e.key === "Escape" && openLayers[openLayers.length - 1] === me) onClose(); };
     document.addEventListener("keydown", onKey);
     const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -39,6 +44,8 @@ export function useLayer(onClose) {
       if (first) first.focus({ preventScroll: true });
     }
     return () => {
+      const i = openLayers.indexOf(me);
+      if (i >= 0) openLayers.splice(i, 1);
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = overflow;
       if (prev && prev.focus) prev.focus({ preventScroll: true });
@@ -197,16 +204,17 @@ function QuoteSheet({ context, onClose }) {
           </div>
           <button className="close" onClick={onClose} aria-label="Close"><CloseIcon /></button>
         </div>
-        {context.piece && (
+        {(context.piece || context.fabric) && (
           <div className="sheet__piece">
-            <Pic src={context.photo} alt="" />
+            <Pic src={context.piece ? context.photo : context.fabricImg} alt="" />
             <div>
-              <b style={{ fontWeight: 500 }}>{context.piece}</b>
+              <b style={{ fontWeight: 500 }}>{context.piece || `Fabric ${context.fabric}`}</b>
               <div className="muted">{[context.finish, context.size].filter(Boolean).join(", ")}</div>
+              {context.piece && context.fabric && <div className="muted">Fabric: {context.fabric}</div>}
             </div>
           </div>
         )}
-        <QuoteForm compact context={{ piece: context.piece, finish: context.finish, size: context.size }} />
+        <QuoteForm compact context={{ piece: context.piece, finish: context.finish, size: context.size, fabric: context.fabric }} />
       </div>
     </div>
   );
@@ -240,6 +248,7 @@ export function Lightbox({ src, alt, onClose }) {
 
 const NAV = [
   ["/collection", "Collection"],
+  ["/materials", "Wood and fabric"],
   ["/workshop", "Workshop"],
   ["/contact", "Contact"],
 ];
@@ -332,6 +341,7 @@ export function Footer() {
           <div>
             <h2>IDEA</h2>
             <ul>
+              <li><Link to="/materials">Wood and fabric</Link></li>
               <li><Link to="/workshop">The workshop</Link></li>
               <li><Link to="/contact">Contact</Link></li>
             </ul>

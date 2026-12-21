@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useParams, useSearchParams } from "react-router-dom";
 import { useShop, money, waLink, photoFor, badgeFor, parseDims, requestText } from "./data";
 import { Pic, ProductCard, CardSkeletons, QuoteForm, Lightbox, WhatsAppIcon, useQuote, useTitle } from "./site";
+import { FabricLibrary, FabricPicker, FabricStrip, Swatch, useFabrics, fabricName, TYPE_LABEL } from "./fabrics";
 
 const WOODS = [
   { key: "Walnut", img: "/wood-walnut.jpg", text: "Dark, warm and richly figured. The wood most of our pieces start from." },
@@ -9,6 +10,9 @@ const WOODS = [
   { key: "Ash", img: "/wood-ash.jpg", text: "Light and open-grained, with a sweeping cathedral figure." },
   { key: "Ebonized", img: "/wood-ebonized.jpg", text: "Stained near-black so the grain still reads through the colour." },
 ];
+
+// Pieces that are upholstered, so a fabric can be chosen for them.
+const UPHOLSTERY = /sofa|corner|u-shape|linen|boucl|velvet|fabric|upholster|cushion|headboard|leather|chenille|tufted/i;
 
 const usePlace = () => {
   const { settings } = useShop();
@@ -133,6 +137,7 @@ export function Home() {
               <h2 className="h2">The wood</h2>
               <p className="lead">Four finishes cover most of what we make. If you have another timber in mind, ask.</p>
             </div>
+            <Link className="link" to="/materials#wood">More about the wood</Link>
           </div>
           <div className="woods">
             {WOODS.map((w) => (
@@ -143,6 +148,19 @@ export function Home() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="section section--alt">
+        <div className="wrap">
+          <div className="section__head">
+            <div>
+              <h2 className="h2">The fabric</h2>
+              <p className="lead">Every upholstery fabric from Warde, the Lebanese fabric house we work with. Bouclé, velvet, linen-look weaves, faux leather and more, over four thousand in all.</p>
+            </div>
+            <Link className="link" to="/materials#fabrics">Browse all fabrics</Link>
+          </div>
+          <FabricStrip />
         </div>
       </section>
 
@@ -251,9 +269,12 @@ export function Piece() {
   const [size, setSize] = useState("");
   const [zoom, setZoom] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [fabric, setFabric] = useState(null);
+  const [picking, setPicking] = useState(false);
+  const { status: fabricStatus, list: fabricList } = useFabrics(false);
   useTitle(p ? p.name : loading ? "" : "Piece not found");
 
-  useEffect(() => { setCi(0); setSize(""); }, [slug]);
+  useEffect(() => { setCi(0); setSize(""); setFabric(null); }, [slug]);
   useEffect(() => {
     document.body.classList.add("has-buybar");
     return () => document.body.classList.remove("has-buybar");
@@ -267,7 +288,8 @@ export function Piece() {
   const photo = photoFor(p, ci, activeSize);
   const dims = parseDims(p.dims);
   const badge = badgeFor(p.tag);
-  const context = { piece: p.name, finish: color.n, size: activeSize, photo };
+  const upholstered = UPHOLSTERY.test(`${p.name} ${p.mat} ${p.cat === "Bedroom" ? "" : p.desc}`);
+  const context = { piece: p.name, finish: color.n, size: activeSize, photo, fabric: fabric ? fabricName(fabric) : undefined };
   const wa = waLink(settings.whatsapp, requestText({ ...context, kind: "quote" }) + `\n${window.location.href}`);
   const related = products.filter((x) => x.cat === p.cat && x.id !== p.id && photoFor(x)).slice(0, 3);
 
@@ -334,6 +356,29 @@ export function Piece() {
             </div>
           )}
 
+          {upholstered && (
+            <div className="option">
+              <span className="option__label">Fabric: <span>{fabric ? fabricName(fabric) : "choose any Warde fabric"}</span></span>
+              {fabric ? (
+                <div className="fchosen">
+                  <Swatch f={fabric} w={160} eager />
+                  <div>
+                    <b>Fabric {fabric.number}</b>
+                    <span>{fabric.types.slice(0, 2).map((t) => TYPE_LABEL[t]).join(", ")}</span>
+                  </div>
+                  <div className="fchosen__act">
+                    <button className="link" onClick={() => setPicking(true)}>Change</button>
+                    <button className="link" onClick={() => setFabric(null)}>Remove</button>
+                  </div>
+                </div>
+              ) : (
+                <button className="btn btn--ghost btn--block fchoose" onClick={() => setPicking(true)}>
+                  Choose from {fabricStatus === "ready" ? fabricList.length.toLocaleString("en-US") : "over 4,000"} fabrics
+                </button>
+              )}
+            </div>
+          )}
+
           <div className="piece__cta">
             <button className="btn btn--block" onClick={() => openQuote(context)}>Request a quote</button>
             {wa && <a className="btn btn--ghost btn--block" href={wa} target="_blank" rel="noreferrer"><WhatsAppIcon /> Ask about this piece on WhatsApp</a>}
@@ -364,8 +409,69 @@ export function Piece() {
         <button className="btn" onClick={() => openQuote(context)}>Request a quote</button>
         {wa && <a className="btn btn--wa" href={wa} target="_blank" rel="noreferrer" aria-label="Ask on WhatsApp"><WhatsAppIcon /></a>}
       </div>
+      {picking && <FabricPicker piece={p.name} selected={fabric && fabric.number} onClose={() => setPicking(false)} onPick={(f) => { setFabric(f); setPicking(false); }} />}
       {zoom && photo && <Lightbox src={photo} alt={`${p.name} in ${color.n}`} onClose={() => setZoom(false)} />}
     </div>
+  );
+}
+
+/* ================================================================= Materials */
+
+export function Materials() {
+  useTitle("Wood and fabric");
+  const { hash } = useLocation();
+  const openQuote = useQuote();
+  useEffect(() => {
+    if (!hash) return undefined;
+    const t = setTimeout(() => {
+      const el = document.getElementById(hash.slice(1));
+      if (el) el.scrollIntoView({ block: "start" });
+    }, 60);
+    return () => clearTimeout(t);
+  }, [hash]);
+  return (
+    <>
+      <div className="wrap">
+        <header className="page-head">
+          <h1 className="h1">Wood and fabric</h1>
+          <p className="lead">Most pieces come down to two choices: the timber for the frame and the cloth on top. Here are both. Note what you like and add it to your quote.</p>
+          <nav className="jump" aria-label="On this page">
+            <a href="#wood">The wood</a>
+            <a href="#fabrics">The fabric</a>
+          </nav>
+        </header>
+      </div>
+
+      <section className="section section--tight anchor" id="wood">
+        <div className="wrap">
+          <div className="section__head">
+            <div>
+              <h2 className="h2">The wood</h2>
+              <p className="lead">We build in solid timber, never chipboard or veneer over board. These four cover most of what we make. If you have another wood in mind, ask.</p>
+            </div>
+          </div>
+          <div className="woods">
+            {WOODS.map((w) => (
+              <div className="wood" key={w.key}><Pic src={w.img} alt={`${w.key} grain`} /><h3>{w.key}</h3><p>{w.text}</p></div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--alt anchor" id="fabrics">
+        <div className="wrap">
+          <div className="section__head">
+            <div>
+              <h2 className="h2">The fabric</h2>
+              <p className="lead">Every upholstery fabric from Warde, the Lebanese fabric house we buy from. Find one you like, open it for the details, and send us its number with your quote.</p>
+            </div>
+            <button className="btn btn--ghost btn--small" onClick={() => openQuote({})}>Request a quote</button>
+          </div>
+          <FabricLibrary />
+          <p className="fab__credit">Fabric photos and details come from <a className="link" href="https://warde.com/collections/fabrics" target="_blank" rel="noreferrer">Warde</a> and update as their range changes.</p>
+        </div>
+      </section>
+    </>
   );
 }
 
@@ -417,6 +523,7 @@ export function Workshop() {
               <h2 className="h2">The wood</h2>
               <p className="lead">We work in solid timber. These are the four finishes we use most.</p>
             </div>
+            <Link className="link" to="/materials">See the wood and fabrics</Link>
           </div>
           <div className="woods">
             {WOODS.map((w) => (

@@ -249,6 +249,7 @@ export function Lightbox({ src, alt, onClose }) {
 
 const NAV = [
   ["/collection", "Collection"],
+  ["/design", "Create your own"],
   ["/materials", "Wood and fabric"],
   ["/workshop", "Workshop"],
   ["/contact", "Contact"],
@@ -342,6 +343,7 @@ export function Footer() {
           <div>
             <h2>IDEA</h2>
             <ul>
+              <li><Link to="/design">Create your own sofa</Link></li>
               <li><Link to="/materials">Wood and fabric</Link></li>
               <li><Link to="/workshop">The workshop</Link></li>
               <li><Link to="/contact">Contact</Link></li>

@@ -5,6 +5,8 @@ import { Header, Footer, WhatsAppFab, ScrollToTop, QuoteProvider } from "./site"
 import { Home, Collection, Piece, Materials, Workshop, Contact, NotFound } from "./pages";
 
 const Admin = lazy(() => import("./admin"));
+const Design = lazy(() => import("./design"));
+const DesignIndex = lazy(() => import("./design").then((m) => ({ default: m.DesignIndex })));
 
 function SiteLayout() {
   const { pathname } = useLocation();
@@ -32,6 +34,8 @@ export default function App() {
             <Route path="/collection" element={<Collection />} />
             <Route path="/piece/:slug" element={<Piece />} />
             <Route path="/bespoke" element={<Navigate to="/collection" replace />} />
+            <Route path="/design" element={<Suspense fallback={<div className="wrap" style={{ minHeight: "70vh" }} />}><DesignIndex /></Suspense>} />
+            <Route path="/design/:slug" element={<Suspense fallback={<div className="wrap" style={{ minHeight: "70vh" }} />}><Design /></Suspense>} />
             <Route path="/materials" element={<Materials />} />
             <Route path="/fabrics" element={<Navigate to="/materials#fabrics" replace />} />
             <Route path="/workshop" element={<Workshop />} />

@@ -6,6 +6,9 @@ import { FabricLibrary, FabricPicker, FabricStrip, Swatch, useFabrics, fabricNam
 import { WoodLibrary, WoodPicker, WoodStrip, WoodPhoto, WoodCredits, WOODS, woodName } from "./woods";
 
 
+// Pieces with an online designer (see design.jsx)
+const DESIGNABLE = new Set(["arc-sofa"]);
+
 // Pieces that are upholstered, so a fabric can be chosen for them.
 const UPHOLSTERY = /sofa|corner|u-shape|linen|boucl|velvet|fabric|upholster|cushion|headboard|leather|chenille|tufted/i;
 
@@ -90,6 +93,21 @@ export function Home() {
               {featured.slice(0, 5).map((p, i) => <ProductCard key={p.id} p={p} eager={i < 2} />)}
             </div>
           )}
+        </div>
+      </section>
+
+      <section className="section section--dark on-dark">
+        <div className="wrap design-band">
+          <div>
+            <h2 className="h1">Design your own sofa.</h2>
+            <p className="lead">Start from one of our base sofas and choose any Warde fabric for each part, then the wood for the base. The picture changes as you go, and the design comes to us with your quote.</p>
+            <div className="btn-row">
+              <Link className="btn btn--light" to="/design">Start designing</Link>
+            </div>
+          </div>
+          <Link to="/design" className="design-band__pic" aria-label="Create your own sofa">
+            <img src="/sofa-slate.jpg" alt="The Arc Sofa" loading="lazy" />
+          </Link>
         </div>
       </section>
 
@@ -385,6 +403,13 @@ export function Piece() {
                 </button>
               )}
             </div>
+          )}
+
+          {DESIGNABLE.has(p.slug) && (
+            <Link className="design-link" to={`/design/${p.slug}`}>
+              <b>Design your own {p.name}</b>
+              <span>Pick the sofa fabric, the pillows and the wood, and see it change as you go.</span>
+            </Link>
           )}
 
           <div className="piece__cta">

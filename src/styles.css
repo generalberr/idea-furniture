@@ -488,7 +488,7 @@ button.row:hover, .row[aria-current="true"] { background: var(--paper); }
 .design__pic.is-busy::after { opacity: 1; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .design__fail { position: absolute; inset: auto 16px 16px; background: var(--white); padding: 10px 14px; font-size: 0.9rem; }
-.design__sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+.design__sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
 .design__sum dt { font-size: 0.8rem; color: var(--ink-2); }
 .design__sum dd { font-weight: 500; font-size: 0.95rem; }
 .design__note { margin-top: 14px; font-size: 0.85rem; color: var(--ink-2); max-width: 46em; }

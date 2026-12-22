@@ -470,9 +470,9 @@ button.row:hover, .row[aria-current="true"] { background: var(--paper); }
 /* design your own */
 .dbases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3vw, 44px) clamp(16px, 2vw, 28px); }
 .dbase { display: grid; gap: 6px; }
-.dbase__pic { display: block; background: #F3F1EC; overflow: hidden; aspect-ratio: 4 / 3; }
-.dbase__pic img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
-.dbase:hover .dbase__pic img { transform: scale(1.18); }
+.dbase__pic { display: block; background: #F3F1EC; overflow: hidden; aspect-ratio: 3 / 2; }
+.dbase__pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.dbase:hover .dbase__pic img { transform: scale(1.05); }
 .dbase__name { font-family: var(--serif); font-size: 1.35rem; margin-top: 8px; }
 .dbase__line { color: var(--ink-2); font-size: 0.93rem; }
 .dbase .link { justify-self: start; margin-top: 6px; }

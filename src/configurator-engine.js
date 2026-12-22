@@ -131,11 +131,25 @@ export function prepare(light, dark, cfg, scale = 1) {
     y.drawImage(c, 0, 0, b.width, b.height);
     return b;
   };
+  // Shading alone can only darken, so on dark cloth the seams and folds vanish. `gain` holds the
+  // folds, piping and roundness of each cushion: below 1 goes into the shading, above 1 into
+  // `lift`, which is applied as a plain brightening (colour-dodge) so fabric colours stay true.
+  let gain = null;
+  if (cfg.crisp) {
+    const keep = lum.map((v, i) => (up[i] > 0.5 ? v : refF * 0.86)); // don't let wood or backdrop leak in
+    const f1 = blur(keep, W, H, 1);
+    const f6 = blur(keep, W, H, 6);
+    const f40 = blur(keep, W, H, 40);
+    gain = f1.map((v, i) => Math.max(0.3, Math.min(1.7, 1.07 + 2.1 * (v / f6[i] - 1) + 1.4 * (f6[i] / f40[i] - 1))));
+  }
+  const woodSum = blur(lum.map((v, i) => v * wd[i]), W, H, 3);
+  const woodN = blur(wd, W, H, 3);
   const shade = grey((i) => {
-    if (wd[i] > 0.5) return clamp(lum[i] / refW);
+    if (wd[i] > 0.5) return clamp((0.35 * lum[i] + 0.65 * (woodSum[i] / Math.max(woodN[i], 0.01))) / refW);
     const fold = cfg.crisp ? Math.max(0.75, Math.min(1.2, 1 + 0.4 * ((fine[i] + 6) / (wide[i] + 6) - 1))) : 1;
-    return clamp(Math.pow(clamp(lum[i] / refF), 1.3) * fold);
+    return clamp(Math.pow(clamp(lum[i] / refF), 1.3) * fold * (gain ? Math.min(1, gain[i]) : 1));
   });
+  const lift = gain && grey((i) => (gain[i] > 1 ? 1 - 1 / gain[i] : 0));
   const upMask = grey((i) => up[i], true);
   const woodMask = grey((i) => wd[i], true);
 
@@ -152,7 +166,7 @@ export function prepare(light, dark, cfg, scale = 1) {
     poly.forEach(([px, py], i) => (i ? x.lineTo((px - vx) * scale, (py - vy) * scale) : x.moveTo((px - vx) * scale, (py - vy) * scale)));
     x.closePath();
   };
-  return { W: OW, H: OH, scale, photo, shade, upholstery: upMask, wood: woodMask, parts: cfg.parts || [], trace, vx, vy };
+  return { W: OW, H: OH, scale, photo, shade, lift, upholstery: upMask, wood: woodMask, parts: cfg.parts || [], legs: cfg.legs || [], trace, vx, vy };
 }
 
 /* ------------------------------------------------------------------- tiles */
@@ -243,6 +257,7 @@ export function makeTile(img, size, filter, crop) {
   }
   if (filter) applyFilter(o, filter);
   tx.putImageData(out, 0, 0);
+  t.mean = mean;
   return t;
 }
 
@@ -287,12 +302,23 @@ export function render(canvas, prep, tiles, opts = {}) {
     x.fillStyle = p;
   };
 
+  // dark cloth takes the full lift; pale cloth has little headroom and would burn out to white
+  const raise = (x, tile) => {
+    if (!prep.lift) return;
+    const a = Math.max(0.4, clamp((228 - (tile.mean || 128)) / 90));
+    x.save();
+    x.globalAlpha = a;
+    x.globalCompositeOperation = "color-dodge";
+    x.drawImage(prep.lift, 0, 0);
+    x.restore();
+  };
+
   // 1. lay out the upholstery flat, piece by piece, over the whole frame
   const cloth = canvasOf(W, H);
   const cx = cloth.getContext("2d");
   const flat = !tiles.body;
   if (flat) cx.drawImage(prep.photo, 0, 0);
-  else { fill(cx, tiles.body, 0, 0, 0); cx.fillRect(0, 0, W, H); cx.globalCompositeOperation = "multiply"; cx.drawImage(prep.shade, 0, 0); cx.globalCompositeOperation = "source-over"; }
+  else { fill(cx, tiles.body, 0, 0, 0); cx.fillRect(0, 0, W, H); cx.globalCompositeOperation = "multiply"; cx.drawImage(prep.shade, 0, 0); cx.globalCompositeOperation = "source-over"; raise(cx, tiles.body); }
   [...prep.parts].sort((a, b) => (a.z || 0) - (b.z || 0)).forEach((part) => {
     const tile = (tiles.parts && tiles.parts[part.key]) || tiles.body;
     if (!tile) return;
@@ -315,11 +341,15 @@ export function render(canvas, prep, tiles, opts = {}) {
     });
     const shaded = canvasOf(W, H);
     const sx = shaded.getContext("2d");
+    // start from an opaque sheet: shading a half-transparent edge would leave a pale line round it
+    fill(sx, tile, 0, 0, 0);
+    sx.fillRect(0, 0, W, H);
     sx.drawImage(layer, 0, 0);
     // the far edge turns away from the light, which makes the pillow look filled
     if (part.cast) part.polys.forEach((poly, i) => { if (part.cast[i]) roundEdge(sx, prep, poly, part.cast[i], part.tucked); });
     sx.globalCompositeOperation = "multiply";
     sx.drawImage(prep.shade, 0, 0);
+    raise(sx, tile);
     sx.globalCompositeOperation = "destination-in";
     sx.drawImage(layer, 0, 0);
     cx.drawImage(shaded, 0, 0);
@@ -335,6 +365,7 @@ export function render(canvas, prep, tiles, opts = {}) {
     const wx = wood.getContext("2d");
     fill(wx, tiles.wood, 0, 0, 0);
     wx.fillRect(0, 0, W, H);
+    prep.legs.forEach((leg, i) => { fill(wx, tiles.wood, 90, 61 * i, 40); prep.trace(wx, leg); wx.fill(); });
     if (opts.woodVeil) { wx.fillStyle = opts.woodVeil; wx.fillRect(0, 0, W, H); }
     wx.globalCompositeOperation = "multiply";
     wx.drawImage(prep.shade, 0, 0);

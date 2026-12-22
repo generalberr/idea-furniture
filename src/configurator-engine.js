@@ -108,10 +108,11 @@ export function prepare(light, dark, cfg, scale = 1) {
     if (up[i] > 0.95) fabricL.push(lum[i]);
     if (wd[i] > 0.95) woodL.push(lum[i]);
   }
-  const refF = percentile(fabricL, 0.9);
+  const refF = percentile(fabricL, 0.97);
   const refW = percentile(woodL, 0.9);
-  const fine = blur(ld, W, H, 1);
-  const wide = blur(ld, W, H, 9);
+  const cap = ld.map((v) => Math.min(v, 45)); // so the bright background doesn't leak into the folds
+  const fine = blur(cap, W, H, 1);
+  const wide = blur(cap, W, H, 9);
 
   const grey = (get, alpha) => {
     const c = canvasOf(W, H);
@@ -132,8 +133,8 @@ export function prepare(light, dark, cfg, scale = 1) {
   };
   const shade = grey((i) => {
     if (wd[i] > 0.5) return clamp(lum[i] / refW);
-    const fold = cfg.crisp && up[i] > 0.98 ? Math.max(0.75, Math.min(1.2, 1 + 0.4 * ((fine[i] + 6) / (wide[i] + 6) - 1))) : 1;
-    return clamp(Math.pow(clamp(lum[i] / refF), 1.35) * fold);
+    const fold = cfg.crisp ? Math.max(0.75, Math.min(1.2, 1 + 0.4 * ((fine[i] + 6) / (wide[i] + 6) - 1))) : 1;
+    return clamp(Math.pow(clamp(lum[i] / refF), 1.3) * fold);
   });
   const upMask = grey((i) => up[i], true);
   const woodMask = grey((i) => wd[i], true);

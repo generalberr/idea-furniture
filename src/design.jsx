@@ -18,7 +18,7 @@ export const DESIGNS = {
     shown: "3-Seater",
     variants: {
       "2-Seater": {
-        light: "/arc2-ivory.jpg", dark: "/arc2-onyx.jpg", crisp: true, woodTop: 660, floorY: 690,
+        light: "/arc2-ivory.jpg?v=2", dark: "/arc2-onyx.jpg?v=2", crisp: true, woodTop: 660, floorY: 690,
         legs: [[[240, 655], [296, 672], [304, 704], [298, 790], [240, 790]], [[1296, 655], [1241, 672], [1231, 704], [1238, 790], [1296, 790]], [[329, 703.5], [368, 703.5], [368, 730], [329, 730]], [[748, 703.5], [786, 703.5], [786, 742], [748, 742]], [[1167, 703.5], [1208, 703.5], [1208, 730], [1167, 730]]],
         view: { x: 40, y: 243, w: 1456, h: 567 },
         parts: [{ key: "cushions", label: "Back cushions", z: -1, over: 1.5, polys: [

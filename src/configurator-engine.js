@@ -263,12 +263,15 @@ function softShape(x, prep, poly, size, dark, dx, dy, inverse) {
   x.restore();
 }
 
-function roundEdge(x, prep, poly, side) {
+function roundEdge(x, prep, poly, side, tucked) {
   x.save();
   prep.trace(x, poly);
   x.clip();
-  softShape(x, prep, poly, 9, 0.5, -2 * side, -1, true);
-  softShape(x, prep, poly, 38, 0.36, -10 * side, -3, true);
+  if (tucked) softShape(x, prep, poly, 8, 0.45, -1 * side, 0.5, true);
+  else {
+    softShape(x, prep, poly, 9, 0.5, -2 * side, -1, true);
+    softShape(x, prep, poly, 38, 0.36, -10 * side, -3, true);
+  }
   x.restore();
 }
 
@@ -298,7 +301,8 @@ export function render(canvas, prep, tiles, opts = {}) {
     // a pillow leaning on what is behind it: a tight dark contact line and a wide soft shadow
     if (part.cast) part.polys.forEach((poly, i) => {
       if (!part.cast[i]) return;
-      [[10, 0.55, 2, 2], [34, 0.5, 9, 6], [80, 0.34, 20, 10]].forEach(([size, dark, dx, dy]) => softShape(cx, prep, poly, size, dark, dx * part.cast[i], dy));
+      // seats sit against the arms, so their shadow goes up and outwards, tight in the gap
+      (part.tucked ? [[8, 0.7, 1, -1], [24, 0.5, 5, -4], [64, 0.4, 13, -10]] : [[10, 0.55, 2, 2], [34, 0.5, 9, 6], [80, 0.34, 20, 10]]).forEach(([size, dark, dx, dy]) => softShape(cx, prep, poly, size, dark, dx * part.cast[i], dy));
     });
     part.polys.forEach((poly, i) => {
       fill(lx, tile, (part.angles && part.angles[i]) || 0, poly[0][0] + 37 * i, poly[0][1] + 23 * i);
@@ -313,7 +317,7 @@ export function render(canvas, prep, tiles, opts = {}) {
     const sx = shaded.getContext("2d");
     sx.drawImage(layer, 0, 0);
     // the far edge turns away from the light, which makes the pillow look filled
-    if (part.cast) part.polys.forEach((poly, i) => { if (part.cast[i]) roundEdge(sx, prep, poly, part.cast[i]); });
+    if (part.cast) part.polys.forEach((poly, i) => { if (part.cast[i]) roundEdge(sx, prep, poly, part.cast[i], part.tucked); });
     sx.globalCompositeOperation = "multiply";
     sx.drawImage(prep.shade, 0, 0);
     sx.globalCompositeOperation = "destination-in";

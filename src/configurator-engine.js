@@ -248,6 +248,30 @@ export function makeTile(img, size, filter, crop) {
 
 /* ------------------------------------------------------------------ render */
 
+/** Paints only the soft shadow of a contour (the shape itself is drawn off canvas). */
+function softShape(x, prep, poly, size, dark, dx, dy, inverse) {
+  const far = prep.W * 3;
+  x.save();
+  x.shadowColor = `rgba(12, 8, 6, ${dark})`;
+  x.shadowBlur = size * prep.scale;
+  x.shadowOffsetX = far + dx * prep.scale;
+  x.shadowOffsetY = dy * prep.scale;
+  x.fillStyle = "#000";
+  x.translate(-far, 0);
+  prep.trace(x, poly);
+  if (inverse) { x.rect(-prep.W, -prep.H, prep.W * 3, prep.H * 3); x.fill("evenodd"); } else x.fill();
+  x.restore();
+}
+
+function roundEdge(x, prep, poly, side) {
+  x.save();
+  prep.trace(x, poly);
+  x.clip();
+  softShape(x, prep, poly, 9, 0.5, -2 * side, -1, true);
+  softShape(x, prep, poly, 38, 0.36, -10 * side, -3, true);
+  x.restore();
+}
+
 /** tiles: { body, parts: { key: tile }, wood } from makeTile, sized for the output (px x prep.scale).
     A part with no tile of its own follows the body; no body tile keeps the photo's fabric. */
 export function render(canvas, prep, tiles, opts = {}) {
@@ -271,16 +295,25 @@ export function render(canvas, prep, tiles, opts = {}) {
     if (!tile) return;
     const layer = canvasOf(W, H);
     const lx = layer.getContext("2d");
+    // a pillow leaning on what is behind it: a tight dark contact line and a wide soft shadow
+    if (part.cast) part.polys.forEach((poly, i) => {
+      if (!part.cast[i]) return;
+      [[10, 0.55, 2, 2], [34, 0.5, 9, 6], [80, 0.34, 20, 10]].forEach(([size, dark, dx, dy]) => softShape(cx, prep, poly, size, dark, dx * part.cast[i], dy));
+    });
     part.polys.forEach((poly, i) => {
       fill(lx, tile, (part.angles && part.angles[i]) || 0, poly[0][0] + 37 * i, poly[0][1] + 23 * i);
       prep.trace(lx, poly);
       lx.fill();
       // run a little past the contour into the dark crease, so nothing shows through at a seam
+      // (front pillows skip this: what is behind them already runs on underneath)
+      if (part.cast && part.cast[i]) return;
       lx.strokeStyle = lx.fillStyle; lx.lineJoin = "round"; lx.lineWidth = (part.over || 3) * scale; lx.stroke();
     });
     const shaded = canvasOf(W, H);
     const sx = shaded.getContext("2d");
     sx.drawImage(layer, 0, 0);
+    // the far edge turns away from the light, which makes the pillow look filled
+    if (part.cast) part.polys.forEach((poly, i) => { if (part.cast[i]) roundEdge(sx, prep, poly, part.cast[i]); });
     sx.globalCompositeOperation = "multiply";
     sx.drawImage(prep.shade, 0, 0);
     sx.globalCompositeOperation = "destination-in";

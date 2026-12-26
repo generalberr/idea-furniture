@@ -48,5 +48,109 @@
         "photo": "/chair-curve-oak.jpg"
       }
     ]
+  },
+  {
+    "id": 1003,
+    "cat": "Living Room",
+    "name": "Column Coffee Table",
+    "mat": "Solid walnut or solid oak",
+    "price": 0,
+    "tag": "New",
+    "desc": "The low version of the Column Dining Table: an oval top on two oval columns, with a shelf between them for books and magazines.",
+    "dims": "W120 × D65 × H38 cm",
+    "sizes": [
+      "100 cm",
+      "120 cm",
+      "140 cm"
+    ],
+    "colors": [
+      {
+        "n": "Walnut",
+        "h": "#6B4A36",
+        "photo": "/coffee-column-walnut.jpg"
+      },
+      {
+        "n": "Natural oak",
+        "h": "#C9A96E",
+        "photo": "/coffee-column-oak.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1004,
+    "cat": "Bedroom",
+    "name": "Curve Bedside Table",
+    "mat": "Solid walnut or solid oak",
+    "price": 0,
+    "tag": "New",
+    "desc": "One drawer with an open shelf below it, in a rounded case on four short legs. The drawer opens by a curved cut in its top edge, so there is no handle to catch on.",
+    "dims": "W50 × D42 × H55 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Walnut",
+        "h": "#6B4A36",
+        "photo": "/bedside-curve-walnut.jpg"
+      },
+      {
+        "n": "Natural oak",
+        "h": "#C9A96E",
+        "photo": "/bedside-curve-oak.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1005,
+    "cat": "Office",
+    "name": "Curve Desk",
+    "mat": "Solid walnut or solid oak",
+    "price": 0,
+    "tag": "New",
+    "desc": "Two shallow drawers under a rounded top, on four tapered legs. The drawers open by a curved cut in their top edge, like the Curve Bedside Table.",
+    "dims": "W140 × D70 × H76 cm",
+    "sizes": [
+      "120 cm",
+      "140 cm",
+      "160 cm"
+    ],
+    "colors": [
+      {
+        "n": "Walnut",
+        "h": "#6B4A36",
+        "photo": "/desk-curve-walnut.jpg"
+      },
+      {
+        "n": "Natural oak",
+        "h": "#C9A96E",
+        "photo": "/desk-curve-oak.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1006,
+    "cat": "Office",
+    "name": "Curve Bookcase",
+    "mat": "Solid walnut or solid oak",
+    "price": 0,
+    "tag": "New",
+    "desc": "Four open shelves for the things worth showing, and two closed doors at the bottom for the rest. A rounded frame on short tapered legs.",
+    "dims": "W100 × D36 × H185 cm",
+    "sizes": [
+      "80 cm",
+      "100 cm",
+      "120 cm"
+    ],
+    "colors": [
+      {
+        "n": "Walnut",
+        "h": "#6B4A36",
+        "photo": "/bookcase-curve-walnut.jpg"
+      },
+      {
+        "n": "Natural oak",
+        "h": "#C9A96E",
+        "photo": "/bookcase-curve-oak.jpg"
+      }
+    ]
   }
 ]

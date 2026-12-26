@@ -6,6 +6,7 @@ import { useFabrics, FabricPicker, Swatch, fabricImg, fabricName, TYPE_LABEL } f
 import { WOODS, FINISHES, WoodPhoto, woodName } from "./woods";
 import CURVE from "./curve.json"; // outlines of the Curve pieces
 import DUNE from "./dune.json"; // and of the Dune corner sofa
+import BONBON from "./bonbon.json"; // and of the four Bonbon sofas
 
 /* ==================================================================== bases */
 /* A base sofa is a photo pair of the same shot: a light version (gives the
@@ -16,9 +17,26 @@ import DUNE from "./dune.json"; // and of the Dune corner sofa
    The Curve pieces have a ready cut-out instead of the dark photo (`matte`). They were
    photographed in walnut, so walnut keeps the wood in the photo. A design with `set` holds
    several pieces of furniture: choices apply to all of them unless one is given its own.
-   `mirror` shows a photo the other way round, `noWood` is for pieces with no wood in sight. */
+   `mirror` shows a photo the other way round, `noWood` is for pieces with no wood to choose.
+   `apart` is for models that each keep their own choices; `base` names what the first fabric
+   goes on, and `start` holds the Warde numbers a model opens with. */
 
 export const DESIGNS = {
+  "bonbon-sofa": {
+    name: "Bonbon Sofa",
+    line: "Soft seat, round feet, a back you can play with.",
+    noun: "sofa",
+    noWood: true,
+    apart: true,
+    base: "seat",
+    shown: "Duo",
+    variants: {
+      Duo: { ...BONBON.Duo, title: "Bonbon Duo Sofa", line: "Two back rolls and a walnut post.", photo: "/bonbon-duo.jpg", start: { body: "107159", parts: { left: "104958", right: "104958" } } },
+      Bloom: { ...BONBON.Bloom, title: "Bonbon Bloom Sofa", line: "One long roll with brass rings.", photo: "/bonbon-bloom.jpg", start: { body: "353151", parts: { ends: "270070", middle: "90840" } } },
+      Moss: { ...BONBON.Moss, title: "Bonbon Moss Sofa", line: "Two ribbed rolls on brass posts.", photo: "/bonbon-moss.jpg", start: { body: "97244", parts: { left: "110276", right: "110276" } } },
+      Mosaic: { ...BONBON.Mosaic, title: "Bonbon Mosaic Sofa", line: "Four cushions, four fabrics.", photo: "/bonbon-mosaic.jpg", start: { body: "3690", parts: { one: "35055", two: "48549", band: "277101", three: "246013", four: "277101" } } },
+    },
+  },
   "dune-corner-sofa": {
     name: "Dune Corner Sofa",
     line: "Low, deep and quilted, with a loose ottoman.",
@@ -232,13 +250,13 @@ export function DesignIndex() {
         <h1 className="h1">Create your own</h1>
         <p className="lead">Pick a piece, then choose the fabric for each part and the wood where it shows. You'll see it change as you go, and your design comes to us with your quote.</p>
       </header>
-      {Object.entries(DESIGNS).sort((a, b) => (b[1].set ? 1 : 0) - (a[1].set ? 1 : 0)).map(([slug, d]) => (
+      {Object.entries(DESIGNS).sort((a, b) => (b[1].set ? 2 : b[1].apart ? 1 : 0) - (a[1].set ? 2 : a[1].apart ? 1 : 0)).map(([slug, d]) => (
         <section key={slug} className="dgroup">
           <div className="section__head">
             <h2 className="h2">The {d.name}</h2>
             {d.set && <Link className="link" to="/piece/curve-living-room-set">See the full room</Link>}
           </div>
-          <ul className={`dbases${d.set ? " dbases--4" : ""}`}>
+          <ul className={`dbases${d.set || d.apart ? " dbases--4" : ""}`}>
             {Object.entries(d.variants).map(([size, v]) => (
               <li key={size}>
                 <Link className="dbase" to={`/design/${slug}?size=${encodeURIComponent(size)}`}>
@@ -279,10 +297,17 @@ export default function Design() {
   // the choices: for the whole design, and for any piece of a set that has been given its own
   const [shared, setShared] = useState(START);
   const [own, setOwn] = useState({});
-  const { body, parts: partFabric, wood, finish } = own[size] || shared; // partFabric: part key -> fabric; missing means same as the sofa
+  // models kept apart open in the fabrics they were photographed in, or the closest Warde has
+  const opening = useMemo(() => {
+    if (!spec || !spec.apart || !v.start) return START;
+    const find = (n) => list.find((x) => x.number === n) || null;
+    const parts = Object.fromEntries(Object.entries(v.start.parts).map(([k, n]) => [k, find(n)]).filter(([, x]) => x));
+    return { ...START, body: find(v.start.body), parts };
+  }, [spec, v, list]);
+  const { body, parts: partFabric, wood, finish } = own[size] || (spec && spec.apart ? opening : shared); // partFabric: part key -> fabric; missing means same as the sofa
   const change = (patch) => {
     const apply = (c) => ({ ...c, ...(typeof patch === "function" ? patch(c) : patch) });
-    if (own[size]) setOwn((o) => ({ ...o, [size]: apply(o[size]) }));
+    if (own[size] || (spec && spec.apart)) setOwn((o) => ({ ...o, [size]: apply(o[size] || opening) }));
     else setShared(apply);
   };
   const setBody = (f) => change({ body: f });
@@ -349,13 +374,14 @@ export default function Design() {
   }
 
   const noun = v.noun || spec.noun;
-  const Noun = noun.replace(/^./, (c) => c.toUpperCase());
-  const thing = spec.set ? v.title : spec.name;
+  const base = spec.base || noun; // what the first fabric covers
+  const Base = base.replace(/^./, (c) => c.toUpperCase());
+  const thing = spec.set || spec.apart ? v.title : spec.name;
   // "sofa Warde 143321, scatter pillows Warde 104995": parts that follow the sofa go without saying
   const describe = (piece, c, as) => {
     if (piece.bare) return "";
     const other = piece.parts.filter((p) => c.parts[p.key]).map((p) => `${p.label.toLowerCase()} ${fabricName(c.parts[p.key])}`);
-    return [`${as || piece.noun || spec.noun} ${c.body ? fabricName(c.body) : "as photographed"}`, ...other].join(", ");
+    return [`${as || spec.base || piece.noun || spec.noun} ${c.body ? fabricName(c.body) : "as photographed"}`, ...other].join(", ");
   };
   const fabricLine = describe(v, { body, parts: partFabric });
   const woodLine = spec.noWood ? "" : woodName(wood, f);
@@ -368,7 +394,7 @@ export default function Design() {
       small.width = 1200; small.height = Math.round((1200 * c.height) / c.width);
       small.getContext("2d").drawImage(c, 0, 0, small.width, small.height);
       photo = small.toDataURL("image/jpeg", 0.85); } catch (e) { photo = v.light; }
-    if (!whole) { openQuote({ piece: `${thing}, own design`, size: spec.set ? undefined : size, fabric: fabricLine || undefined, wood: woodLine || undefined, photo }); return; }
+    if (!whole) { openQuote({ piece: `${thing}, own design`, size: spec.set || spec.apart ? undefined : size, fabric: fabricLine || undefined, wood: woodLine || undefined, photo }); return; }
     // the whole set: say it once if every piece is the same, piece by piece if not
     const all = Object.entries(spec.variants);
     const list = (pieces, say) => {
@@ -406,22 +432,22 @@ export default function Design() {
         <span>{spec.name}</span>
       </nav>
       <header className="design__head">
-        <h1 className="h1">Design your {spec.name}</h1>
-        <p className="lead">{spec.set ? "Choose fabrics and wood for one piece and the rest follow, or give a piece its own. The picture changes as you go." : spec.noWood ? "Choose the fabric for the whole sofa, then change any part or pillow you like. The picture changes as you go." : "Choose the fabric for each part, then the wood for the base. The picture changes as you go."}</p>
+        <h1 className="h1">Design your {spec.apart ? thing : spec.name}</h1>
+        <p className="lead">{spec.set ? "Choose fabrics and wood for one piece and the rest follow, or give a piece its own. The picture changes as you go." : spec.apart ? "Choose a fabric for the seat and another for each part of the back. The picture changes as you go." : spec.noWood ? "Choose the fabric for the whole sofa, then change any part or pillow you like. The picture changes as you go." : "Choose the fabric for each part, then the wood for the base. The picture changes as you go."}</p>
       </header>
 
       <div className="design__grid">
         <div className="design__stage">
           <div className={`design__pic${busy ? " is-busy" : ""}`} style={{ aspectRatio: `${v.view.w} / ${v.view.h}` }}>
             {!prep && !failed && <img src={v.light} alt="" style={v.matte ? { position: "absolute", maxWidth: "none", transform: v.mirror ? "scaleX(-1)" : "none", height: "auto", width: `${(1536 / v.view.w) * 100}%`, left: `${(-v.view.x / v.view.w) * 100}%`, top: `${(-v.view.y / v.view.h) * 100}%` } : undefined} />}
-            <canvas ref={shown} role="img" aria-label={`${thing}${spec.set ? "" : ` ${size}`}: ${[fabricLine, woodLine].filter(Boolean).join(", ")}`} hidden={!prep} />
+            <canvas ref={shown} role="img" aria-label={`${thing}${spec.set || spec.apart ? "" : ` ${size}`}: ${[fabricLine, woodLine].filter(Boolean).join(", ")}`} hidden={!prep} />
             {failed && <p className="design__fail">The preview couldn't load. You can still choose and send your design below.</p>}
           </div>
           <dl className="design__sum">
-            {!v.bare && <div><dt>{Noun}</dt><dd>{body ? fabricName(body) : "As photographed"}</dd></div>}
-            {parts.map((p) => <div key={p.key}><dt>{p.label}</dt><dd>{partFabric[p.key] ? fabricName(partFabric[p.key]) : `Same as the ${noun}`}</dd></div>)}
+            {!v.bare && <div><dt>{Base}</dt><dd>{body ? fabricName(body) : "As photographed"}</dd></div>}
+            {parts.map((p) => <div key={p.key}><dt>{p.label}</dt><dd>{partFabric[p.key] ? fabricName(partFabric[p.key]) : `Same as the ${base}`}</dd></div>)}
             {!spec.noWood && <div><dt>Wood</dt><dd>{woodLine}</dd></div>}
-            {!spec.set && <div><dt>{spec.choice || "Size"}</dt><dd>{size}</dd></div>}
+            {!spec.set && !spec.apart && <div><dt>{spec.choice || "Size"}</dt><dd>{size}</dd></div>}
           </dl>
           <p className="design__note">Colour and pattern scale are close but not exact, so we'll show you the real {spec.noWood ? "fabric" : "fabric and wood"} samples before we build.</p>
         </div>
@@ -443,6 +469,18 @@ export default function Design() {
                 <button type="button" className="chip chip--small" aria-pressed={!!own[size]} onClick={() => setOwn((o) => (o[size] ? o : { ...o, [size]: shared }))}>Only {v.qty ? `the ${noun}s` : `this ${noun}`}</button>
               </div>
             </section>
+          ) : spec.apart ? (
+            <section className="dstep">
+              <div className="dstep__head"><h2 className="h3">Model</h2></div>
+              <div className="dpieces" role="group" aria-label="Model">
+                {sizes.map((s) => (
+                  <button key={s} type="button" className="dpiece" aria-pressed={size === s} onClick={() => setSize(s)}>
+                    <img src={spec.variants[s].photo} alt="" />
+                    <span>{s}</span>
+                  </button>
+                ))}
+              </div>
+            </section>
           ) : (
             <section className="dstep">
               <div className="dstep__head"><h2 className="h3">{spec.choice || "Size"}</h2></div>
@@ -452,9 +490,9 @@ export default function Design() {
             </section>
           )}
 
-          {!v.bare && <FabricStep title={`${Noun} fabric`} noun={noun} value={body} onChange={setBody} picks={picks} piece={thing} />}
+          {!v.bare && <FabricStep title={`${Base} fabric`} noun={base} value={body} onChange={setBody} picks={picks} piece={thing} />}
           {parts.map((p) => (
-            <FabricStep key={p.key} title={`${p.label} fabric`} noun={noun} value={partFabric[p.key] || null} picks={picks} piece={`${thing} ${p.label.toLowerCase()}`}
+            <FabricStep key={p.key} title={`${p.label} fabric`} noun={base} value={partFabric[p.key] || null} picks={picks} piece={`${thing} ${p.label.toLowerCase()}`}
               onChange={(fab) => setPartFabric((s) => ({ ...s, [p.key]: fab }))}
               allowSame same={!partFabric[p.key]}
               onSame={(isSame) => setPartFabric((s) => {

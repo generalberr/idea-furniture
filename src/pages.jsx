@@ -16,7 +16,7 @@ const usePlace = () => {
 
 /* ====================================================================== Home */
 
-const ROOM_PICKS = { "Living Room": "Deep L Corner Sofa", Bedroom: "Walnut Platform Bed", Entryway: "Oak Slim Cabinet" };
+const ROOM_PICKS = { "Living Room": "Deep L Corner Sofa", Bedroom: "Walnut Platform Bed", Entryway: "Oak Slim Cabinet", Dining: "Garnet Dining Table", Lighting: "Garnet Floor Lamp" };
 
 export function Home() {
   useTitle("");
@@ -296,11 +296,12 @@ export function Piece() {
   const nowDims = parseDims((p.sizeDims || {})[activeSize]) || dims;
   const photo = photoFor(p, ci, activeSize);
   const badge = badgeFor(p.tag);
-  const woodless = /fully upholstered/i.test(p.mat); // no wood in sight, so none to choose
+  const woodless = /fully upholstered|metal|\brug\b|wine-red finish|mirror-glass/i.test(p.mat); // no bare wood in sight, so none to choose
   const upholstered = UPHOLSTERY.test(`${p.name} ${p.mat} ${p.cat === "Bedroom" || p.cat === "Dining" || p.cat === "Office" ? "" : p.desc}`);
   const context = { piece: p.name, finish: color.n, size: activeSize, photo, fabric: fabric ? fabricName(fabric) : undefined, wood: wood ? woodName(wood.w, wood.f) : undefined };
   const wa = waLink(settings.whatsapp, requestText({ ...context, kind: "quote" }) + `\n${window.location.href}`);
   const inSet = (SETS[p.name] || []).map((s) => ({ ...s, piece: products.find((x) => x.name === s.name) })).filter((s) => s.piece);
+  const isCollection = (x) => /collection$/i.test(x.name); // many pieces in one design, rather than one set for one room
   const partOf = products.find((x) => (SETS[x.name] || []).some((s) => s.name === p.name));
   const design = designLink(p, activeSize);
   const skip = new Set([p.name, partOf && partOf.name, ...inSet.map((s) => s.name)]);
@@ -356,7 +357,7 @@ export function Piece() {
               </div>
             </div>
           )}
-          {p.colors.length === 1 && <p className="option small muted">Shown in {color.n.toLowerCase()}. Other woods and fabrics on request.</p>}
+          {p.colors.length === 1 && <p className="option small muted">Shown in {color.n.toLowerCase()}. Other {woodless && upholstered ? "fabrics" : woodless ? "colours" : upholstered ? "woods and fabrics" : "woods"} on request.</p>}
 
           {p.sizes.length > 0 && (
             <div className="option">
@@ -414,7 +415,7 @@ export function Piece() {
           {design && (
             <Link className="design-link" to={design}>
               <b>{inSet.length ? "Design this living room your way" : `Design your own ${p.name}`}</b>
-              <span>{woodless ? "Pick the fabric for each part and every pillow, and see it change as you go." : upholstered ? `Pick the fabrics and the wood${inSet.length ? " for each piece" : ""}, and see it change as you go.` : "Pick the wood and the finish, and see it change as you go."}</span>
+              <span>{woodless ? "Pick the fabric for each part, and see it change as you go." : upholstered ? `Pick the fabrics and the wood${inSet.length ? " for each piece" : ""}, and see it change as you go.` : "Pick the wood and the finish, and see it change as you go."}</span>
             </Link>
           )}
 
@@ -427,8 +428,10 @@ export function Piece() {
           {!nowDims && p.dims && <p className="option muted">Dimensions: {p.dims}</p>}
 
           <ul className="notes">
-            <li><b>Made to order.</b> Built for you in our workshop{settings.leadTime ? `, usually ready in ${settings.leadTime}` : ""}.</li>
-            {woodless
+            <li><b>Made to order.</b> {woodless && !upholstered ? "Made for you once you order" : "Built for you in our workshop"}{settings.leadTime ? `, usually ready in ${settings.leadTime}` : ""}.</li>
+            {woodless && !upholstered
+              ? <li><b>Colours.</b> A screen never shows a colour exactly. Ask us for a sample before you order.</li>
+              : woodless
               ? <li><b>Real samples.</b> You see and touch the fabric before we build.</li>
               : <li><b>Natural materials.</b> Grain and tone vary from board to board, so your piece will not be identical to the photo.</li>}
             <li><button className="link" onClick={share}>{copied ? "Link copied" : "Share this piece"}</button></li>
@@ -439,10 +442,10 @@ export function Piece() {
       {inSet.length > 0 && (
         <section className="section section--tight" style={{ paddingTop: 0 }}>
           <div className="section__head">
-            <h2 className="h2">What's in the set</h2>
+            <h2 className="h2">{isCollection(p) ? `The ${inSet.length} pieces` : "What's in the set"}</h2>
             {design && <Link className="link" to={design}>Change the fabrics and wood</Link>}
           </div>
-          <ul className="setlist">
+          <ul className={`setlist${inSet.length > 8 && inSet.length % 5 === 0 ? " setlist--many" : ""}`}>
             {inSet.map((s) => {
               const d = parseDims((s.piece.sizeDims || {})[s.size] || s.piece.dims);
               return (
@@ -464,8 +467,8 @@ export function Piece() {
           <Link className="partof" to={`/piece/${partOf.slug}`}>
             <span className="partof__pic"><Pic src={photoFor(partOf)} alt={`The full ${partOf.name}`} /></span>
             <span className="partof__text">
-              <span className="h2">See it with the full set</span>
-              <span className="lead">{(SETS[partOf.name] || []).map((s) => (s.qty > 1 ? `${s.qty} ${s.label.toLowerCase()}s` : s.label.toLowerCase())).join(", ").replace(/, ([^,]*)$/, " and $1").replace(/^./, (c) => c.toUpperCase())}, all in the same design.</span>
+              <span className="h2">{isCollection(partOf) ? "See the whole collection" : "See it with the full set"}</span>
+              <span className="lead">{isCollection(partOf) ? `${SETS[partOf.name].length} pieces for the living room and the dining room` : (SETS[partOf.name] || []).map((s) => (s.qty > 1 ? `${s.qty} ${s.label.toLowerCase()}s` : s.label.toLowerCase())).join(", ").replace(/, ([^,]*)$/, " and $1").replace(/^./, (c) => c.toUpperCase())}, all in the same design.</span>
               <span className="link">See the {partOf.name}</span>
             </span>
           </Link>

@@ -45,7 +45,7 @@ export const badgeFor = (tag) => {
   return "";
 };
 
-export const CATEGORY_ORDER = ["Living Room", "Bedroom", "Dining", "Office", "Entryway"];
+export const CATEGORY_ORDER = ["Living Room", "Bedroom", "Dining", "Office", "Entryway", "Lighting"];
 export const sortCategories = (cats) =>
   [...cats].sort((a, b) => {
     const ia = CATEGORY_ORDER.indexOf(a), ib = CATEGORY_ORDER.indexOf(b);
@@ -175,12 +175,35 @@ export const SETS = {
     { name: "Curve Armchair", qty: 2, label: "Armchair" },
     { name: "Curve Coffee Table", label: "Coffee table" },
   ],
+  "Opal Living Room Set": [
+    { name: "Opal Corner Sofa", label: "Corner sofa" },
+    { name: "Opal Armchair", qty: 2, label: "Armchair" },
+    { name: "Opal Pouf", qty: 2, label: "Pouf" },
+    { name: "Opal Coffee Tables", label: "Coffee tables" },
+  ],
+  "Garnet Collection": [
+    { name: "Garnet Sofa", label: "Curved sofa" },
+    { name: "Garnet Armchair", label: "Armchair" },
+    { name: "Garnet Coffee Tables", label: "Coffee tables" },
+    { name: "Garnet Side Table", label: "Side table" },
+    { name: "Garnet Dining Table", label: "Dining table" },
+    { name: "Garnet Dining Armchair", label: "Dining armchair" },
+    { name: "Garnet Dining Chair", label: "Dining chair" },
+    { name: "Garnet Sideboard", label: "Sideboard" },
+    { name: "Garnet Floor Lamp", label: "Floor lamp" },
+    { name: "Garnet Table Lamp", label: "Table lamp" },
+    { name: "Garnet Rug", label: "Rug" },
+  ],
 };
 
 /* Pieces with an online designer (see design.jsx): where it opens, for the chosen size. */
 const DESIGNERS = {
   "Arc Sofa": (size) => `/design/arc-sofa${size ? `?size=${encodeURIComponent(size)}` : ""}`,
   "Curve Living Room Set": () => "/design/curve-living-room",
+  "Bonbon Duo Sofa": () => "/design/bonbon-sofa?size=Duo",
+  "Bonbon Bloom Sofa": () => "/design/bonbon-sofa?size=Bloom",
+  "Bonbon Moss Sofa": () => "/design/bonbon-sofa?size=Moss",
+  "Bonbon Mosaic Sofa": () => "/design/bonbon-sofa?size=Mosaic",
   "Dune Corner Sofa": (size) => `/design/dune-corner-sofa${size ? `?size=${encodeURIComponent(size)}` : ""}`,
   "Curve Sofa": (size) => `/design/curve-living-room?size=${encodeURIComponent(size || "3-Seater")}`,
   "Curve Armchair": () => "/design/curve-living-room?size=Armchair",
@@ -210,7 +233,7 @@ export const DEFAULT_SETTINGS = {
   whatsapp: "", phone: "", email: "", city: "", address: "", mapsUrl: "", hours: "",
   instagram: "", facebook: "", tiktok: "",
   leadTime: "",
-  featured: ["Curve Living Room Set", "Walnut Media Wall", "Oak Tufted Bed", "Walnut Bench", "Walnut Low Dresser"],
+  featured: ["Garnet Collection", "Opal Living Room Set", "Curve Living Room Set", "Dune Corner Sofa", "Oak Tufted Bed"],
   testimonials: [],
 };
 

@@ -517,6 +517,9 @@ export async function prepare(light, dark, cfg, scale = 1, form = null) {
     const reach = cfg.matte ? 4.5 : 8;
     for (let i = 0; i < n; i += 1) ok[i] = off[i] > (cfg.matte ? 3.5 : 5) && i / W < low ? 1 : 0;
     const cnt = blur(ok, W, H, 7);
+    // a sliver of wall between two pieces, next to a metal foot: leave it as photographed
+    const still = cfg.still && new Uint8Array(n);
+    (cfg.still || []).forEach(([l, t, r, b]) => { for (let y = t - vy; y < b - vy; y += 1) still.fill(1, y * W + l - vx, y * W + r - vx); });
     // right beside the piece, where a foot meets the floor in its own small shadow
     const by = cfg.matte ? off.map((v, i) => (v > 1.8 && v < 5 && i / W < low ? 1 : 0)) : null;
     const byCnt = by && blur(by, W, H, 2, 1);
@@ -525,6 +528,7 @@ export async function prepare(light, dark, cfg, scale = 1, form = null) {
       const bySum = by && blur(by.map((v, i) => v * im.data[i * 4 + k]), W, H, 2, 1);
       for (let i = 0; i < n; i += 1) {
         if (i / W >= low || off[i] > reach || deep[i] > 8 || cnt[i] < 0.004) continue;
+        if (still && still[i]) continue;
         if (cfg.matte && off[i] > 1.8 && im.data[i * 4 + k] < sum[i] / cnt[i]) continue; // a real shadow
         const f = clamp((reach - off[i]) / (reach > 5 ? 3 : 2));
         let to = sum[i] / cnt[i];

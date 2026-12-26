@@ -514,7 +514,8 @@ button.row:hover, .row[aria-current="true"] { background: var(--paper); }
 .dpiece[aria-pressed="true"] { color: var(--ink); font-weight: 500; }
 .dpiece[aria-pressed="true"] img { outline: 1.5px solid var(--ink); outline-offset: 3px; }
 .setlist { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(24px, 3vw, 40px) clamp(14px, 1.8vw, 26px); }
-.setcard { display: grid; gap: 4px; }
+.setlist--many { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.setcard { display: grid; gap: 4px; align-content: start; }
 .setcard b { font-family: var(--serif); font-weight: 400; font-size: 1.25rem; margin-top: 10px; }
 .setcard > span:last-child { color: var(--ink-2); font-size: 0.9rem; }
 .partof { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
@@ -545,7 +546,7 @@ button.row:hover, .row[aria-current="true"] { background: var(--paper); }
 }
 @media (max-width: 860px) {
   .dbases { grid-template-columns: 1fr 1fr; }
-  .setlist { grid-template-columns: 1fr 1fr; }
+  .setlist, .setlist--many { grid-template-columns: 1fr 1fr; }
   .partof { grid-template-columns: 1fr; }
   .fab__filters { position: static; }
   .fsheet { grid-template-columns: 1fr; max-height: none; height: 100%; }

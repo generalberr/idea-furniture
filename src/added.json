@@ -154,6 +154,44 @@
     ]
   },
   {
+    "id": 1012,
+    "cat": "Living Room",
+    "name": "Garnet Collection",
+    "mat": "Walnut, bouclé, velvet and dark marble",
+    "price": 0,
+    "tag": "New",
+    "lead": true,
+    "desc": "Deep wine red, dark walnut and brown marble around one big curved sofa. Eleven pieces for the living and dining room that all belong together. Take the whole room or start with one piece.",
+    "dims": "",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Walnut, grey bouclé and wine red",
+        "h": "#5B1F2A",
+        "photo": "/garnet-all.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1024,
+    "cat": "Living Room",
+    "name": "Opal Living Room Set",
+    "mat": "Fully upholstered, with mirror-glass tables",
+    "price": 0,
+    "tag": "New",
+    "lead": true,
+    "desc": "Soft round shapes in cream, light blue and wine red: a big corner sofa, two armchairs, two poufs and a pair of coffee tables. Order the whole set or only the pieces you need.",
+    "dims": "",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Cream corduroy, light blue and wine red",
+        "h": "#D9CDBD",
+        "photo": "/opal-room.jpg"
+      }
+    ]
+  },
+  {
     "id": 1007,
     "cat": "Living Room",
     "name": "Curve Living Room Set",
@@ -168,7 +206,7 @@
       {
         "n": "Walnut and ivory linen",
         "h": "#6B4A36",
-        "photo": "/living-curve.jpg"
+        "photo": "/living-curve-home.jpg"
       }
     ]
   },
@@ -202,6 +240,239 @@
         "photos": {
           "Corner on the right": "/dune-studio-right.jpg"
         }
+      }
+    ]
+  },
+  {
+    "id": 1029,
+    "cat": "Living Room",
+    "name": "Bonbon Duo Sofa",
+    "mat": "Fully upholstered, walnut post and feet, brass details",
+    "price": 0,
+    "tag": "New",
+    "lead": true,
+    "desc": "A small sofa with one soft, rounded seat and two back rolls, one on each side of a round walnut post. It stands on four walnut balls. Each part can have its own fabric.",
+    "dims": "W150 × D80 × H82 cm",
+    "sizes": [
+      "150 cm",
+      "180 cm",
+      "210 cm"
+    ],
+    "colors": [
+      {
+        "n": "Sand bouclé and terracotta velvet",
+        "h": "#B0654A",
+        "photo": "/bonbon-duo.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1030,
+    "cat": "Living Room",
+    "name": "Bonbon Bloom Sofa",
+    "mat": "Fully upholstered, brass rings and feet",
+    "price": 0,
+    "tag": "New",
+    "lead": true,
+    "desc": "One long roll runs along the back, held by two brass rings. The middle is made for a pattern and the round ends for a plain colour, so it can be as quiet or as loud as you like.",
+    "dims": "W150 × D80 × H82 cm",
+    "sizes": [
+      "150 cm",
+      "180 cm",
+      "210 cm"
+    ],
+    "colors": [
+      {
+        "n": "Orange, dusty pink and a flower tapestry",
+        "h": "#D0603A",
+        "photo": "/bonbon-bloom.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1031,
+    "cat": "Living Room",
+    "name": "Bonbon Moss Sofa",
+    "mat": "Fully upholstered, brass posts and feet",
+    "price": 0,
+    "tag": "New",
+    "lead": true,
+    "desc": "Two thick back rolls with fine stitched ribs seem to float above the seat on slim brass posts. The calmest of the four Bonbon sofas.",
+    "dims": "W150 × D80 × H82 cm",
+    "sizes": [
+      "150 cm",
+      "180 cm",
+      "210 cm"
+    ],
+    "colors": [
+      {
+        "n": "Taupe bouclé and olive velvet",
+        "h": "#4A4F31",
+        "photo": "/bonbon-moss.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1032,
+    "cat": "Living Room",
+    "name": "Bonbon Mosaic Sofa",
+    "mat": "Fully upholstered, brass posts and feet",
+    "price": 0,
+    "tag": "New",
+    "lead": true,
+    "desc": "Four cushions side by side, two round and two square, each in its own fabric. Mix colours and patterns, or keep them all the same.",
+    "dims": "W150 × D80 × H82 cm",
+    "sizes": [
+      "150 cm",
+      "180 cm",
+      "210 cm"
+    ],
+    "colors": [
+      {
+        "n": "Cream bouclé with mustard, sage, rust and flowers",
+        "h": "#C99A2C",
+        "photo": "/bonbon-mosaic.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1025,
+    "cat": "Living Room",
+    "name": "Opal Corner Sofa",
+    "mat": "Fully upholstered, in ribbed corduroy",
+    "price": 0,
+    "tag": "New",
+    "lead": true,
+    "desc": "One long straight section and one big round one, on a low base with soft edges. The back blocks stand apart from each other, so it looks light even at this size. The cushions come with it.",
+    "dims": "W480 × D300 × H72 cm",
+    "sizes": [
+      "420 cm",
+      "480 cm",
+      "540 cm"
+    ],
+    "colors": [
+      {
+        "n": "Cream corduroy",
+        "h": "#D9CDBD",
+        "photo": "/opal-sofa.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1026,
+    "cat": "Living Room",
+    "name": "Opal Armchair",
+    "mat": "Fully upholstered, in a flower-pattern fabric",
+    "price": 0,
+    "tag": "New",
+    "lead": true,
+    "desc": "A thick round seat between two tall rounded arms, with one soft roll to lean on. Covered all over in light blue with branches and small flowers.",
+    "dims": "W88 × D85 × H76 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Light blue with flowers",
+        "h": "#AFC0CC",
+        "photo": "/opal-armchair.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1027,
+    "cat": "Living Room",
+    "name": "Opal Pouf",
+    "mat": "Fully upholstered, in velvet",
+    "price": 0,
+    "tag": "New",
+    "lead": true,
+    "desc": "Thick velvet rolls stacked like a knitted ball, held together by one wide band over the top. A seat, a footrest or a small table with a tray on it.",
+    "dims": "W55 × D50 × H46 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Wine-red velvet",
+        "h": "#5E2433",
+        "photo": "/opal-pouf.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1028,
+    "cat": "Living Room",
+    "name": "Opal Coffee Tables",
+    "mat": "Mirror-glass tops, matt beige bases",
+    "price": 0,
+    "tag": "New",
+    "lead": true,
+    "desc": "Two rounded tables shaped like pebbles, one larger and one smaller. The dark mirror tops reflect the light, and the thick bases keep them steady.",
+    "dims": "W150 × D90 × H38 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Bronze mirror and beige",
+        "h": "#7A6A5C",
+        "photo": "/opal-coffee.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1013,
+    "cat": "Living Room",
+    "name": "Garnet Sofa",
+    "mat": "Fully upholstered, in soft bouclé",
+    "price": 0,
+    "tag": "New",
+    "lead": true,
+    "desc": "A wide curved sofa made of three rounded sections. The back is high in the middle and drops down softly at the ends. It comes with two ball cushions.",
+    "dims": "W360 × D160 × H75 cm",
+    "sizes": [
+      "320 cm",
+      "360 cm",
+      "400 cm"
+    ],
+    "colors": [
+      {
+        "n": "Grey bouclé",
+        "h": "#B5ACA4",
+        "photo": "/garnet-sofa.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1014,
+    "cat": "Living Room",
+    "name": "Garnet Armchair",
+    "mat": "Fully upholstered, in a patterned weave",
+    "price": 0,
+    "tag": "New",
+    "lead": true,
+    "desc": "A thick round back that rolls into the arms, a deep seat and short round legs, all covered in one woven pattern of wine red, beige and grey-blue.",
+    "dims": "W82 × D78 × H74 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Patterned weave in wine red, beige and grey-blue",
+        "h": "#8C6F68",
+        "photo": "/garnet-armchair.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1015,
+    "cat": "Living Room",
+    "name": "Garnet Coffee Tables",
+    "mat": "Dark brown marble, walnut bases",
+    "price": 0,
+    "tag": "New",
+    "lead": true,
+    "desc": "Three tables at different heights that slide over each other: two larger ones and a small one in between. Use them as one group or move them around the room.",
+    "dims": "W165 × D110 × H42 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Dark brown marble and walnut",
+        "h": "#4A3026",
+        "photo": "/garnet-coffee.jpg"
       }
     ]
   },
@@ -292,6 +563,170 @@
         "n": "Natural oak",
         "h": "#C9A96E",
         "photo": "/coffee-curve-oak.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1016,
+    "cat": "Dining",
+    "name": "Garnet Dining Table",
+    "mat": "Solid walnut",
+    "price": 0,
+    "tag": "New",
+    "lead": true,
+    "desc": "An oval walnut top on three carved columns, each one a slightly different shape. There are no legs at the corners, so everyone has room.",
+    "dims": "W220 × D110 × H75 cm",
+    "sizes": [
+      "200 cm",
+      "220 cm",
+      "260 cm"
+    ],
+    "colors": [
+      {
+        "n": "Walnut",
+        "h": "#5A3B2A",
+        "photo": "/garnet-dining-table.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1017,
+    "cat": "Dining",
+    "name": "Garnet Dining Armchair",
+    "mat": "Solid walnut, velvet",
+    "price": 0,
+    "tag": "New",
+    "lead": true,
+    "desc": "The back wraps around you and becomes the arms. Round padded seat, walnut legs that run up the outside.",
+    "dims": "W64 × D60 × H76 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Walnut and brick-red velvet",
+        "h": "#6E2620",
+        "photo": "/garnet-dining-armchair.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1018,
+    "cat": "Dining",
+    "name": "Garnet Dining Chair",
+    "mat": "Solid walnut, velvet",
+    "price": 0,
+    "tag": "New",
+    "lead": true,
+    "desc": "A round padded seat and one thick roll to lean on, held by a slim walnut frame. Light enough to move with one hand.",
+    "dims": "W52 × D54 × H80 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Walnut and brick-red velvet",
+        "h": "#6E2620",
+        "photo": "/garnet-dining-chair.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1019,
+    "cat": "Dining",
+    "name": "Garnet Sideboard",
+    "mat": "Solid walnut",
+    "price": 0,
+    "tag": "New",
+    "lead": true,
+    "desc": "Rounded at both ends and wrapped in upright walnut slats, so it looks good from every side. It stands on two slim legs and a low walnut base.",
+    "dims": "W180 × D45 × H75 cm",
+    "sizes": [
+      "160 cm",
+      "180 cm",
+      "220 cm"
+    ],
+    "colors": [
+      {
+        "n": "Walnut",
+        "h": "#5A3B2A",
+        "photo": "/garnet-sideboard.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1020,
+    "cat": "Living Room",
+    "name": "Garnet Side Table",
+    "mat": "Turned wood, wine-red finish",
+    "price": 0,
+    "tag": "New",
+    "lead": true,
+    "desc": "Three stacked cones in deep wine red. Use it as a stool, or as a small table within reach of your seat.",
+    "dims": "W36 × D36 × H48 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Wine red",
+        "h": "#5B1F2A",
+        "photo": "/garnet-side-table.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1021,
+    "cat": "Lighting",
+    "name": "Garnet Floor Lamp",
+    "mat": "Wine-red metal, marble base",
+    "price": 0,
+    "tag": "New",
+    "lead": true,
+    "desc": "A slim curved stem with a round dome shade, standing on a heavy marble cylinder.",
+    "dims": "W50 × D30 × H190 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Wine red",
+        "h": "#5B1F2A",
+        "photo": "/garnet-floor-lamp.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1022,
+    "cat": "Lighting",
+    "name": "Garnet Table Lamp",
+    "mat": "Wine-red metal",
+    "price": 0,
+    "tag": "New",
+    "lead": true,
+    "desc": "A dome shade on a simple cone foot. Made for the sideboard, a desk or a bedside table.",
+    "dims": "W30 × D30 × H48 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Wine red",
+        "h": "#5B1F2A",
+        "photo": "/garnet-table-lamp.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1023,
+    "cat": "Living Room",
+    "name": "Garnet Rug",
+    "mat": "Wool rug",
+    "price": 0,
+    "tag": "New",
+    "lead": true,
+    "desc": "Thin curved lines on warm beige, with wine-red shapes in two corners and one in grey-blue. It pulls the whole room together.",
+    "dims": "",
+    "sizes": [
+      "240 × 170 cm",
+      "300 × 200 cm",
+      "400 × 300 cm"
+    ],
+    "colors": [
+      {
+        "n": "Beige, wine red and grey-blue",
+        "h": "#CDB79C",
+        "photo": "/garnet-rug.jpg"
       }
     ]
   }

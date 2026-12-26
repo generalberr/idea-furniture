@@ -154,6 +154,20 @@ export const CATALOG = [
     dims: "W160 × D40 × H55 cm", sizes: ["160 cm", "200 cm"], colors: one("Smoked ash", "#9B8B7A", "/shoe-sideboard.jpg") },
 ];
 
+/* Pieces added since the database was filled. They show alongside it until a row with the
+   same name exists there; then the row wins, so the admin can take a piece over by adding it.
+   A price of 0 means no price is shown and the customer asks for a quote. */
+export const ADDED = [
+  { id: 1001, cat: "Dining", name: "Column Dining Table", mat: "Solid walnut or solid oak", price: 0, tag: "New",
+    desc: "A long table on two oval columns, tied together by a low rail. The corners are rounded, the edge is soft to lean on, and there are no corner legs to sit around.",
+    dims: "W220 × D100 × H75 cm", sizes: ["180 cm", "220 cm", "260 cm"],
+    colors: [
+      { n: "Walnut", h: "#6B4A36", photo: "/table-column-walnut.jpg" },
+      { n: "Natural oak", h: "#C9A96E", photo: "/table-column-oak.jpg" },
+    ] },
+];
+const withAdded = (list) => [...list, ...ADDED.filter((a) => !list.some((p) => p.name === a.name)).map((a) => ({ ...a, added: true }))];
+
 /** Carry size-specific photos over to a database row that predates them. */
 const withBundledPhotos = (p) => {
   const base = CATALOG.find((c) => c.name === p.name);
@@ -197,14 +211,14 @@ export function ShopProvider({ children }) {
     try {
       const { data, error } = await supabase.from("products").select("*").order("id", { ascending: true });
       if (error) throw error;
-      const list = (data || []).map(rowToProduct).map(withBundledPhotos);
+      const list = withAdded((data || []).map(rowToProduct).map(withBundledPhotos));
       setProducts(list);
       remember("idea.products", list);
       setSource("live");
       return true;
     } catch (e) {
       // Database unreachable: show the built-in collection rather than an empty shop.
-      setProducts((prev) => prev || CATALOG);
+      setProducts((prev) => prev || withAdded(CATALOG));
       setSource((prev) => (prev === "live" ? prev : "offline"));
       return false;
     }
@@ -227,7 +241,7 @@ export function ShopProvider({ children }) {
   useEffect(() => {
     // Never leave visitors staring at placeholders: after 4s fall back to the built-in set.
     const t = setTimeout(() => {
-      setProducts((prev) => prev || CATALOG);
+      setProducts((prev) => prev || withAdded(CATALOG));
       setSource((prev) => (prev === "loading" ? "offline" : prev));
     }, 4000);
     refreshProducts().finally(() => clearTimeout(t));

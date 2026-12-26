@@ -217,7 +217,7 @@ export function Collection() {
 
   const list = useMemo(() => {
     const l = room ? visible.filter((p) => p.cat === room) : visible;
-    if (sort === "low") return [...l].sort((a, b) => a.price - b.price);
+    if (sort === "low") return [...l].sort((a, b) => (a.price || Infinity) - (b.price || Infinity) || 0); // pieces priced on request go last
     if (sort === "high") return [...l].sort((a, b) => b.price - a.price);
     return l;
   }, [visible, room, sort]);
@@ -291,11 +291,13 @@ export function Piece() {
   if (!p) return <NotFound what="piece" />;
 
   const color = p.colors[ci] || p.colors[0];
-  const activeSize = size || (p.sizes.includes("3-Seater") ? "3-Seater" : p.sizes[0] || "");
-  const photo = photoFor(p, ci, activeSize);
   const dims = parseDims(p.dims);
+  // start on the size in the photo
+  const shownSize = dims && p.sizes.find((s) => s.split(" ").includes(String(dims.w)));
+  const activeSize = size || (p.sizes.includes("3-Seater") ? "3-Seater" : shownSize || p.sizes[0] || "");
+  const photo = photoFor(p, ci, activeSize);
   const badge = badgeFor(p.tag);
-  const upholstered = UPHOLSTERY.test(`${p.name} ${p.mat} ${p.cat === "Bedroom" ? "" : p.desc}`);
+  const upholstered = UPHOLSTERY.test(`${p.name} ${p.mat} ${p.cat === "Bedroom" || p.cat === "Dining" || p.cat === "Office" ? "" : p.desc}`);
   const context = { piece: p.name, finish: color.n, size: activeSize, photo, fabric: fabric ? fabricName(fabric) : undefined, wood: wood ? woodName(wood.w, wood.f) : undefined };
   const wa = waLink(settings.whatsapp, requestText({ ...context, kind: "quote" }) + `\n${window.location.href}`);
   const related = products.filter((x) => x.cat === p.cat && x.id !== p.id && photoFor(x)).slice(0, 3);

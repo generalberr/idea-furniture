@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase, productToRow, IMAGE_BUCKET } from "./supabaseClient";
-import { useShop, CATALOG, CATEGORY_ORDER, DEFAULT_SETTINGS, money, slugify, digits, parseDims, formatDims, photoFor } from "./data";
+import { useShop, CATALOG, ADDED, CATEGORY_ORDER, DEFAULT_SETTINGS, money, slugify, digits, parseDims, formatDims, photoFor } from "./data";
 import { Pic, CloseIcon, WhatsAppIcon, useLayer, useTitle } from "./site";
 
 const STATUSES = ["New", "In progress", "Quoted", "Won", "Closed"];
@@ -304,7 +304,8 @@ function PieceEditor({ initial, categories, featured, onClose, onSaved, say }) {
         return { n: c.n.trim() || "Natural", h: c.h, photo: c.photo || null, ...(photos && Object.keys(photos).length ? { photos } : {}) };
       }),
     });
-    const q = initial ? supabase.from("products").update(row).eq("id", initial.id).select("id") : supabase.from("products").insert(row).select("id");
+    // a piece that shipped with the site has no database row yet, so its first edit creates one
+    const q = initial && !initial.added ? supabase.from("products").update(row).eq("id", initial.id).select("id") : supabase.from("products").insert(row).select("id");
     const { data, error } = await q;
     setBusy(false);
     if (error) return bad("Couldn't save: " + error.message);
@@ -395,6 +396,7 @@ function Pieces({ say, saveSettings }) {
   const [editing, setEditing] = useState(undefined); // undefined closed · null new · product edit
   const [confirmId, setConfirmId] = useState(null);
   const [busy, setBusy] = useState("");
+  const stored = products.filter((p) => !p.added).length;
   const featured = Array.isArray(settings.featured) ? settings.featured : [];
   const closeEditor = useCallback(() => setEditing(undefined), []);
   const stale = products.filter((p) => { const c = CATALOG.find((x) => x.name === p.name); return c && c.desc !== p.desc; }).length;
@@ -414,7 +416,7 @@ function Pieces({ say, saveSettings }) {
   };
   const importAll = async () => {
     setBusy("import");
-    const { error } = await supabase.from("products").insert(CATALOG.map(productToRow));
+    const { error } = await supabase.from("products").insert([...CATALOG, ...ADDED].map(productToRow));
     setBusy("");
     if (error) return say("Couldn't import: " + error.message, true);
     await refreshProducts(); say("Starter catalogue imported");
@@ -438,9 +440,9 @@ function Pieces({ say, saveSettings }) {
   return (
     <>
       <div className="admin__head">
-        <div><h1>Pieces</h1><p className="muted">{products.length} in the database</p></div>
+        <div><h1>Pieces</h1><p className="muted">{stored} in the database{products.length > stored ? `, ${products.length - stored} added with the site` : ""}</p></div>
         <div className="btn-row">
-          {source === "live" && products.length === 0 && <button className="btn btn--ghost" onClick={importAll} disabled={!!busy}>{busy === "import" ? "Importing…" : "Import starter catalogue"}</button>}
+          {source === "live" && stored === 0 && <button className="btn btn--ghost" onClick={importAll} disabled={!!busy}>{busy === "import" ? "Importing…" : "Import starter catalogue"}</button>}
           <button className="btn" onClick={() => setEditing(null)}>Add a piece</button>
         </div>
       </div>
@@ -465,7 +467,7 @@ function Pieces({ say, saveSettings }) {
               <button className="btn btn--ghost btn--small" onClick={() => setEditing(p)} disabled={source !== "live"}>Edit</button>
               {confirmId === p.id
                 ? <button className="btn btn--danger btn--small" onClick={() => remove(p)}>Yes, delete</button>
-                : <button className="btn btn--danger btn--small" onClick={() => setConfirmId(p.id)} disabled={source !== "live"}>Delete</button>}
+                : <button className="btn btn--danger btn--small" onClick={() => setConfirmId(p.id)} disabled={source !== "live" || p.added} title={p.added ? "This piece came with the site. Ask for it to be taken out." : undefined}>Delete</button>}
             </div>
           </div>
         ))}

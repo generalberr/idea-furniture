@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useMemo, useState, useCallback } from "react";
 import { supabase, rowToProduct } from "./supabaseClient";
+import ADDED from "./added.json"; // also read by api/share.js for link previews
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -157,15 +158,7 @@ export const CATALOG = [
 /* Pieces added since the database was filled. They show alongside it until a row with the
    same name exists there; then the row wins, so the admin can take a piece over by adding it.
    A price of 0 means no price is shown and the customer asks for a quote. */
-export const ADDED = [
-  { id: 1001, cat: "Dining", name: "Column Dining Table", mat: "Solid walnut or solid oak", price: 0, tag: "New",
-    desc: "A long table on two oval columns, tied together by a low rail. The corners are rounded, the edge is soft to lean on, and there are no corner legs to sit around.",
-    dims: "W220 × D100 × H75 cm", sizes: ["180 cm", "220 cm", "260 cm"],
-    colors: [
-      { n: "Walnut", h: "#6B4A36", photo: "/table-column-walnut.jpg" },
-      { n: "Natural oak", h: "#C9A96E", photo: "/table-column-oak.jpg" },
-    ] },
-];
+export { ADDED };
 const withAdded = (list) => [...list, ...ADDED.filter((a) => !list.some((p) => p.name === a.name)).map((a) => ({ ...a, added: true }))];
 
 /** Carry size-specific photos over to a database row that predates them. */

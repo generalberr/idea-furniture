@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1001,
+    "cat": "Dining",
+    "name": "Column Dining Table",
+    "mat": "Solid walnut or solid oak",
+    "price": 0,
+    "tag": "New",
+    "desc": "A long table on two oval columns, tied together by a low rail. The corners are rounded, the edge is soft to lean on, and there are no corner legs to sit around.",
+    "dims": "W220 × D100 × H75 cm",
+    "sizes": [
+      "180 cm",
+      "220 cm",
+      "260 cm"
+    ],
+    "colors": [
+      {
+        "n": "Walnut",
+        "h": "#6B4A36",
+        "photo": "/table-column-walnut.jpg"
+      },
+      {
+        "n": "Natural oak",
+        "h": "#C9A96E",
+        "photo": "/table-column-oak.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1002,
+    "cat": "Dining",
+    "name": "Curve Dining Chair",
+    "mat": "Solid walnut or solid oak, linen seat",
+    "price": 0,
+    "tag": "New",
+    "desc": "One wide, curved backrest set on the two back legs, and a padded seat you can have in any Warde fabric. Made to go with the Column Dining Table.",
+    "dims": "W54 × D52 × H78 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Walnut",
+        "h": "#6B4A36",
+        "photo": "/chair-curve-walnut.jpg"
+      },
+      {
+        "n": "Natural oak",
+        "h": "#C9A96E",
+        "photo": "/chair-curve-oak.jpg"
+      }
+    ]
+  }
+]

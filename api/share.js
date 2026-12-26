@@ -5,6 +5,9 @@
 const URL = "https://iqqdoswqrqqykskidakv.supabase.co";
 const KEY = "sb_publishable_7KK8iwAdCziIp0Qo15hC2Q_cxiWPzG2";
 
+// pieces that ship with the site and have no database row yet
+const ADDED = require("../src/added.json").map((p) => ({ id: p.id, name: p.name, material: p.mat, price: p.price, colors: p.colors }));
+
 const slugify = (s) =>
   String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -19,15 +22,13 @@ module.exports = async (req, res) => {
     const r = await fetch(`${URL}/rest/v1/products?select=id,name,material,price,description,colors,image_url`, {
       headers: { apikey: KEY, Authorization: `Bearer ${KEY}` },
     });
-    if (r.ok) {
-      const rows = await r.json();
-      const p = rows.find((x) => slugify(x.name) === slug || `${slugify(x.name)}-${x.id}` === slug);
-      if (p) {
-        const photo = (p.colors && p.colors[0] && p.colors[0].photo) || p.image_url;
-        title = `${p.name} — IDEA Furniture`;
-        desc = [p.material, p.price ? `From $${Number(p.price).toLocaleString("en-US")}` : "", "Made to measure in Lebanon"].filter(Boolean).join(". ") + ".";
-        if (photo) image = /^https?:/.test(photo) ? photo : `${host}${photo}`;
-      }
+    const rows = [...(r.ok ? await r.json() : []), ...ADDED];
+    const p = rows.find((x) => slugify(x.name) === slug || `${slugify(x.name)}-${x.id}` === slug);
+    if (p) {
+      const photo = (p.colors && p.colors[0] && p.colors[0].photo) || p.image_url;
+      title = `${p.name} — IDEA Furniture`;
+      desc = [p.material, p.price ? `From $${Number(p.price).toLocaleString("en-US")}` : "", "Made to measure in Lebanon"].filter(Boolean).join(". ") + ".";
+      if (photo) image = /^https?:/.test(photo) ? photo : `${host}${photo}`;
     }
   } catch (e) {
     /* fall through to the generic card */

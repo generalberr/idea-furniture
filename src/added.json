@@ -152,5 +152,114 @@
         "photo": "/bookcase-curve-oak.jpg"
       }
     ]
+  },
+  {
+    "id": 1007,
+    "cat": "Living Room",
+    "name": "Curve Living Room Set",
+    "mat": "Solid walnut, linen cushions",
+    "price": 0,
+    "tag": "New",
+    "lead": true,
+    "desc": "A full salon in one design: a three-seater, a two-seater, two armchairs and a coffee table. Every seat sits in an open walnut frame, with arms that curve down into the front legs. Order the whole set or only the pieces you need.",
+    "dims": "",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Walnut and ivory linen",
+        "h": "#6B4A36",
+        "photo": "/living-curve.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1008,
+    "cat": "Living Room",
+    "name": "Curve Sofa",
+    "mat": "Solid walnut or solid oak, linen cushions",
+    "price": 0,
+    "tag": "New",
+    "lead": true,
+    "desc": "Thick loose cushions in an open solid-wood frame. The arms curve down into the front legs in one line, so you see the wood from every side. The cushions lift out for cleaning.",
+    "dims": "W235 × D90 × H82 cm",
+    "sizeDims": {
+      "2-Seater": "W165 × D90 × H82 cm"
+    },
+    "sizes": [
+      "2-Seater",
+      "3-Seater"
+    ],
+    "colors": [
+      {
+        "n": "Walnut",
+        "h": "#6B4A36",
+        "photo": "/sofa-curve-3-walnut.jpg",
+        "photos": {
+          "2-Seater": "/sofa-curve-2-walnut.jpg",
+          "3-Seater": "/sofa-curve-3-walnut.jpg"
+        }
+      },
+      {
+        "n": "Natural oak",
+        "h": "#C9A96E",
+        "photo": "/sofa-curve-3-oak.jpg",
+        "photos": {
+          "2-Seater": "/sofa-curve-2-oak.jpg",
+          "3-Seater": "/sofa-curve-3-oak.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "id": 1009,
+    "cat": "Living Room",
+    "name": "Curve Armchair",
+    "mat": "Solid walnut or solid oak, linen cushions",
+    "price": 0,
+    "tag": "New",
+    "lead": true,
+    "desc": "The single seat of the Curve living room: one deep seat cushion, one back cushion, and the same curved arms. Two of them face the sofa in the full set.",
+    "dims": "W88 × D90 × H82 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Walnut",
+        "h": "#6B4A36",
+        "photo": "/armchair-curve-walnut.jpg"
+      },
+      {
+        "n": "Natural oak",
+        "h": "#C9A96E",
+        "photo": "/armchair-curve-oak.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1010,
+    "cat": "Living Room",
+    "name": "Curve Coffee Table",
+    "mat": "Solid walnut or solid oak",
+    "price": 0,
+    "tag": "New",
+    "lead": true,
+    "desc": "A low solid-wood table with a rounded top, on four tapered legs that flow into the rail. It repeats the lines of the Curve living room, and looks right on its own too.",
+    "dims": "W120 × D65 × H40 cm",
+    "sizes": [
+      "100 cm",
+      "120 cm",
+      "140 cm"
+    ],
+    "colors": [
+      {
+        "n": "Walnut",
+        "h": "#6B4A36",
+        "photo": "/coffee-curve-walnut.jpg"
+      },
+      {
+        "n": "Natural oak",
+        "h": "#C9A96E",
+        "photo": "/coffee-curve-oak.jpg"
+      }
+    ]
   }
 ]

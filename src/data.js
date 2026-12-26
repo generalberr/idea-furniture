@@ -159,10 +159,38 @@ export const CATALOG = [
    same name exists there; then the row wins, so the admin can take a piece over by adding it.
    A price of 0 means no price is shown and the customer asks for a quote. */
 export { ADDED };
-const withAdded = (list) => [...list, ...ADDED.filter((a) => !list.some((p) => p.name === a.name)).map((a) => ({ ...a, added: true }))];
+const withAdded = (list) => {
+  const more = ADDED.filter((a) => !list.some((p) => p.name === a.name)).map((a) => ({ ...a, added: true }));
+  const leads = new Set(ADDED.filter((a) => a.lead).map((a) => a.name)); // shown first, also once they are in the database
+  const all = [...list, ...more];
+  const first = ADDED.filter((a) => a.lead).map((a) => all.find((p) => p.name === a.name)).filter(Boolean);
+  return [...first, ...all.filter((p) => !leads.has(p.name))];
+};
+
+/* Pieces sold together, by name. `size` picks the version of the piece that is in the set. */
+export const SETS = {
+  "Curve Living Room Set": [
+    { name: "Curve Sofa", size: "3-Seater", label: "3-seater sofa" },
+    { name: "Curve Sofa", size: "2-Seater", label: "2-seater sofa" },
+    { name: "Curve Armchair", qty: 2, label: "Armchair" },
+    { name: "Curve Coffee Table", label: "Coffee table" },
+  ],
+};
+
+/* Pieces with an online designer (see design.jsx): where it opens, for the chosen size. */
+const DESIGNERS = {
+  "Arc Sofa": (size) => `/design/arc-sofa${size ? `?size=${encodeURIComponent(size)}` : ""}`,
+  "Curve Living Room Set": () => "/design/curve-living-room",
+  "Curve Sofa": (size) => `/design/curve-living-room?size=${encodeURIComponent(size || "3-Seater")}`,
+  "Curve Armchair": () => "/design/curve-living-room?size=Armchair",
+  "Curve Coffee Table": () => `/design/curve-living-room?size=${encodeURIComponent("Coffee table")}`,
+};
+export const designLink = (p, size) => (p && DESIGNERS[p.name] ? DESIGNERS[p.name](size) : null);
 
 /** Carry size-specific photos over to a database row that predates them. */
 const withBundledPhotos = (p) => {
+  const extra = ADDED.find((c) => c.name === p.name);
+  if (extra && extra.sizeDims) return { ...p, sizeDims: extra.sizeDims };
   const base = CATALOG.find((c) => c.name === p.name);
   if (!base) return p;
   return {
@@ -181,7 +209,7 @@ export const DEFAULT_SETTINGS = {
   whatsapp: "", phone: "", email: "", city: "", address: "", mapsUrl: "", hours: "",
   instagram: "", facebook: "", tiktok: "",
   leadTime: "",
-  featured: ["Curved Bouclé Corner II", "Walnut Media Wall", "Oak Tufted Bed", "Walnut Bench", "Walnut Low Dresser"],
+  featured: ["Curve Living Room Set", "Walnut Media Wall", "Oak Tufted Bed", "Walnut Bench", "Walnut Low Dresser"],
   testimonials: [],
 };
 

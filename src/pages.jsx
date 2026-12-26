@@ -1,13 +1,10 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useParams, useSearchParams } from "react-router-dom";
-import { useShop, money, waLink, photoFor, badgeFor, parseDims, requestText } from "./data";
+import { useShop, money, waLink, photoFor, badgeFor, parseDims, requestText, SETS, designLink } from "./data";
 import { Pic, ProductCard, CardSkeletons, QuoteForm, Lightbox, WhatsAppIcon, useQuote, useTitle } from "./site";
 import { FabricLibrary, FabricPicker, FabricStrip, Swatch, useFabrics, fabricName, TYPE_LABEL } from "./fabrics";
 import { WoodLibrary, WoodPicker, WoodStrip, WoodPhoto, WoodCredits, WOODS, woodName } from "./woods";
 
-
-// Pieces with an online designer (see design.jsx)
-const DESIGNABLE = new Set(["arc-sofa"]);
 
 // Pieces that are upholstered, so a fabric can be chosen for them.
 const UPHOLSTERY = /sofa|corner|u-shape|linen|boucl|velvet|fabric|upholster|cushion|headboard|leather|chenille|tufted/i;
@@ -99,13 +96,13 @@ export function Home() {
       <section className="section section--dark on-dark">
         <div className="wrap design-band">
           <div>
-            <h2 className="h1">Design your own sofa.</h2>
-            <p className="lead">Start from one of our base sofas and choose any Warde fabric for each part, then the wood for the base. The picture changes as you go, and the design comes to us with your quote.</p>
+            <h2 className="h1">Design your own living room.</h2>
+            <p className="lead">Start from the Arc Sofa or the full Curve living room and choose any Warde fabric for each part, then the wood. The picture changes as you go, and the design comes to us with your quote.</p>
             <div className="btn-row">
               <Link className="btn btn--light" to="/design">Start designing</Link>
             </div>
           </div>
-          <Link to="/design" className="design-band__pic" aria-label="Create your own sofa">
+          <Link to="/design" className="design-band__pic" aria-label="Create your own">
             <img src="/sofa-slate.jpg" alt="The Arc Sofa" loading="lazy" />
           </Link>
         </div>
@@ -281,7 +278,8 @@ export function Piece() {
   const { status: fabricStatus, list: fabricList } = useFabrics(false);
   useTitle(p ? p.name : loading ? "" : "Piece not found");
 
-  useEffect(() => { setCi(0); setSize(""); setFabric(null); setWood(null); }, [slug]);
+  const { search } = useLocation();
+  useEffect(() => { setCi(0); setSize(new URLSearchParams(search).get("size") || ""); setFabric(null); setWood(null); }, [slug, search]);
   useEffect(() => {
     document.body.classList.add("has-buybar");
     return () => document.body.classList.remove("has-buybar");
@@ -294,13 +292,18 @@ export function Piece() {
   const dims = parseDims(p.dims);
   // start on the size in the photo
   const shownSize = dims && p.sizes.find((s) => s.split(" ").includes(String(dims.w)));
-  const activeSize = size || (p.sizes.includes("3-Seater") ? "3-Seater" : shownSize || p.sizes[0] || "");
+  const activeSize = (p.sizes.includes(size) && size) || (p.sizes.includes("3-Seater") ? "3-Seater" : shownSize || p.sizes[0] || "");
+  const nowDims = parseDims((p.sizeDims || {})[activeSize]) || dims;
   const photo = photoFor(p, ci, activeSize);
   const badge = badgeFor(p.tag);
   const upholstered = UPHOLSTERY.test(`${p.name} ${p.mat} ${p.cat === "Bedroom" || p.cat === "Dining" || p.cat === "Office" ? "" : p.desc}`);
   const context = { piece: p.name, finish: color.n, size: activeSize, photo, fabric: fabric ? fabricName(fabric) : undefined, wood: wood ? woodName(wood.w, wood.f) : undefined };
   const wa = waLink(settings.whatsapp, requestText({ ...context, kind: "quote" }) + `\n${window.location.href}`);
-  const related = products.filter((x) => x.cat === p.cat && x.id !== p.id && photoFor(x)).slice(0, 3);
+  const inSet = (SETS[p.name] || []).map((s) => ({ ...s, piece: products.find((x) => x.name === s.name) })).filter((s) => s.piece);
+  const partOf = products.find((x) => (SETS[x.name] || []).some((s) => s.name === p.name));
+  const design = designLink(p, activeSize);
+  const skip = new Set([p.name, partOf && partOf.name, ...inSet.map((s) => s.name)]);
+  const related = products.filter((x) => x.cat === p.cat && !skip.has(x.name) && photoFor(x)).slice(0, 3);
 
   const share = async () => {
     const data = { title: `${p.name} — IDEA Furniture`, url: window.location.href };
@@ -407,10 +410,10 @@ export function Piece() {
             </div>
           )}
 
-          {DESIGNABLE.has(p.slug) && (
-            <Link className="design-link" to={`/design/${p.slug}`}>
-              <b>Design your own {p.name}</b>
-              <span>Pick the sofa fabric, the pillows and the wood, and see it change as you go.</span>
+          {design && (
+            <Link className="design-link" to={design}>
+              <b>{inSet.length ? "Design this living room your way" : `Design your own ${p.name}`}</b>
+              <span>{upholstered ? `Pick the fabrics and the wood${inSet.length ? " for each piece" : ""}, and see it change as you go.` : "Pick the wood and the finish, and see it change as you go."}</span>
             </Link>
           )}
 
@@ -419,8 +422,8 @@ export function Piece() {
             {wa && <a className="btn btn--ghost btn--block" href={wa} target="_blank" rel="noreferrer"><WhatsAppIcon /> Ask about this piece on WhatsApp</a>}
           </div>
 
-          {dims && <p className="option muted">Dimensions as shown: {dims.w} × {dims.d} × {dims.h} cm (width × depth × height)</p>}
-          {!dims && p.dims && <p className="option muted">Dimensions: {p.dims}</p>}
+          {nowDims && <p className="option muted">Dimensions as shown: {nowDims.w} × {nowDims.d} × {nowDims.h} cm (width × depth × height)</p>}
+          {!nowDims && p.dims && <p className="option muted">Dimensions: {p.dims}</p>}
 
           <ul className="notes">
             <li><b>Made to order.</b> Built for you in our workshop{settings.leadTime ? `, usually ready in ${settings.leadTime}` : ""}.</li>
@@ -429,6 +432,42 @@ export function Piece() {
           </ul>
         </div>
       </article>
+
+      {inSet.length > 0 && (
+        <section className="section section--tight" style={{ paddingTop: 0 }}>
+          <div className="section__head">
+            <h2 className="h2">What's in the set</h2>
+            {design && <Link className="link" to={design}>Change the fabrics and wood</Link>}
+          </div>
+          <ul className="setlist">
+            {inSet.map((s) => {
+              const d = parseDims((s.piece.sizeDims || {})[s.size] || s.piece.dims);
+              return (
+                <li key={s.label}>
+                  <Link className="setcard" to={`/piece/${s.piece.slug}${s.size ? `?size=${encodeURIComponent(s.size)}` : ""}`}>
+                    <Pic src={photoFor(s.piece, 0, s.size)} alt="" />
+                    <b>{s.qty > 1 ? `${s.qty} ${s.label.toLowerCase()}s` : s.label}</b>
+                    {d && <span>{d.w} × {d.d} × {d.h} cm</span>}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+
+      {partOf && photoFor(partOf) && (
+        <section className="section section--tight" style={{ paddingTop: 0 }}>
+          <Link className="partof" to={`/piece/${partOf.slug}`}>
+            <span className="partof__pic"><Pic src={photoFor(partOf)} alt={`The full ${partOf.name}`} /></span>
+            <span className="partof__text">
+              <span className="h2">See it with the full set</span>
+              <span className="lead">{(SETS[partOf.name] || []).map((s) => (s.qty > 1 ? `${s.qty} ${s.label.toLowerCase()}s` : s.label.toLowerCase())).join(", ").replace(/, ([^,]*)$/, " and $1").replace(/^./, (c) => c.toUpperCase())}, all in the same design.</span>
+              <span className="link">See the {partOf.name}</span>
+            </span>
+          </Link>
+        </section>
+      )}
 
       {related.length > 0 && (
         <section className="section section--tight" style={{ paddingTop: 0 }}>

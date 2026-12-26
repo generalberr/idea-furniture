@@ -1,7 +1,9 @@
 /* Paints a sofa photo with chosen fabrics and wood, pixel by pixel.
 
-   Inputs: a light (ivory) photo, a dark photo of the same shot for the outline, and a traced
-   contour for every separately upholstered cushion. Upholstery in no part is the body.
+   Inputs: a light (ivory) photo, something that gives the outline, and a traced contour for
+   every separately upholstered cushion. Upholstery in no part is the body. The outline is
+   either a dark photo of the same shot (cfg.dark), or a ready cut-out (cfg.matte): red is
+   how much cloth covers a pixel, green how much wood.
 
    prepare() does the slow work once per sofa:
      - who owns each pixel (body, which cushion, wood);
@@ -132,6 +134,65 @@ function along(line) {
   };
 }
 
+/** Grain for boards that are not flat to the camera: `path` is the middle line of a curved
+    board (grain follows it), `quad` a level surface seen at an angle (back left, back right,
+    front right, front left; `cm` its real size), made up of `planks` glued side by side. */
+function bend(shapes, grain, W, H, vx, vy, scale, ppc) {
+  const N = W * H;
+  const u = new Float32Array(N);
+  const v = new Float32Array(N);
+  const level = new Uint8Array(N);
+  const on = new Uint8Array(shapes.length + 1);
+  shapes.forEach((f, k) => {
+    if (!f.path && !f.quad) return;
+    on[k + 1] = 1;
+    let q = null; let segs = null;
+    if (f.path) {
+      let run = 0;
+      segs = f.path.slice(1).map(([bx, by], i) => {
+        const [ax, ay] = f.path[i];
+        const len = Math.hypot(bx - ax, by - ay);
+        const s = { ax, ay, dx: (bx - ax) / len, dy: (by - ay) / len, len, run };
+        run += len;
+        return s;
+      });
+    } else {
+      const [a, b, c, d] = f.quad;
+      q = { y0: a[1], y1: d[1], l0: a[0], r0: b[0], l1: d[0], r1: c[0], w0: b[0] - a[0], w1: c[0] - d[0] };
+    }
+    for (let y = 0, o = 0; y < H; y += 1) for (let x = 0; x < W; x += 1, o += 1) {
+      if (grain[o] !== k + 1) continue;
+      const px0 = (x + 0.5) / scale + vx; const py0 = (y + 0.5) / scale + vy;
+      if (segs) {
+        let best = 1e9;
+        for (let i = 0; i < segs.length; i += 1) {
+          const s = segs[i];
+          const rx = px0 - s.ax; const ry = py0 - s.ay;
+          let t = rx * s.dx + ry * s.dy;
+          if (i && t < 0) t = 0;
+          if (i < segs.length - 1 && t > s.len) t = s.len;
+          const ex = rx - t * s.dx; const ey = ry - t * s.dy;
+          const e = ex * ex + ey * ey;
+          if (e < best) { best = e; u[o] = (s.run + t) / ppc; v[o] = (rx * s.dy - ry * s.dx > 0 ? 1 : -1) * Math.sqrt(e) / ppc; }
+        }
+      } else {
+        const t = (py0 - q.y0) / (q.y1 - q.y0);
+        const w = Math.max(q.w0 * 0.5, q.w0 + (q.w1 - q.w0) * t);
+        const deep = (at) => (1 / q.w0 - 1 / at) / (1 / q.w0 - 1 / q.w1); // even steps in the photo are longer ones further off
+        const cy = deep(w) * f.cm[1];
+        const cx = ((px0 - (q.l0 + (q.l1 - q.l0) * t)) / w) * f.cm[0];
+        const wide = f.cm[1] / (f.planks || 1);
+        const n = Math.max(0, Math.min((f.planks || 1) - 1, Math.floor(cy / wide)));
+        u[o] = cx * 0.5 * (n % 2 ? -1 : 1) + n * 23.7;
+        v[o] = (cy - n * wide) * 0.96 + (n % 2) * 0.4;
+        const step = Math.abs(deep(w + (q.w1 - q.w0) / (q.y1 - q.y0)) * f.cm[1] - cy) * ppc; // real pixels per photo pixel, front to back
+        level[o] = Math.min(118, Math.max(0, (Math.log2(step) - 0.9) * 64));
+      }
+    }
+  });
+  return { u, v, level, on };
+}
+
 /* ----------------------------------------------------------------- prepare */
 
 // how far in from its edge each kind of piece curves away, in photo pixels
@@ -161,14 +222,17 @@ export async function prepare(light, dark, cfg, scale = 1) {
   for (let i = 0, j = 0; i < n; i += 1, j += 4) {
     lum[i] = 0.299 * L[j] + 0.587 * L[j + 1] + 0.114 * L[j + 2];
     ld[i] = 0.299 * D[j] + 0.587 * D[j + 1] + 0.114 * D[j + 2];
-    if (!cfg.frame && i / W >= woodTop) {
+    if (!cfg.matte && !cfg.frame && i / W >= woodTop) {
       // wood is strongly brown in both photos; the shadow beneath is greyer
       const chroma = Math.min((L[j] - L[j + 2]) / Math.max(L[j], 1), (D[j] - D[j + 2]) / Math.max(D[j], 1));
       raw[i] = clamp((chroma - 0.3) / 0.12);
     }
   }
   let wd;
-  if (cfg.frame) {
+  if (cfg.matte) {
+    wd = new Float32Array(n);
+    for (let i = 0; i < n; i += 1) wd[i] = D[i * 4 + 1] / 255;
+  } else if (cfg.frame) {
     // the frame was traced by hand: one shape per board, so the floor's brown shadow stays out
     const x = ctxOf(canvasOf(W, H));
     cfg.frame.forEach((f) => { trace(x, f.poly, vx, vy, 1); x.fill(); });
@@ -179,12 +243,25 @@ export async function prepare(light, dark, cfg, scale = 1) {
   // the upholstery is black in the dark photo, so its outline reads off as a soft matte
   const up = new Float32Array(n);
   for (let i = 0; i < n; i += 1) {
+    if (cfg.matte) { up[i] = D[i * 4] / 255; continue; }
     const y = (i / W) | 0;
     // (stricter low down, where the floor is in shadow too)
     let u = clamp((205 - ld[i]) / 150);
     if (hem && y > woodTop) u = y > hem(i % W) ? 0 : clamp((125 - ld[i]) / 75);
     else if (y >= floorY) u = clamp((85 - ld[i]) / 35);
     up[i] = u * (1 - wd[i]);
+  }
+
+  if (cfg.matte) {
+    // photos are sharpened, which leaves a bright hair along every outline: shade it from just inside
+    const air = new Uint8Array(n);
+    for (let i = 0; i < n; i += 1) air[i] = up[i] + wd[i] < 0.5 ? 1 : 0;
+    const off = distance(air, W, H);
+    const core = new Float32Array(n);
+    for (let i = 0; i < n; i += 1) core[i] = off[i] > 2.6 && up[i] > 0.5 && wd[i] < 0.5 ? 1 : 0;
+    const sum = blur(lum.map((v, i) => v * core[i]), W, H, 2, 1);
+    const cnt = blur(core, W, H, 2, 1);
+    for (let i = 0; i < n; i += 1) if (up[i] > 0 && !core[i] && off[i] <= 2.6 && cnt[i] > 0.01) lum[i] = sum[i] / cnt[i];
   }
 
   await breathe();
@@ -229,11 +306,22 @@ export async function prepare(light, dark, cfg, scale = 1) {
   const boards = [0];
   const grain = new Uint8Array(N);
   const shapes = cfg.frame || (cfg.legs || []).map((poly) => ({ poly, angle: 90 }));
+  let bent = null;
   if (shapes.length) {
     const x = ctxOf(canvasOf(OW, OH));
-    shapes.forEach((f, k) => { boards.push(f.angle); x.fillStyle = `rgb(${k + 1},0,0)`; trace(x, f.poly, vx, vy, scale); x.fill(); x.lineWidth = 2; x.strokeStyle = x.fillStyle; x.stroke(); });
-    const m = x.getImageData(0, 0, OW, OH).data;
-    for (let o = 0; o < N; o += 1) if (m[o * 4 + 3] > 200) grain[o] = Math.min(shapes.length, m[o * 4]);
+    shapes.forEach((f, k) => {
+      // one at a time: where two boards meet, a blended edge would point at a third
+      boards.push(f.angle || 0);
+      const xs = f.poly.map((q) => (q[0] - vx) * scale); const ys = f.poly.map((q) => (q[1] - vy) * scale);
+      const x0 = Math.max(0, Math.floor(Math.min(...xs)) - 2); const y0 = Math.max(0, Math.floor(Math.min(...ys)) - 2);
+      const w = Math.min(OW, Math.ceil(Math.max(...xs)) + 2) - x0; const h = Math.min(OH, Math.ceil(Math.max(...ys)) + 2) - y0;
+      if (w <= 0 || h <= 0) return;
+      x.clearRect(x0, y0, w, h);
+      trace(x, f.poly, vx, vy, scale); x.fill(); x.lineWidth = 1; x.stroke();
+      const m = x.getImageData(x0, y0, w, h).data;
+      for (let yy = 0; yy < h; yy += 1) for (let xx = 0; xx < w; xx += 1) if (m[(yy * w + xx) * 4 + 3] > 127) grain[(yy + y0) * OW + xx + x0] = k + 1;
+    });
+    if (shapes.some((f) => f.path || f.quad)) bent = bend(shapes, grain, OW, OH, vx, vy, scale, cfg.ppc || 5.5);
   }
   // the same map at photo size, for the slower geometry below
   const own = new Uint8Array(n);
@@ -261,6 +349,7 @@ export async function prepare(light, dark, cfg, scale = 1) {
          the shortfall is added: a target softness near each contact, minus what is there. */
   const near = blur(vis.map((v, i) => (inside[i] ? v : 0.5)), W, H, 1, 1);
   const wide = blur(near, W, H, 22);
+  const shade = new Float32Array(n).fill(1); // kept apart, so it can stop cleanly at a cushion's edge
   const shadeFrom = (test, onto, target) => {
     const seed = new Uint8Array(n);
     let y0 = H; let y1 = 0;
@@ -271,7 +360,7 @@ export async function prepare(light, dark, cfg, scale = 1) {
       if (d[i] <= 0 || d[i] > 90 || !inside[i] || !onto(pieces[own[i]])) continue;
       const want = target(d[i], ((i / W) - y0) / (y1 - y0), (i / W) | 0);
       const have = Math.min(1, near[i] / Math.max(0.02, wide[i]));
-      vis[i] *= Math.min(1, want / Math.max(have, 0.05));
+      shade[i] *= Math.min(1, want / Math.max(have, 0.05));
     }
   };
   // a leaning pillow touches the back at its top and stands off at its foot: tight, then wide
@@ -363,20 +452,28 @@ export async function prepare(light, dark, cfg, scale = 1) {
     const x = ctxOf(plate);
     x.drawImage(light, vx, vy, W, H, 0, 0, W, H);
     const im = x.getImageData(0, 0, W, H);
-    const low = hem ? woodTop : floorY; // below this the floor's own shadow must stay
+    const low = cfg.matte ? H : hem ? woodTop : floorY; // below this the floor's own shadow must stay
     const solid = new Uint8Array(n);
     for (let i = 0; i < n; i += 1) solid[i] = up[i] + wd[i] > 0.12 ? 1 : 0;
     const off = distance(solid, W, H);
     const deep = distance(solid.map((v) => 1 - v), W, H);
     const ok = new Float32Array(n);
-    for (let i = 0; i < n; i += 1) ok[i] = off[i] > 5 && i / W < low ? 1 : 0;
+    const reach = cfg.matte ? 4.5 : 8;
+    for (let i = 0; i < n; i += 1) ok[i] = off[i] > (cfg.matte ? 3.5 : 5) && i / W < low ? 1 : 0;
     const cnt = blur(ok, W, H, 7);
+    // right beside the piece, where a foot meets the floor in its own small shadow
+    const by = cfg.matte ? off.map((v, i) => (v > 1.8 && v < 5 && i / W < low ? 1 : 0)) : null;
+    const byCnt = by && blur(by, W, H, 2, 1);
     for (let k = 0; k < 3; k += 1) {
       const sum = blur(ok.map((v, i) => v * im.data[i * 4 + k]), W, H, 7);
+      const bySum = by && blur(by.map((v, i) => v * im.data[i * 4 + k]), W, H, 2, 1);
       for (let i = 0; i < n; i += 1) {
-        if (i / W >= low || off[i] > 8 || deep[i] > 8 || cnt[i] < 0.004) continue;
-        const f = clamp((8 - off[i]) / 3);
-        im.data[i * 4 + k] += (sum[i] / cnt[i] - im.data[i * 4 + k]) * f;
+        if (i / W >= low || off[i] > reach || deep[i] > 8 || cnt[i] < 0.004) continue;
+        if (cfg.matte && off[i] > 1.8 && im.data[i * 4 + k] < sum[i] / cnt[i]) continue; // a real shadow
+        const f = clamp((reach - off[i]) / (reach > 5 ? 3 : 2));
+        let to = sum[i] / cnt[i];
+        if (by && byCnt[i] > 0.01) to = Math.min(to, bySum[i] / byCnt[i]);
+        im.data[i * 4 + k] += (to - im.data[i * 4 + k]) * f;
       }
     }
     x.putImageData(im, 0, 0);
@@ -405,6 +502,16 @@ export async function prepare(light, dark, cfg, scale = 1) {
   const uO = new Float32Array(N);
   const vO = new Float32Array(N);
   const lod = new Uint8Array(N);
+  const shadeAt = (id, i, tx, ty) => {
+    let s = 0; let t = 0;
+    for (let c = 0; c < 4; c += 1) {
+      const j = i + (c & 1) + (c & 2 ? W : 0);
+      if (own[j] !== id) continue;
+      const wt = ((c & 1) ? tx : 1 - tx) * ((c & 2) ? ty : 1 - ty) + 1e-4;
+      s += shade[j] * wt; t += wt;
+    }
+    return t ? s / t : 1;
+  };
   for (let y = 0, o = 0; y < OH; y += 1) {
     const fy = Math.max(0, Math.min(H - 1.001, (y + 0.5) / scale - 0.5)); const yy = fy | 0; const ty = fy - yy;
     for (let x = 0; x < OW; x += 1, o += 1) {
@@ -421,6 +528,10 @@ export async function prepare(light, dark, cfg, scale = 1) {
         su += U[j] * wt; sv += V[j] * wt; sw += wt; q = squeeze[j];
       }
       if (sw) { uO[o] = su / sw; vO[o] = sv / sw; } else { uO[o] = (fx - W / 2) / ppc; vO[o] = (fy - H / 2) / ppc; }
+      const mix = cov[o] / 255;
+      let k = shadeAt(id, i, tx, ty);
+      if (mix < 1) k = k * mix + shadeAt(under[o], i, tx, ty) * (1 - mix);
+      if (k < 1) coded[o] *= Math.pow(k, 1 / GAMMA);
       lod[o] = Math.min(255, Math.max(0, Math.log2(q) * 64));
     }
   }
@@ -430,17 +541,19 @@ export async function prepare(light, dark, cfg, scale = 1) {
   const woodL = [];
   for (let i = 0; i < n; i += 1) if (wd[i] > 0.95) woodL.push(lum[i]);
   const refW = percentile(woodL, 0.8);
-  const sum = blur(lum.map((v, i) => v * wd[i]), W, H, 3);
-  const cnt = blur(wd, W, H, 3);
-  const woodS = enlarge(lum.map((v, i) => Math.min(1.35, (0.3 * v + 0.7 * (sum[i] / Math.max(cnt[i], 0.01))) / refW)), W, H, OW, OH, new Float32Array(N));
+  const soft = cfg.matte ? 5 : 3;
+  const own1 = cfg.matte ? 0.14 : 0.3; // how much of the photo's own grain stays
+  const sum = blur(lum.map((v, i) => v * wd[i]), W, H, soft);
+  const cnt = blur(wd, W, H, soft);
+  const woodS = enlarge(lum.map((v, i) => Math.min(1.35, (own1 * v + (1 - own1) * (sum[i] / Math.max(cnt[i], 0.01))) / refW)), W, H, OW, OH, new Float32Array(N));
 
-  return { W: OW, H: OH, scale, ppc, pieces, photo, top, under, cov, alpha, coded, rim: rimO, u: uO, v: vO, lod, wood: woodA, woodS, grain, boards, original };
+  return { W: OW, H: OH, scale, ppc, pieces, photo, top, under, cov, alpha, coded, rim: rimO, u: uO, v: vO, lod, wood: woodA, woodS, grain, boards, bent, original };
 }
 
 /* ------------------------------------------------------------------- tiles */
 
 /** The CSS colour filters used by the wood finishes, worked out by hand for Safari. */
-function applyFilter(d, filter) {
+export function applyFilter(d, filter) {
   const steps = [...filter.matchAll(/([a-z-]+)\(([-\d.]+)(deg)?\)/g)].map((m) => [m[1], parseFloat(m[2])]);
   const mats = steps.map(([name, v]) => {
     if (name === "brightness") return [v, 0, 0, 0, v, 0, 0, 0, v, 0];
@@ -640,9 +753,10 @@ function lightTable(tile) {
 const shoulder = (v) => (v > 226 ? 226 + 28 * (1 - Math.exp((226 - v) / 28)) : v);
 
 /** tiles: { body, parts: { key: tile }, wood } from makeTile. A part with no tile of its own
-    follows the body; with no body tile either, it keeps the photo's fabric. */
+    follows the body; with no body tile either, it keeps the photo's fabric.
+    wood can also be { own: true, filter }: the wood in the photo itself, only re-toned. */
 export function render(canvas, prep, tiles, opts = {}) {
-  const { W, H, photo, top, under, cov, alpha, coded, rim, u, v, lod, wood, woodS, grain, boards, original, ppc, scale } = prep;
+  const { W, H, photo, top, under, cov, alpha, coded, rim, u, v, lod, wood, woodS, grain, boards, bent, original, ppc, scale } = prep;
   canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext("2d");
   const img = ctx.createImageData(W, H);
@@ -652,6 +766,9 @@ export function render(canvas, prep, tiles, opts = {}) {
   const tables = cloth.map((t) => (t ? lightTable(t) : null));
   const veil = opts.woodVeil ? opts.woodVeil.match(/[\d.]+/g).map(Number) : null;
   const N = W * H;
+  // pale wood throws light back into its own shadows, so they are softer than on walnut
+  const pale = tiles.wood && tiles.wood.mean ? clamp((tiles.wood.mean[0] * 0.3 + tiles.wood.mean[1] * 0.6 + tiles.wood.mean[2] * 0.1 - 85) / 110) : 0;
+  const ease = 1 - 0.38 * pale;
   const turn = boards.map((a) => [Math.cos((a * Math.PI) / 180), Math.sin((a * Math.PI) / 180)]);
   const paint = (id, o, q) => {
     const t = cloth[id];
@@ -672,7 +789,15 @@ export function render(canvas, prep, tiles, opts = {}) {
     if (t.gloss) { const b = coded[o] / STEPS; g = t.gloss * 255 * b * b * b * b * b * b; }
     px[0] = shoulder(px[0] * T[s] * k + g); px[1] = shoulder(px[1] * T[s + 1] * k + g); px[2] = shoulder(px[2] * T[s + 2] * k + g);
   };
-  for (let o = 0, q = 0; o < N; o += 1, q += 4) {
+  let own = null; // the photo's own wood, in the chosen finish
+  if (tiles.wood && tiles.wood.own) {
+    let c = 0;
+    for (let o = 0; o < N; o += 1) if (wood[o]) c += 1;
+    own = new Float32Array(c * 3);
+    for (let o = 0, i = 0; o < N; o += 1) if (wood[o]) { own[i] = original[o * 4]; own[i + 1] = original[o * 4 + 1]; own[i + 2] = original[o * 4 + 2]; i += 3; }
+    if (tiles.wood.filter) applyFilter(own, tiles.wood.filter);
+  }
+  for (let o = 0, q = 0, w = 0; o < N; o += 1, q += 4) {
     const a = alpha[o];
     if (a) {
       paint(top[o], o, q);
@@ -685,11 +810,26 @@ export function render(canvas, prep, tiles, opts = {}) {
       out[q] += (px[0] - out[q]) * f; out[q + 1] += (px[1] - out[q + 1]) * f; out[q + 2] += (px[2] - out[q + 2]) * f;
     }
     if (tiles.wood && wood[o]) {
-      const x = (o % W) / scale / ppc; const y = ((o / W) | 0) / scale / ppc;
-      const g = grain[o];
-      sample(tiles.wood, x * turn[g][0] + y * turn[g][1] + g * 13, y * turn[g][0] - x * turn[g][1] + g * 5, 0);
-      if (veil) for (let k = 0; k < 3; k += 1) px[k] += (veil[k] - px[k]) * veil[3];
-      const f = wood[o] / 255; const s = woodS[o];
+      let s = pale > 0.05 ? Math.pow(woodS[o], ease) : woodS[o];
+      if (own) {
+        px[0] = own[w]; px[1] = own[w + 1]; px[2] = own[w + 2]; w += 3; s = 1;
+      } else {
+        const g = grain[o];
+        if (bent && bent.on[g]) {
+          const l = bent.level[o] / 64; const m = l | 0;
+          sample(tiles.wood, bent.u[o] + g * 13, bent.v[o] + g * 5, m);
+          if (l - m > 0.04) {
+            const r = px[0]; const gg = px[1]; const b = px[2];
+            sample(tiles.wood, bent.u[o] + g * 13, bent.v[o] + g * 5, m + 1);
+            px[0] = r + (px[0] - r) * (l - m); px[1] = gg + (px[1] - gg) * (l - m); px[2] = b + (px[2] - b) * (l - m);
+          }
+        } else {
+          const x = (o % W) / scale / ppc; const y = ((o / W) | 0) / scale / ppc;
+          sample(tiles.wood, x * turn[g][0] + y * turn[g][1] + g * 13, y * turn[g][0] - x * turn[g][1] + g * 5, 0);
+        }
+      }
+      if (veil) { const c = own ? Math.min(1.02, 0.45 + 0.55 * woodS[o]) : 1; for (let k = 0; k < 3; k += 1) px[k] += (veil[k] * c - px[k]) * veil[3]; }
+      const f = wood[o] / 255;
       for (let k = 0; k < 3; k += 1) out[q + k] += (shoulder(px[k] * s) - out[q + k]) * f;
     }
   }

@@ -221,10 +221,28 @@ function flatten({ quad, cm }) {
 }
 
 /** Cloth position for a block made of one or two flat faces. With two, the first lies above
-    the fold and the second hangs below it; the weave turns the corner over a few pixels. */
+    the fold and the second hangs below it; the weave turns the corner over a few pixels.
+    Faces with an `area` (a shape in the photo) are cut apart at the seam instead: each covers its
+    own area and the last covers the rest. It answers which face it used, and takes that number
+    back so neighbouring points can be measured on the same face. */
 function wrap({ faces, fold }) {
   const maps = faces.map(flatten);
   if (maps.length < 2) return maps[0];
+  if (faces[0].area) {
+    const inside = (a, x, y) => {
+      let hit = false;
+      for (let i = 0, j = a.length - 1; i < a.length; j = i, i += 1) {
+        if ((a[i][1] > y) !== (a[j][1] > y) && x < ((a[j][0] - a[i][0]) * (y - a[i][1])) / (a[j][1] - a[i][1]) + a[i][0]) hit = !hit;
+      }
+      return hit;
+    };
+    return (x, y, to, known) => {
+      let k = known;
+      if (k === undefined) { k = 0; while (k < faces.length - 1 && !inside(faces[k].area, x, y)) k += 1; }
+      maps[k](x, y, to);
+      return k;
+    };
+  }
   const t = [0, 0];
   return (x, y, to) => {
     if (y < fold - 12) { maps[0](x, y, to); return; }
@@ -482,9 +500,11 @@ export async function prepare(light, dark, cfg, scale = 1, form = null) {
       px += (slope[i + (x < w - 1 ? 1 : 0)] - slope[i - (x ? 1 : 0)]) * 22;
       py += (slope[i + (y < h - 1 ? W : 0)] - slope[i - (y ? W : 0)]) * 22;
       if (p.map) {
-        p.map(px + vx, py + vy, at);
+        // the face is chosen by where the pixel is, not by where the rounding pushes it
+        const face = p.map(x + x0 + vx, y + y0 + vy, at);
+        p.map(px + vx, py + vy, at, face);
         U[i] = at[0]; V[i] = at[1];
-        if (!(x & 3) || own[i - 1] !== id) { p.map(px + vx + 2, py + vy, ax); p.map(px + vx, py + vy + 2, ay); ax[0] -= at[0]; ax[1] -= at[1]; ay[0] -= at[0]; ay[1] -= at[1]; }
+        if (!(x & 3) || own[i - 1] !== id) { p.map(px + vx + 2, py + vy, ax, face); p.map(px + vx, py + vy + 2, ay, face); ax[0] -= at[0]; ax[1] -= at[1]; ay[0] -= at[0]; ay[1] -= at[1]; }
         // photo pixels per centimetre along and across, against the density the cloth is stored at
         const a = Math.hypot(ax[0], ax[1]) / 2; const b = Math.hypot(ay[0], ay[1]) / 2;
         squeeze[i] = s * ppc * Math.pow(Math.max(a, b), 0.6) * Math.pow(Math.max(0.05, Math.min(a, b)), 0.4);
@@ -607,7 +627,7 @@ export async function prepare(light, dark, cfg, scale = 1, form = null) {
   const cnt = hasWood ? blur(wd, W, H, soft) : null;
   const woodS = !hasWood ? null : enlarge(lum.map((v, i) => Math.min(1.35, (own1 * v + (1 - own1) * (sum[i] / Math.max(cnt[i], 0.01))) / refW)), W, H, OW, OH, new Float32Array(N));
 
-  return { W: OW, H: OH, scale, ppc, pieces, photo, top, under, cov, alpha, coded, rim: rimO, u: uO, v: vO, lod, wood: woodA, woodS, grain, boards, bent, original };
+  return { W: OW, H: OH, scale, ppc, tint: cfg.tint, pieces, photo, top, under, cov, alpha, coded, rim: rimO, u: uO, v: vO, lod, wood: woodA, woodS, grain, boards, bent, original };
 }
 
 /* ------------------------------------------------------------------- tiles */
@@ -816,7 +836,7 @@ const shoulder = (v) => (v > 226 ? 226 + 28 * (1 - Math.exp((226 - v) / 28)) : v
     follows the body; with no body tile either, it keeps the photo's fabric.
     wood can also be { own: true, filter }: the wood in the photo itself, only re-toned. */
 export function render(canvas, prep, tiles, opts = {}) {
-  const { W, H, photo, top, under, cov, alpha, coded, rim, u, v, lod, wood, woodS, grain, boards, bent, original, ppc, scale } = prep;
+  const { W, H, photo, top, under, cov, alpha, coded, rim, u, v, lod, wood, woodS, grain, boards, bent, original, ppc, scale, tint } = prep;
   canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext("2d");
   const img = ctx.createImageData(W, H);
@@ -848,6 +868,7 @@ export function render(canvas, prep, tiles, opts = {}) {
     let g = 0;
     if (t.gloss) { const b = coded[o] / STEPS; g = t.gloss * 255 * b * b * b * b * b * b; }
     px[0] = shoulder(px[0] * T[s] * k + g); px[1] = shoulder(px[1] * T[s + 1] * k + g); px[2] = shoulder(px[2] * T[s + 2] * k + g);
+    if (tint) { px[0] *= tint[0]; px[1] *= tint[1]; px[2] *= tint[2]; } // the light of the room the piece stands in
   };
   let own = null; // the photo's own wood, in the chosen finish
   if (tiles.wood && tiles.wood.own) {

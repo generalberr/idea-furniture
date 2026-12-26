@@ -218,8 +218,8 @@
     "price": 0,
     "tag": "New",
     "lead": true,
-    "desc": "A low, deep corner sofa made of big quilted blocks. The seats are wide enough to lie across, and the ottoman is loose, so it can close the corner, stand opposite or go under your feet. We build it with the corner on the left or the right.",
-    "dims": "W310 × D230 × H68 cm",
+    "desc": "A low, deep corner sofa made of big quilted cushions. One side is a chaise wide enough to lie across, and the thick, soft cushions crease and settle a little with use. We build it with the chaise on the left or the right.",
+    "dims": "W370 × D250 × H70 cm",
     "sizes": [
       "Corner on the left",
       "Corner on the right"
@@ -239,6 +239,15 @@
         "photo": "/dune-studio.jpg",
         "photos": {
           "Corner on the right": "/dune-studio-right.jpg"
+        }
+      }
+    ],
+    "views": [
+      {
+        "n": "Close-up of the seams",
+        "photo": "/dune-close.jpg",
+        "photos": {
+          "Corner on the right": "/dune-close-right.jpg"
         }
       }
     ]

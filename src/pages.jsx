@@ -268,6 +268,7 @@ export function Piece() {
   const openQuote = useQuote();
   const p = findBySlug(slug);
   const [ci, setCi] = useState(0);
+  const [vi, setVi] = useState(-1); // one of the extra photos, or -1 for the finish itself
   const [size, setSize] = useState("");
   const [zoom, setZoom] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -279,7 +280,7 @@ export function Piece() {
   useTitle(p ? p.name : loading ? "" : "Piece not found");
 
   const { search } = useLocation();
-  useEffect(() => { setCi(0); setSize(new URLSearchParams(search).get("size") || ""); setFabric(null); setWood(null); }, [slug, search]);
+  useEffect(() => { setCi(0); setVi(-1); setSize(new URLSearchParams(search).get("size") || ""); setFabric(null); setWood(null); }, [slug, search]);
   useEffect(() => {
     document.body.classList.add("has-buybar");
     return () => document.body.classList.remove("has-buybar");
@@ -295,6 +296,11 @@ export function Piece() {
   const activeSize = (p.sizes.includes(size) && size) || (p.sizes.includes("3-Seater") ? "3-Seater" : shownSize || p.sizes[0] || "");
   const nowDims = parseDims((p.sizeDims || {})[activeSize]) || dims;
   const photo = photoFor(p, ci, activeSize);
+  const views = p.views || [];
+  const viewPhoto = (v) => (v.photos && v.photos[activeSize]) || v.photo;
+  const view = views[vi];
+  const big = view ? viewPhoto(view) : photo;
+  const pickFinish = (i) => { setCi(i); setVi(-1); };
   const badge = badgeFor(p.tag);
   const woodless = /fully upholstered|metal|\brug\b|wine-red finish|mirror-glass/i.test(p.mat); // no bare wood in sight, so none to choose
   const upholstered = UPHOLSTERY.test(`${p.name} ${p.mat} ${p.cat === "Bedroom" || p.cat === "Dining" || p.cat === "Office" ? "" : p.desc}`);
@@ -327,13 +333,18 @@ export function Piece() {
       <article className="piece">
         <div className="gallery">
           <button className="gallery__main" onClick={() => photo && setZoom(true)} aria-label="View larger photo">
-            <Pic src={photo} alt={`${p.name} in ${color.n}`} eager>{badge && <span className="badge">{badge}</span>}</Pic>
+            <Pic src={big} alt={view ? `${p.name}: ${view.n}` : `${p.name} in ${color.n}`} eager>{badge && <span className="badge">{badge}</span>}</Pic>
           </button>
-          {p.colors.length > 1 && (
+          {p.colors.length + views.length > 1 && (
             <div className="thumbs">
               {p.colors.map((c, i) => (
-                <button key={i} className="thumb" aria-pressed={i === ci} onClick={() => setCi(i)} aria-label={`Show ${c.n}`}>
+                <button key={i} className="thumb" aria-pressed={i === ci && !view} onClick={() => pickFinish(i)} aria-label={`Show ${c.n}`}>
                   <Pic src={photoFor(p, i, activeSize)} alt="" />
+                </button>
+              ))}
+              {views.map((v, i) => (
+                <button key={v.photo} className="thumb" aria-pressed={i === vi} onClick={() => setVi(i)} aria-label={`Show ${v.n.toLowerCase()}`}>
+                  <Pic src={viewPhoto(v)} alt="" />
                 </button>
               ))}
             </div>
@@ -352,7 +363,7 @@ export function Piece() {
               <span className="option__label">Finish: <span>{color.n}</span></span>
               <div className="swatches">
                 {p.colors.map((c, i) => (
-                  <button key={i} className="swatch" style={{ background: c.h }} aria-pressed={i === ci} aria-label={c.n} title={c.n} onClick={() => setCi(i)} />
+                  <button key={i} className="swatch" style={{ background: c.h }} aria-pressed={i === ci} aria-label={c.n} title={c.n} onClick={() => pickFinish(i)} />
                 ))}
               </div>
             </div>
@@ -491,7 +502,7 @@ export function Piece() {
       </div>
       {pickingWood && <WoodPicker piece={p.name} selected={wood && wood.w.key} onClose={() => setPickingWood(false)} onPick={(w, f) => { setWood({ w, f }); setPickingWood(false); }} />}
       {picking && <FabricPicker piece={p.name} selected={fabric && fabric.number} onClose={() => setPicking(false)} onPick={(f) => { setFabric(f); setPicking(false); }} />}
-      {zoom && photo && <Lightbox src={photo} alt={`${p.name} in ${color.n}`} onClose={() => setZoom(false)} />}
+      {zoom && big && <Lightbox src={big} alt={view ? `${p.name}: ${view.n}` : `${p.name} in ${color.n}`} onClose={() => setZoom(false)} />}
     </div>
   );
 }

@@ -39,7 +39,7 @@ export const DESIGNS = {
   },
   "dune-corner-sofa": {
     name: "Dune Corner Sofa",
-    line: "Low, deep and quilted, with a loose ottoman.",
+    line: "Low, deep and quilted, with a chaise to lie on.",
     noun: "sofa",
     noWood: true,
     choice: "Layout",

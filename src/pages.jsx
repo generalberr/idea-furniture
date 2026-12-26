@@ -296,6 +296,7 @@ export function Piece() {
   const nowDims = parseDims((p.sizeDims || {})[activeSize]) || dims;
   const photo = photoFor(p, ci, activeSize);
   const badge = badgeFor(p.tag);
+  const woodless = /fully upholstered/i.test(p.mat); // no wood in sight, so none to choose
   const upholstered = UPHOLSTERY.test(`${p.name} ${p.mat} ${p.cat === "Bedroom" || p.cat === "Dining" || p.cat === "Office" ? "" : p.desc}`);
   const context = { piece: p.name, finish: color.n, size: activeSize, photo, fabric: fabric ? fabricName(fabric) : undefined, wood: wood ? woodName(wood.w, wood.f) : undefined };
   const wa = waLink(settings.whatsapp, requestText({ ...context, kind: "quote" }) + `\n${window.location.href}`);
@@ -359,7 +360,7 @@ export function Piece() {
 
           {p.sizes.length > 0 && (
             <div className="option">
-              <span className="option__label">Size</span>
+              <span className="option__label">{p.sizes.every((s) => /^corner/i.test(s)) ? "Layout" : "Size"}</span>
               <div className="chips">
                 {p.sizes.map((s) => (
                   <button key={s} className="chip" aria-pressed={s === activeSize} onClick={() => setSize(s)}>{s}</button>
@@ -368,7 +369,7 @@ export function Piece() {
             </div>
           )}
 
-          <div className="option">
+          {!woodless && <div className="option">
             <span className="option__label">Wood: <span>{wood ? woodName(wood.w, wood.f) : "as shown, or choose another"}</span></span>
             {wood ? (
               <div className="fchosen">
@@ -385,7 +386,7 @@ export function Piece() {
             ) : (
               <button className="btn btn--ghost btn--block fchoose" onClick={() => setPickingWood(true)}>Choose from {WOODS.length} woods and 7 finishes</button>
             )}
-          </div>
+          </div>}
 
           {upholstered && (
             <div className="option">
@@ -413,7 +414,7 @@ export function Piece() {
           {design && (
             <Link className="design-link" to={design}>
               <b>{inSet.length ? "Design this living room your way" : `Design your own ${p.name}`}</b>
-              <span>{upholstered ? `Pick the fabrics and the wood${inSet.length ? " for each piece" : ""}, and see it change as you go.` : "Pick the wood and the finish, and see it change as you go."}</span>
+              <span>{woodless ? "Pick the fabric for each part and every pillow, and see it change as you go." : upholstered ? `Pick the fabrics and the wood${inSet.length ? " for each piece" : ""}, and see it change as you go.` : "Pick the wood and the finish, and see it change as you go."}</span>
             </Link>
           )}
 
@@ -427,7 +428,9 @@ export function Piece() {
 
           <ul className="notes">
             <li><b>Made to order.</b> Built for you in our workshop{settings.leadTime ? `, usually ready in ${settings.leadTime}` : ""}.</li>
-            <li><b>Natural materials.</b> Grain and tone vary from board to board, so your piece will not be identical to the photo.</li>
+            {woodless
+              ? <li><b>Real samples.</b> You see and touch the fabric before we build.</li>
+              : <li><b>Natural materials.</b> Grain and tone vary from board to board, so your piece will not be identical to the photo.</li>}
             <li><button className="link" onClick={share}>{copied ? "Link copied" : "Share this piece"}</button></li>
           </ul>
         </div>

@@ -173,6 +173,39 @@
     ]
   },
   {
+    "id": 1011,
+    "cat": "Living Room",
+    "name": "Dune Corner Sofa",
+    "mat": "Fully upholstered, in the fabric you choose",
+    "price": 0,
+    "tag": "New",
+    "lead": true,
+    "desc": "A low, deep corner sofa made of big quilted blocks. The seats are wide enough to lie across, and the ottoman is loose, so it can close the corner, stand opposite or go under your feet. We build it with the corner on the left or the right.",
+    "dims": "W310 × D230 × H68 cm",
+    "sizes": [
+      "Corner on the left",
+      "Corner on the right"
+    ],
+    "colors": [
+      {
+        "n": "Rust velvet",
+        "h": "#A5451E",
+        "photo": "/dune-room.jpg",
+        "photos": {
+          "Corner on the right": "/dune-room-right.jpg"
+        }
+      },
+      {
+        "n": "Ivory linen",
+        "h": "#D8CBB4",
+        "photo": "/dune-studio.jpg",
+        "photos": {
+          "Corner on the right": "/dune-studio-right.jpg"
+        }
+      }
+    ]
+  },
+  {
     "id": 1008,
     "cat": "Living Room",
     "name": "Curve Sofa",

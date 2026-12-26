@@ -181,6 +181,7 @@ export const SETS = {
 const DESIGNERS = {
   "Arc Sofa": (size) => `/design/arc-sofa${size ? `?size=${encodeURIComponent(size)}` : ""}`,
   "Curve Living Room Set": () => "/design/curve-living-room",
+  "Dune Corner Sofa": (size) => `/design/dune-corner-sofa${size ? `?size=${encodeURIComponent(size)}` : ""}`,
   "Curve Sofa": (size) => `/design/curve-living-room?size=${encodeURIComponent(size || "3-Seater")}`,
   "Curve Armchair": () => "/design/curve-living-room?size=Armchair",
   "Curve Coffee Table": () => `/design/curve-living-room?size=${encodeURIComponent("Coffee table")}`,

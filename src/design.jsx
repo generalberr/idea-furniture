@@ -31,10 +31,10 @@ export const DESIGNS = {
     base: "seat",
     shown: "Duo",
     variants: {
-      Duo: { ...BONBON.Duo, title: "Bonbon Duo Sofa", line: "Two back rolls and a walnut post.", photo: "/bonbon-duo.jpg", start: { body: "107159", parts: { left: "104958", right: "104958" } } },
-      Bloom: { ...BONBON.Bloom, title: "Bonbon Bloom Sofa", line: "One long roll with brass rings.", photo: "/bonbon-bloom.jpg", start: { body: "353151", parts: { ends: "270070", middle: "90840" } } },
-      Moss: { ...BONBON.Moss, title: "Bonbon Moss Sofa", line: "Two ribbed rolls on brass posts.", photo: "/bonbon-moss.jpg", start: { body: "97244", parts: { left: "110276", right: "110276" } } },
-      Mosaic: { ...BONBON.Mosaic, title: "Bonbon Mosaic Sofa", line: "Four cushions, four fabrics.", photo: "/bonbon-mosaic.jpg", start: { body: "3690", parts: { one: "35055", two: "48549", band: "277101", three: "246013", four: "277101" } } },
+      Duo: { ...BONBON.Duo, title: "Bonbon Duo Sofa", line: "Two back rolls and a walnut post.", photo: "/p/bonbon-duo.jpg", start: { body: "107159", parts: { left: "104958", right: "104958" } } },
+      Bloom: { ...BONBON.Bloom, title: "Bonbon Bloom Sofa", line: "One long roll with brass rings.", photo: "/p/bonbon-bloom.jpg", start: { body: "353151", parts: { ends: "270070", middle: "90840" } } },
+      Moss: { ...BONBON.Moss, title: "Bonbon Moss Sofa", line: "Two ribbed rolls on brass posts.", photo: "/p/bonbon-moss.jpg", start: { body: "97244", parts: { left: "110276", right: "110276" } } },
+      Mosaic: { ...BONBON.Mosaic, title: "Bonbon Mosaic Sofa", line: "Four cushions, four fabrics.", photo: "/p/bonbon-mosaic.jpg", start: { body: "3690", parts: { one: "35055", two: "48549", band: "277101", three: "246013", four: "277101" } } },
     },
   },
   "dune-corner-sofa": {
@@ -45,8 +45,8 @@ export const DESIGNS = {
     choice: "Layout",
     shown: "Corner on the left",
     variants: {
-      "Corner on the left": { ...DUNE.Corner, title: "Dune, corner on the left" },
-      "Corner on the right": { ...DUNE.Corner, title: "Dune, corner on the right", mirror: true },
+      "Corner on the left": { ...DUNE.Corner, title: "Dune, corner on the left", photo: "/p/dune.jpg" },
+      "Corner on the right": { ...DUNE.Corner, title: "Dune, corner on the right", photo: "/p/dune.jpg", mirror: true },
     },
   },
   "arc-sofa": {
@@ -56,7 +56,7 @@ export const DESIGNS = {
     shown: "3-Seater",
     variants: {
       "2-Seater": {
-        light: "/arc2-ivory.jpg?v=2", dark: "/arc2-onyx.jpg?v=2", woodTop: 660, floorY: 690, ppc: 6.7,
+        photo: "/p/2seater-ivory.jpg", light: "/arc2-ivory.jpg?v=2", dark: "/arc2-onyx.jpg?v=2", woodTop: 660, floorY: 690, ppc: 6.7,
         legs: [[[240, 655], [296, 672], [304, 704], [298, 790], [240, 790]], [[1296, 655], [1241, 672], [1231, 704], [1238, 790], [1296, 790]], [[329, 703.5], [368, 703.5], [368, 730], [329, 730]], [[748, 703.5], [786, 703.5], [786, 742], [748, 742]], [[1167, 703.5], [1208, 703.5], [1208, 730], [1167, 730]]],
         view: { x: 40, y: 243, w: 1456, h: 567 },
         parts: [{ key: "cushions", label: "Back cushions", z: -1, over: 1.5, polys: [
@@ -71,7 +71,7 @@ export const DESIGNS = {
         ] }],
       },
       "3-Seater": {
-        light: "/arc3-ivory.jpg", dark: "/arc3-onyx.jpg", woodTop: 636, floorY: 660, ppc: 5.7,
+        photo: "/p/sofa-ivory.jpg", light: "/arc3-ivory.jpg", dark: "/arc3-onyx.jpg", woodTop: 636, floorY: 660, ppc: 5.7,
         legs: [[[160, 630], [212, 645], [219, 670], [212, 745], [160, 745]], [[1376, 630], [1325, 645], [1318, 670], [1325, 745], [1376, 745]], [[236, 668.5], [274, 668.5], [274, 692], [236, 692]], [[1264, 668.5], [1302, 668.5], [1302, 692], [1264, 692]]],
         view: { x: 40, y: 240, w: 1456, h: 567 },
         // contours follow the real cushion edges. The back cushions run on behind the pillows and seats; then back pillows, front ones over them, then the seats they sit on
@@ -91,7 +91,7 @@ export const DESIGNS = {
         ] }],
       },
       "Corner L-Shape": {
-        light: "/corner-ivory.jpg", dark: "/corner-onyx.jpg", woodTop: 555, ppc: 4,
+        photo: "/p/corner-ivory.jpg", light: "/corner-ivory.jpg", dark: "/corner-onyx.jpg", woodTop: 555, ppc: 4,
         view: { x: 20, y: 300, w: 1150, h: 448 },
         // no cloth below this line, and the frame board by board: the shadow on this floor is as brown as the wood
         hem: [[0, 720], [196, 652], [214, 642], [231, 635], [712, 568], [735, 563], [965, 605], [1105, 579], [1124, 574], [1126, 600], [1190, 600]],
@@ -128,10 +128,10 @@ export const DESIGNS = {
     set: true,
     shown: "3-Seater",
     variants: {
-      "3-Seater": { ...CURVE["3-Seater"], title: "Curve 3-seater", noun: "sofa", plural: "3-seater", photo: "/sofa-curve-3-walnut.jpg" },
-      "2-Seater": { ...CURVE["2-Seater"], title: "Curve 2-seater", noun: "sofa", plural: "2-seater", photo: "/sofa-curve-2-walnut.jpg" },
-      Armchair: { ...CURVE.Armchair, title: "Curve armchair", noun: "armchair", plural: "two armchairs", qty: 2, photo: "/armchair-curve-walnut.jpg" },
-      "Coffee table": { ...CURVE["Coffee table"], title: "Curve coffee table", noun: "table", plural: "coffee table", bare: true, line: "Solid wood, rounded top.", photo: "/coffee-curve-walnut.jpg" },
+      "3-Seater": { ...CURVE["3-Seater"], title: "Curve 3-seater", noun: "sofa", plural: "3-seater", photo: "/p/sofa-curve-3-walnut.jpg" },
+      "2-Seater": { ...CURVE["2-Seater"], title: "Curve 2-seater", noun: "sofa", plural: "2-seater", photo: "/p/sofa-curve-2-walnut.jpg" },
+      Armchair: { ...CURVE.Armchair, title: "Curve armchair", noun: "armchair", plural: "two armchairs", qty: 2, photo: "/p/armchair-curve-walnut.jpg" },
+      "Coffee table": { ...CURVE["Coffee table"], title: "Curve coffee table", noun: "table", plural: "coffee table", bare: true, line: "Solid wood, rounded top.", photo: "/p/coffee-curve-walnut.jpg" },
     },
   },
 };
@@ -246,7 +246,7 @@ export function DesignIndex() {
   useTitle("Create your own");
   return (
     <div className="wrap design">
-      <header className="design__head">
+      <header className="design__head design__head--index">
         <h1 className="h1">Create your own</h1>
         <p className="lead">Pick a piece, then choose the fabric for each part and the wood where it shows. You'll see it change as you go, and your design comes to us with your quote.</p>
       </header>
@@ -254,9 +254,9 @@ export function DesignIndex() {
         <section key={slug} className="dgroup">
           <div className="section__head">
             <h2 className="h2">The {d.name}</h2>
-            {d.set && <Link className="link" to="/piece/curve-living-room-set">See the full room</Link>}
+            {d.set && <Link className="link" to="/collections/curve">See the full room</Link>}
           </div>
-          <ul className={`dbases${d.set || d.apart ? " dbases--4" : ""}`}>
+          <ul className="dbases">
             {Object.entries(d.variants).map(([size, v]) => (
               <li key={size}>
                 <Link className="dbase" to={`/design/${slug}?size=${encodeURIComponent(size)}`}>
@@ -455,7 +455,7 @@ export default function Design() {
         <div className="design__steps">
           {spec.set ? (
             <section className="dstep">
-              <div className="dstep__head"><h2 className="h3">Piece</h2><Link className="link small" to="/piece/curve-living-room-set">See the full room</Link></div>
+              <div className="dstep__head"><h2 className="h3">Piece</h2><Link className="link small" to="/collections/curve">See the full room</Link></div>
               <div className="dpieces" role="group" aria-label="Piece">
                 {sizes.map((s) => (
                   <button key={s} type="button" className="dpiece" aria-pressed={size === s} onClick={() => setSize(s)}>

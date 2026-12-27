@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback, createContext, useContext } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { useShop, money, waLink, photoFor, badgeFor, sendRequest, requestText, digits } from "./data";
+import { useShop, money, waLink, photoFor, sendRequest, requestText, digits, designLink, SHOW_PRICES } from "./data";
 
 /* --------------------------------------------------------------------- icons */
 
@@ -77,15 +77,12 @@ export function Pic({ src, alt = "", eager = false, className = "", sizes, child
 }
 
 export function ProductCard({ p, eager }) {
-  const badge = badgeFor(p.tag);
   return (
     <Link to={`/piece/${p.slug}`} className="card">
-      <Pic src={photoFor(p)} alt={`${p.name}, ${p.mat}`} eager={eager}>
-        {badge && <span className="badge">{badge}</span>}
-      </Pic>
+      <Pic src={photoFor(p)} alt={`${p.name}, ${p.mat}`} eager={eager} />
       <div className="card__meta">
         <span className="card__name">{p.name}</span>
-        {p.price > 0 && <span className="card__price">From {money(p.price)}</span>}
+        {SHOW_PRICES && p.price > 0 && <span className="card__price">From {money(p.price)}</span>}
       </div>
       <div className="card__sub">
         <span>{p.mat}</span>
@@ -95,6 +92,7 @@ export function ProductCard({ p, eager }) {
           </span>
         )}
       </div>
+      {designLink(p) && <span className="card__design">Design it yourself</span>}
     </Link>
   );
 }
@@ -248,15 +246,33 @@ export function Lightbox({ src, alt, onClose }) {
 /* -------------------------------------------------------------------- layout */
 
 const NAV = [
-  ["/collection", "Collection"],
+  ["/collections", "Collections"],
   ["/design", "Create your own"],
   ["/materials", "Wood and fabric"],
   ["/workshop", "Workshop"],
   ["/contact", "Contact"],
 ];
 
+/** Every room with what is in it: the panel under "Furniture". */
+function FurnitureMenu({ onPick }) {
+  const { rooms } = useShop();
+  return (
+    <div className="fmenu__in wrap">
+      {rooms.map((r) => (
+        <div key={r.slug} className="fmenu__col">
+          <Link className="fmenu__room" to={`/furniture/${r.slug}`} onClick={onPick}>{r.name}</Link>
+          <ul>
+            {r.types.map((t) => <li key={t.slug}><Link to={r.types.length === 1 ? `/furniture/${r.slug}` : `/furniture/${t.slug}`} onClick={onPick}>{t.name}</Link></li>)}
+          </ul>
+        </div>
+      ))}
+      <Link className="fmenu__all" to="/furniture/all" onClick={onPick}>See all pieces</Link>
+    </div>
+  );
+}
+
 function MobileMenu({ onClose }) {
-  const { settings } = useShop();
+  const { settings, rooms } = useShop();
   const openQuote = useQuote();
   const ref = useLayer(onClose);
   const wa = waLink(settings.whatsapp, "Hello IDEA, I have a question about a piece of furniture.");
@@ -267,6 +283,10 @@ function MobileMenu({ onClose }) {
         <button className="menu-btn" style={{ display: "flex" }} onClick={onClose} aria-label="Close menu"><CloseIcon /></button>
       </div>
       <nav>
+        <Link to="/furniture" onClick={onClose}>Furniture</Link>
+        <ul className="mobile-menu__rooms">
+          {rooms.map((r) => <li key={r.slug}><Link to={`/furniture/${r.slug}`} onClick={onClose}>{r.name}</Link></li>)}
+        </ul>
         {NAV.map(([to, label]) => <Link key={to} to={to} onClick={onClose}>{label}</Link>)}
       </nav>
       <div className="mobile-menu__foot">
@@ -289,21 +309,43 @@ export function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-  const over = pathname === "/" && !scrolled;
+  // the furniture panel: opens under the mouse, from the arrow with a finger or the keyboard, and closes on the way out
+  const [panel, setPanel] = useState(false);
+  const wait = useRef(0), bar = useRef(null);
+  const later = (on, ms) => { clearTimeout(wait.current); wait.current = setTimeout(() => setPanel(on), ms); };
+  const shut = useCallback(() => { clearTimeout(wait.current); setPanel(false); }, []);
+  useEffect(() => { shut(); }, [pathname, shut]);
+  useEffect(() => {
+    if (!panel) return undefined;
+    const key = (e) => { if (e.key === "Escape") shut(); };
+    const away = (e) => { if (bar.current && !bar.current.contains(e.target)) shut(); };
+    document.addEventListener("keydown", key); document.addEventListener("pointerdown", away);
+    return () => { document.removeEventListener("keydown", key); document.removeEventListener("pointerdown", away); };
+  }, [panel, shut]);
+  const mouse = (on, ms) => (e) => { if (e.pointerType === "mouse") later(on, ms); };
+  const inShop = /^\/(furniture|piece)/.test(pathname);
+  const over = pathname === "/" && !scrolled && !panel;
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
-      <header className={`header${over ? " header--over" : ""}`}>
+      <header className={`header${over ? " header--over" : ""}`} ref={bar} onPointerLeave={mouse(false, 220)}>
         <div className="wrap header__in">
           <Link to="/" className="wordmark" aria-label="IDEA, home">IDEA<span>.</span></Link>
           <nav className="nav" aria-label="Main">
-            {NAV.map(([to, label]) => <NavLink key={to} to={to}>{label}</NavLink>)}
+            <span className="nav__drop" onPointerEnter={mouse(true, 90)}>
+              <Link to="/furniture" aria-current={inShop ? "page" : undefined}>Furniture</Link>
+              <button className="nav__arrow" aria-expanded={panel} aria-controls="furniture-menu" aria-label="Show all kinds of furniture" onClick={() => (panel ? shut() : later(true, 0))}>
+                <svg viewBox="0 0 12 8" width="11" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
+              </button>
+            </span>
+            {NAV.map(([to, label]) => <NavLink key={to} to={to} onPointerEnter={mouse(false, 120)}>{label}</NavLink>)}
           </nav>
           <div className="header__right">
             <button className="btn btn--small" onClick={() => openQuote({})}>Request a quote</button>
             <button className="menu-btn" onClick={() => setMenu(true)} aria-label="Open menu" aria-expanded={menu}><MenuIcon /></button>
           </div>
         </div>
+        <div className="fmenu" id="furniture-menu" hidden={!panel} onPointerEnter={mouse(true, 0)}><FurnitureMenu onPick={shut} /></div>
       </header>
       {menu && <MobileMenu onClose={closeMenu} />}
     </>
@@ -317,7 +359,7 @@ const social = (handle, base) => {
 };
 
 export function Footer() {
-  const { settings, categories } = useShop();
+  const { settings, rooms, collections } = useShop();
   const place = settings.city ? `${settings.city}, Lebanon` : "Lebanon";
   const links = [
     ["Instagram", social(settings.instagram, "https://instagram.com/")],
@@ -334,10 +376,16 @@ export function Footer() {
             <p className="footer__blurb">Solid-wood furniture, made to order in our own workshop in {place}.</p>
           </div>
           <div>
-            <h2>Collection</h2>
+            <h2>Furniture</h2>
             <ul>
-              {categories.map((c) => <li key={c}><Link to={`/collection?room=${encodeURIComponent(c)}`}>{c}</Link></li>)}
-              <li><Link to="/collection">All pieces</Link></li>
+              {rooms.map((r) => <li key={r.slug}><Link to={`/furniture/${r.slug}`}>{r.name}</Link></li>)}
+              <li><Link to="/furniture/all">All pieces</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Collections</h2>
+            <ul>
+              {collections.map((c) => <li key={c.slug}><Link to={`/collections/${c.slug}`}>{c.name}</Link></li>)}
             </ul>
           </div>
           <div>

@@ -8,6 +8,17 @@ const KEY = "sb_publishable_7KK8iwAdCziIp0Qo15hC2Q_cxiWPzG2";
 // pieces that ship with the site and have no database row yet
 const ADDED = require("../src/added.json").map((p) => ({ id: p.id, name: p.name, material: p.mat, price: p.price, colors: p.colors }));
 
+// the collections, as on the site (src/data.js)
+const COLLECTIONS = {
+  garnet: ["Garnet", "Curved bouclé, dark marble and wine red, for the living and the dining room.", "/garnet-all.jpg"],
+  curve: ["Curve", "Open frames in solid walnut or oak, for every room in the house.", "/room-curve.jpg"],
+  opal: ["Opal", "Soft round shapes in cream, light blue and wine red.", "/opal-room.jpg"],
+  bonbon: ["Bonbon", "Four small sofas with soft rolls, in the colours you choose.", "/room-bonbon.jpg"],
+};
+const SETS = { "garnet-collection": "garnet", "curve-living-room-set": "curve", "opal-living-room-set": "opal" };
+// the older photos, matched to the studio of the newer ones, are in /p (see src/data.js)
+const OLDER = /^\/(bed-(oak|walnut)-|dresser-|shoe-|tv-|2seater-|sofa-(ivory|onyx|sand|slate)|(sofa|armchair|coffee|desk)-curve-|corner-(classic|clean|curved|deep|ushape|ivory|onyx|sand|slate))/;
+
 const slugify = (s) =>
   String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -15,10 +26,15 @@ const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 module.exports = async (req, res) => {
   const host = `https://${req.headers["x-forwarded-host"] || req.headers.host}`;
   const slug = String((req.query && req.query.slug) || "");
+  const collection = COLLECTIONS[String((req.query && req.query.collection) || "")] || COLLECTIONS[SETS[slug]];
   let title = "IDEA — Solid-wood furniture, made to measure in Lebanon";
   let desc = "Designed with you, built to your measurements in our own workshop.";
   let image = `${host}/share-cover.jpg`;
-  try {
+  if (collection) {
+    title = `The ${collection[0]} collection — IDEA Furniture`;
+    desc = collection[1];
+    image = `${host}${collection[2]}`;
+  } else try {
     const r = await fetch(`${URL}/rest/v1/products?select=id,name,material,price,description,colors,image_url`, {
       headers: { apikey: KEY, Authorization: `Bearer ${KEY}` },
     });
@@ -27,13 +43,13 @@ module.exports = async (req, res) => {
     if (p) {
       const photo = (p.colors && p.colors[0] && p.colors[0].photo) || p.image_url;
       title = `${p.name} — IDEA Furniture`;
-      desc = [p.material, p.price ? `From $${Number(p.price).toLocaleString("en-US")}` : "", "Made to measure in Lebanon"].filter(Boolean).join(". ") + ".";
-      if (photo) image = /^https?:/.test(photo) ? photo : `${host}${photo}`;
+      desc = [p.material, "Made to measure in Lebanon"].filter(Boolean).join(". ") + ".";
+      if (photo) image = /^https?:/.test(photo) ? photo : `${host}${OLDER.test(photo) ? "/p" : ""}${photo}`;
     }
   } catch (e) {
     /* fall through to the generic card */
   }
-  const url = `${host}/piece/${encodeURIComponent(slug)}`;
+  const url = collection ? `${host}/collections/${slugify(collection[0])}` : `${host}/piece/${encodeURIComponent(slug)}`;
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   res.setHeader("Cache-Control", "public, s-maxage=600");
   res.status(200).send(`<!doctype html><html lang="en"><head><meta charset="utf-8">

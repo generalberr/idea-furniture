@@ -2,7 +2,8 @@ import React, { Component, Suspense, lazy } from "react";
 import { BrowserRouter, Routes, Route, Outlet, Navigate, useLocation } from "react-router-dom";
 import { ShopProvider } from "./data";
 import { Header, Footer, WhatsAppFab, ScrollToTop, QuoteProvider } from "./site";
-import { Home, Collection, Piece, Materials, Workshop, Contact, NotFound } from "./pages";
+import { Home, Piece, Materials, Workshop, Contact, NotFound } from "./pages";
+import { Furniture, Shelf, Collections, CollectionPage, OldCollection } from "./shop";
 
 /* Someone who has the site open while a new version goes live can ask for a file that is no
    longer there. Fetch it again past the browser's cache and reload, once, instead of showing
@@ -66,9 +67,13 @@ export default function App() {
           <Route path="/admin" element={<Safe><Suspense fallback={<div className="login" />}><Admin /></Suspense></Safe>} />
           <Route element={<SiteLayout />}>
             <Route path="/" element={<Home />} />
-            <Route path="/collection" element={<Collection />} />
+            <Route path="/furniture" element={<Furniture />} />
+            <Route path="/furniture/:shelf" element={<Shelf />} />
+            <Route path="/collections" element={<Collections />} />
+            <Route path="/collections/:slug" element={<CollectionPage />} />
+            <Route path="/collection" element={<OldCollection />} />
             <Route path="/piece/:slug" element={<Piece />} />
-            <Route path="/bespoke" element={<Navigate to="/collection" replace />} />
+            <Route path="/bespoke" element={<Navigate to="/furniture" replace />} />
             <Route path="/design" element={<Suspense fallback={<div className="wrap" style={{ minHeight: "70vh" }} />}><DesignIndex /></Suspense>} />
             <Route path="/design/:slug" element={<Suspense fallback={<div className="wrap" style={{ minHeight: "70vh" }} />}><Design /></Suspense>} />
             <Route path="/materials" element={<Materials />} />

@@ -1,8 +1,9 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link, useLocation, useParams, useSearchParams } from "react-router-dom";
-import { useShop, money, waLink, photoFor, badgeFor, parseDims, requestText, SETS, designLink } from "./data";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { Link, Navigate, useLocation, useParams } from "react-router-dom";
+import { useShop, money, waLink, photoFor, parseDims, requestText, designLink, SHOW_PRICES } from "./data";
 import { Pic, ProductCard, CardSkeletons, QuoteForm, Lightbox, WhatsAppIcon, useQuote, useTitle } from "./site";
 import { FabricLibrary, FabricPicker, FabricStrip, Swatch, useFabrics, fabricName, TYPE_LABEL } from "./fabrics";
+import { RoomCards, CollectionCards } from "./shop";
 import { WoodLibrary, WoodPicker, WoodStrip, WoodPhoto, WoodCredits, WOODS, woodName } from "./woods";
 
 
@@ -15,8 +16,6 @@ const usePlace = () => {
 };
 
 /* ====================================================================== Home */
-
-const ROOM_PICKS = { "Living Room": "Deep L Corner Sofa", Bedroom: "Walnut Platform Bed", Entryway: "Oak Slim Cabinet", Dining: "Garnet Dining Table", Lighting: "Garnet Floor Lamp" };
 
 /** The opening photos, in the order they roll past: a wide one for computers, an upright one for phones, and the piece each shows. */
 const COVERS = [
@@ -91,7 +90,7 @@ function Hero({ place, products, onQuote }) {
           <h1 className="display">Where every idea takes form.</h1>
           <p className="hero__sub">Solid-wood furniture, made to order in our own workshop in {place}.</p>
           <div className="btn-row">
-            <Link className="btn" to="/collection">See the collection</Link>
+            <Link className="btn" to="/furniture">See the furniture</Link>
             <button className="btn btn--ghost" onClick={onQuote}>Request a quote</button>
           </div>
         </div>
@@ -113,17 +112,10 @@ function Hero({ place, products, onQuote }) {
 
 export function Home() {
   useTitle("");
-  const { loading, featured, products, categories, settings } = useShop();
+  const { products, settings } = useShop();
   const openQuote = useQuote();
   const place = usePlace();
   const voices = (settings.testimonials || []).filter((t) => t && t.text && t.name);
-
-  const rooms = categories.map((c) => {
-    const inRoom = products.filter((p) => p.cat === c && photoFor(p));
-    if (!inRoom.length) return null;
-    const pick = inRoom.find((p) => p.name === ROOM_PICKS[c]) || inRoom[inRoom.length - 1];
-    return { name: c, count: inRoom.length, photo: photoFor(pick) };
-  }).filter(Boolean);
 
   useEffect(() => {
     const ld = {
@@ -144,74 +136,40 @@ export function Home() {
       <Hero place={place} products={products} onQuote={() => openQuote({})} />
 
       <section className="section">
-        <div className="wrap intro">
-          <p className="statement">Every piece is cut, joined and finished by hand in our own workshop. One piece at a time, for one home.</p>
-          <ul className="facts">
-            <li><strong>Made to order</strong><span>Built for you once you order, never taken off a shelf.</span></li>
-            <li><strong>Solid wood</strong><span>Walnut, oak and ash, chosen board by board.</span></li>
-            <li><strong>Our own workshop</strong><span>Designed, built and finished under one roof.</span></li>
-          </ul>
+        <div className="wrap">
+          <div className="section__head">
+            <h2 className="h2">Shop by room</h2>
+            <Link className="link" to="/furniture/all">See all pieces</Link>
+          </div>
+          <RoomCards as="h3" />
         </div>
       </section>
 
-      <section className="section section--tight" style={{ paddingTop: 0 }}>
+      <section className="section section--alt">
         <div className="wrap">
           <div className="section__head">
-            <h2 className="h2">From the collection</h2>
-            <Link className="link" to="/collection">See all {products.filter((p) => photoFor(p)).length || ""} pieces</Link>
-          </div>
-          {loading ? <CardSkeletons n={3} /> : (
-            <div className="featured">
-              {featured.slice(0, 5).map((p, i) => <ProductCard key={p.id} p={p} eager={i < 2} />)}
+            <div>
+              <h2 className="h2">Collections</h2>
+              <p className="lead">Pieces drawn to belong together. Take the whole room or start with one.</p>
             </div>
-          )}
+            <Link className="link" to="/collections">See the collections</Link>
+          </div>
+          <CollectionCards as="h3" />
         </div>
       </section>
 
       <section className="section section--dark on-dark">
         <div className="wrap design-band">
           <div>
-            <h2 className="h1">Design your own living room.</h2>
-            <p className="lead">Start from the Arc Sofa or the full Curve living room and choose any Warde fabric for each part, then the wood. The picture changes as you go, and the design comes to us with your quote.</p>
+            <h2 className="h1">Design your own sofa.</h2>
+            <p className="lead">Pick a sofa, choose a fabric for each part and the wood where it shows. The picture changes as you go, and the design comes to us with your quote.</p>
             <div className="btn-row">
               <Link className="btn btn--light" to="/design">Start designing</Link>
             </div>
           </div>
-          <Link to="/design" className="design-band__pic" aria-label="Create your own">
-            <img src="/sofa-slate.jpg" alt="The Arc Sofa" loading="lazy" />
+          <Link to="/design" className="design-band__pic" tabIndex={-1} aria-hidden="true">
+            <img src="/p/sofa-slate.jpg" alt="" loading="lazy" />
           </Link>
-        </div>
-      </section>
-
-      {rooms.length > 1 && (
-        <section className="section">
-          <div className="wrap">
-            <div className="section__head"><h2 className="h2">By room</h2></div>
-            <div className="rooms">
-              {rooms.map((r) => (
-                <Link key={r.name} className="room" to={`/collection?room=${encodeURIComponent(r.name)}`}>
-                  <Pic src={r.photo} alt="" />
-                  <span className="room__text"><b>{r.name}</b><span>{r.count} {r.count === 1 ? "piece" : "pieces"}</span></span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      <section className="section section--alt">
-        <div className="wrap">
-          <div className="section__head">
-            <div>
-              <h2 className="h2">From first message to finished piece</h2>
-            </div>
-          </div>
-          <ol className="steps">
-            <li><h3>Choose a piece</h3><p>Pick a piece from the collection and send us a quote request or a WhatsApp message.</p></li>
-            <li><h3>Choose the materials</h3><p>We go through the wood, finish, fabric and size with you, then confirm the price.</p></li>
-            <li><h3>We build it</h3><p>Your piece is cut, joined, finished and upholstered in our workshop. Nothing is taken off a shelf.</p></li>
-            <li><h3>Delivered and installed</h3><p>We bring it to your home, place it, and make sure it sits right.</p></li>
-          </ol>
         </div>
       </section>
 
@@ -219,30 +177,32 @@ export function Home() {
         <div className="wrap">
           <div className="section__head">
             <div>
-              <h2 className="h2">The wood</h2>
-              <p className="lead">{WOODS.length} solid timbers, from pale ash to near-black wenge, each in seven finishes.</p>
+              <h2 className="h2">Wood and fabric</h2>
+              <p className="lead">{WOODS.length} solid woods, each in seven finishes, and every upholstery fabric from Warde, the Lebanese fabric house we work with.</p>
             </div>
-            <Link className="link" to="/materials#wood">See all the woods</Link>
+            <Link className="link" to="/materials">See them all</Link>
           </div>
-          <WoodStrip />
+          <div className="mats">
+            <WoodStrip />
+            <FabricStrip n={6} />
+          </div>
         </div>
       </section>
 
       <section className="section section--alt">
         <div className="wrap">
-          <div className="section__head">
-            <div>
-              <h2 className="h2">The fabric</h2>
-              <p className="lead">Every upholstery fabric from Warde, the Lebanese fabric house we work with. Bouclé, velvet, linen-look weaves, faux leather and more, over four thousand in all.</p>
-            </div>
-            <Link className="link" to="/materials#fabrics">Browse all fabrics</Link>
-          </div>
-          <FabricStrip />
+          <div className="section__head"><h2 className="h2">How it works</h2></div>
+          <ol className="steps">
+            <li><h3>Choose a piece</h3><p>Pick a piece from the site and send us a quote request.</p></li>
+            <li><h3>Choose the materials</h3><p>We go through the wood, finish, fabric and size with you, then confirm the price.</p></li>
+            <li><h3>We build it</h3><p>Your piece is cut, joined, finished and upholstered in our workshop. Nothing is taken off a shelf.</p></li>
+            <li><h3>Delivered and installed</h3><p>We bring it to your home, place it, and make sure it sits right.</p></li>
+          </ol>
         </div>
       </section>
 
       {voices.length > 0 && (
-        <section className="section section--alt">
+        <section className="section">
           <div className="wrap">
             <div className="section__head"><h2 className="h2">From our customers</h2></div>
             <div className="voices">
@@ -275,71 +235,11 @@ export function Home() {
   );
 }
 
-/* ================================================================ Collection */
-
-export function Collection() {
-  const { loading, products, categories } = useShop();
-  const [params, setParams] = useSearchParams();
-  const visible = useMemo(() => products.filter((p) => photoFor(p)), [products]);
-  const cats = categories.filter((c) => visible.some((p) => p.cat === c));
-  const roomParam = params.get("room") || "";
-  const room = cats.find((c) => c.toLowerCase() === roomParam.toLowerCase()) || "";
-  const sort = params.get("sort") || "";
-  useTitle(room ? `${room} furniture` : "The collection");
-
-  const list = useMemo(() => {
-    const l = room ? visible.filter((p) => p.cat === room) : visible;
-    if (sort === "low") return [...l].sort((a, b) => (a.price || Infinity) - (b.price || Infinity) || 0); // pieces priced on request go last
-    if (sort === "high") return [...l].sort((a, b) => b.price - a.price);
-    return l;
-  }, [visible, room, sort]);
-
-  const update = (k, v) => {
-    const next = new URLSearchParams(params);
-    if (v) next.set(k, v); else next.delete(k);
-    setParams(next, { replace: true });
-  };
-
-  return (
-    <div className="wrap">
-      <header className="page-head">
-        <h1 className="h1">{room || "The collection"}</h1>
-        <p className="lead">Every piece is made to order. Take it as shown, or change the size, the wood and the fabric.</p>
-      </header>
-      <div className="toolbar">
-        <div className="tabs" role="group" aria-label="Filter by room">
-          <button className="tab" aria-pressed={!room} onClick={() => update("room", "")}>All<sup>{visible.length}</sup></button>
-          {cats.map((c) => (
-            <button key={c} className="tab" aria-pressed={room === c} onClick={() => update("room", c)}>
-              {c}<sup>{visible.filter((p) => p.cat === c).length}</sup>
-            </button>
-          ))}
-        </div>
-        <label>
-          <span className="sr-only">Sort</span>
-          <select className="select" value={sort} onChange={(e) => update("sort", e.target.value)}>
-            <option value="">Our order</option>
-            <option value="low">Price, low to high</option>
-            <option value="high">Price, high to low</option>
-          </select>
-        </label>
-      </div>
-      {loading ? <CardSkeletons /> : list.length === 0 ? (
-        <p className="empty">Nothing in this room yet. <Link className="link" to="/collection">See all pieces</Link></p>
-      ) : (
-        <div className="grid" style={{ paddingBottom: "clamp(56px, 8vw, 110px)" }}>
-          {list.map((p, i) => <ProductCard key={p.id} p={p} eager={i < 3} />)}
-        </div>
-      )}
-    </div>
-  );
-}
-
 /* ===================================================================== Piece */
 
 export function Piece() {
   const { slug } = useParams();
-  const { loading, findBySlug, products, settings } = useShop();
+  const { loading, findBySlug, settings, rooms, byType, collections } = useShop();
   const openQuote = useQuote();
   const p = findBySlug(slug);
   const [ci, setCi] = useState(0);
@@ -363,6 +263,9 @@ export function Piece() {
 
   if (loading) return <div className="wrap" style={{ paddingBlock: 40 }}><CardSkeletons n={1} /></div>;
   if (!p) return <NotFound what="piece" />;
+  // a full set has a page of its own, with everything that belongs to it
+  const asSet = !p.type && collections.find((c) => c.set && c.set.name === p.name);
+  if (asSet) return <Navigate to={`/collections/${asSet.slug}`} replace />;
 
   const color = p.colors[ci] || p.colors[0];
   const dims = parseDims(p.dims);
@@ -376,17 +279,19 @@ export function Piece() {
   const view = views[vi];
   const big = view ? viewPhoto(view) : photo;
   const pickFinish = (i) => { setCi(i); setVi(-1); };
-  const badge = badgeFor(p.tag);
   const woodless = /fully upholstered|metal|\brug\b|wine-red finish|mirror-glass/i.test(p.mat); // no bare wood in sight, so none to choose
   const upholstered = UPHOLSTERY.test(`${p.name} ${p.mat} ${p.cat === "Bedroom" || p.cat === "Dining" || p.cat === "Office" ? "" : p.desc}`);
   const context = { piece: p.name, finish: color.n, size: activeSize, photo, fabric: fabric ? fabricName(fabric) : undefined, wood: wood ? woodName(wood.w, wood.f) : undefined };
   const wa = waLink(settings.whatsapp, requestText({ ...context, kind: "quote" }) + `\n${window.location.href}`);
-  const inSet = (SETS[p.name] || []).map((s) => ({ ...s, piece: products.find((x) => x.name === s.name) })).filter((s) => s.piece);
-  const isCollection = (x) => /collection$/i.test(x.name); // many pieces in one design, rather than one set for one room
-  const partOf = products.find((x) => (SETS[x.name] || []).some((s) => s.name === p.name));
+  const partOf = collections.find((c) => c.pieces.some((x) => x.name === p.name));
   const design = designLink(p, activeSize);
-  const skip = new Set([p.name, partOf && partOf.name, ...inSet.map((s) => s.name)]);
-  const related = products.filter((x) => x.cat === p.cat && !skip.has(x.name) && photoFor(x)).slice(0, 3);
+  const room = rooms.find((x) => x.slug === p.room);
+  const kind = room && room.types.find((t) => t.slug === p.type);
+  const kindTo = room && (room.types.length === 1 ? `/furniture/${room.slug}` : `/furniture/${p.type}`);
+  // more of the same kind first, then others from the same room
+  const others = [...(byType[p.type] || []), ...(room ? room.types.flatMap((t) => t.pieces) : [])].filter((x) => x.id !== p.id);
+  const related = [...new Map(others.map((x) => [x.id, x])).values()].slice(0, 4);
+  const sameKind = related.length > 0 && related.every((x) => x.type === p.type);
 
   const share = async () => {
     const data = { title: `${p.name} — IDEA Furniture`, url: window.location.href };
@@ -400,15 +305,16 @@ export function Piece() {
   return (
     <div className="wrap">
       <nav className="crumbs" aria-label="Breadcrumb">
-        <Link to="/collection">Collection</Link><span>/</span>
-        <Link to={`/collection?room=${encodeURIComponent(p.cat)}`}>{p.cat}</Link><span>/</span>
+        <Link to="/furniture">Furniture</Link><span>/</span>
+        {room && <><Link to={`/furniture/${room.slug}`}>{room.name}</Link><span>/</span></>}
+        {kind && room.types.length > 1 && <><Link to={kindTo}>{kind.name}</Link><span>/</span></>}
         <span aria-current="page">{p.name}</span>
       </nav>
 
       <article className="piece">
         <div className="gallery">
           <button className="gallery__main" onClick={() => photo && setZoom(true)} aria-label="View larger photo">
-            <Pic src={big} alt={view ? `${p.name}: ${view.n}` : `${p.name} in ${color.n}`} eager>{badge && <span className="badge">{badge}</span>}</Pic>
+            <Pic src={big} alt={view ? `${p.name}: ${view.n}` : `${p.name} in ${color.n}`} eager />
           </button>
           {p.colors.length + views.length > 1 && (
             <div className="thumbs">
@@ -427,10 +333,9 @@ export function Piece() {
         </div>
 
         <div className="piece__info">
-          <p className="kicker">{p.cat}</p>
           <h1 className="h1">{p.name}</h1>
           {p.mat && <p className="muted" style={{ marginTop: 8 }}>{p.mat}</p>}
-          {p.price > 0 && <p className="piece__price">From {money(p.price)}<small>final price depends on size and materials</small></p>}
+          {SHOW_PRICES && p.price > 0 && <p className="piece__price">From {money(p.price)}<small>final price depends on size and materials</small></p>}
           {p.desc && <p className="piece__desc">{p.desc}</p>}
 
           {p.colors.length > 1 && (
@@ -500,8 +405,8 @@ export function Piece() {
 
           {design && (
             <Link className="design-link" to={design}>
-              <b>{inSet.length ? "Design this living room your way" : `Design your own ${p.name}`}</b>
-              <span>{woodless ? "Pick the fabric for each part, and see it change as you go." : upholstered ? `Pick the fabrics and the wood${inSet.length ? " for each piece" : ""}, and see it change as you go.` : "Pick the wood and the finish, and see it change as you go."}</span>
+              <b>Design your own {p.name}</b>
+              <span>{woodless ? "Pick the fabric for each part, and see it change as you go." : upholstered ? "Pick the fabrics and the wood, and see it change as you go." : "Pick the wood and the finish, and see it change as you go."}</span>
             </Link>
           )}
 
@@ -525,37 +430,14 @@ export function Piece() {
         </div>
       </article>
 
-      {inSet.length > 0 && (
+      {partOf && (
         <section className="section section--tight" style={{ paddingTop: 0 }}>
-          <div className="section__head">
-            <h2 className="h2">{isCollection(p) ? `The ${inSet.length} pieces` : "What's in the set"}</h2>
-            {design && <Link className="link" to={design}>Change the fabrics and wood</Link>}
-          </div>
-          <ul className={`setlist${inSet.length > 8 && inSet.length % 5 === 0 ? " setlist--many" : ""}`}>
-            {inSet.map((s) => {
-              const d = parseDims((s.piece.sizeDims || {})[s.size] || s.piece.dims);
-              return (
-                <li key={s.label}>
-                  <Link className="setcard" to={`/piece/${s.piece.slug}${s.size ? `?size=${encodeURIComponent(s.size)}` : ""}`}>
-                    <Pic src={photoFor(s.piece, 0, s.size)} alt="" />
-                    <b>{s.qty > 1 ? `${s.qty} ${s.label.toLowerCase()}s` : s.label}</b>
-                    {d && <span>{d.w} × {d.d} × {d.h} cm</span>}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      )}
-
-      {partOf && photoFor(partOf) && (
-        <section className="section section--tight" style={{ paddingTop: 0 }}>
-          <Link className="partof" to={`/piece/${partOf.slug}`}>
-            <span className="partof__pic"><Pic src={photoFor(partOf)} alt={`The full ${partOf.name}`} /></span>
+          <Link className="partof" to={`/collections/${partOf.slug}`}>
+            <span className="partof__pic"><Pic src={partOf.photo} alt={`The ${partOf.name} collection`} /></span>
             <span className="partof__text">
-              <span className="h2">{isCollection(partOf) ? "See the whole collection" : "See it with the full set"}</span>
-              <span className="lead">{isCollection(partOf) ? `${SETS[partOf.name].length} pieces for the living room and the dining room` : (SETS[partOf.name] || []).map((s) => (s.qty > 1 ? `${s.qty} ${s.label.toLowerCase()}s` : s.label.toLowerCase())).join(", ").replace(/, ([^,]*)$/, " and $1").replace(/^./, (c) => c.toUpperCase())}, all in the same design.</span>
-              <span className="link">See the {partOf.name}</span>
+              <span className="h2">Part of the {partOf.name} collection</span>
+              <span className="lead">{partOf.line}</span>
+              <span className="link">See all {partOf.pieces.length} pieces</span>
             </span>
           </Link>
         </section>
@@ -564,10 +446,10 @@ export function Piece() {
       {related.length > 0 && (
         <section className="section section--tight" style={{ paddingTop: 0 }}>
           <div className="section__head">
-            <h2 className="h2">More for the {p.cat.toLowerCase()}</h2>
-            <Link className="link" to={`/collection?room=${encodeURIComponent(p.cat)}`}>See all</Link>
+            <h2 className="h2">{sameKind ? `More ${kind.name.toLowerCase()}` : `More for the ${room.name.toLowerCase()}`}</h2>
+            <Link className="link" to={sameKind ? kindTo : `/furniture/${room.slug}`}>See all</Link>
           </div>
-          <div className="grid">{related.map((x) => <ProductCard key={x.id} p={x} />)}</div>
+          <div className="grid grid--row">{related.map((x) => <ProductCard key={x.id} p={x} />)}</div>
         </section>
       )}
 
@@ -655,7 +537,7 @@ export function Workshop() {
         </header>
       </div>
       <div className="banner">
-        <img src="/hero-workshop.jpg" alt="A finished sofa among timber and tools on the workshop floor" loading="lazy" />
+        <img src="/cover-dining.jpg" alt="A walnut dining table with six armchairs and a fluted sideboard, made by IDEA" loading="lazy" />
       </div>
 
       <section className="section">
@@ -663,8 +545,8 @@ export function Workshop() {
           <p className="statement">We don't hold stock. Nothing here is waiting in a warehouse for a buyer.</p>
           <div className="prose">
             <p>IDEA is a furniture workshop in {place}. Each piece is cut, joined, finished and upholstered for the person who ordered it, once they've agreed the price.</p>
-            <p>Choose a piece from the collection, pick the finish and size, and we build it for you.</p>
-            <p><Link className="link" to="/collection">Browse the collection</Link></p>
+            <p>Choose a piece, pick the finish and size, and we build it for you.</p>
+            <p><Link className="link" to="/furniture">See the furniture</Link></p>
           </div>
         </div>
       </section>
@@ -677,19 +559,6 @@ export function Workshop() {
             <li><h3>Your materials</h3><p>You choose the wood, the finish and the fabric from real samples, not from a screen.</p></li>
             <li><h3>Agreed before we cut</h3><p>You see the price first. We start building when you say yes.</p></li>
           </ul>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap">
-          <div className="section__head">
-            <div>
-              <h2 className="h2">The wood</h2>
-              <p className="lead">We work in solid timber: {WOODS.length} woods, each in seven finishes. Here are a few.</p>
-            </div>
-            <Link className="link" to="/materials">See the wood and fabrics</Link>
-          </div>
-          <WoodStrip />
         </div>
       </section>
 
@@ -759,9 +628,9 @@ export function NotFound({ what = "page" }) {
   return (
     <div className="wrap section">
       <h1 className="h1">We couldn't find that {what}.</h1>
-      <p className="lead" style={{ marginTop: 16 }}>It may have been renamed or removed from the collection.</p>
+      <p className="lead" style={{ marginTop: 16 }}>It may have been renamed or removed.</p>
       <div className="btn-row" style={{ marginTop: 28 }}>
-        <Link className="btn" to="/collection">See the collection</Link>
+        <Link className="btn" to="/furniture">See the furniture</Link>
         <Link className="btn btn--ghost" to="/">Go to the home page</Link>
       </div>
     </div>

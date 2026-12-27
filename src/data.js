@@ -227,6 +227,75 @@ const withBundledPhotos = (p) => {
   };
 };
 
+/* ------------------------------------------------------- how it is organised */
+
+/** Prices stay off the site until every piece has one: a list where half the pieces have a price
+ *  and half do not only raises questions. Set to true to show them again everywhere. */
+export const SHOW_PRICES = false;
+
+/** The kinds of furniture. `pieces` sets the order they are shown in; anything added later joins at the end. */
+export const TYPES = {
+  "sofas": { name: "Sofas", one: "sofa", pieces: ["Garnet Sofa", "Arc Sofa", "Curve Sofa", "Bonbon Duo Sofa", "Bonbon Bloom Sofa", "Bonbon Moss Sofa", "Bonbon Mosaic Sofa"] },
+  "corner-sofas": { name: "Corner sofas", one: "corner sofa", pieces: ["Dune Corner Sofa", "Opal Corner Sofa", "Curved Bouclé Corner II", "Curved Bouclé Corner I", "Classic L Corner Sofa", "Clean L Corner Sofa", "Deep L Corner Sofa", "Grand U-Shape Sofa"] },
+  "armchairs": { name: "Armchairs and poufs", pieces: ["Curve Armchair", "Garnet Armchair", "Opal Armchair", "Opal Pouf"] },
+  "coffee-tables": { name: "Coffee and side tables", pieces: ["Column Coffee Table", "Curve Coffee Table", "Garnet Coffee Tables", "Opal Coffee Tables", "Garnet Side Table"] },
+  "tv-units": { name: "TV units", pieces: ["Walnut Media Wall", "Noir Media Wall", "Oak Media Wall", "Ash Media Wall"] },
+  "lamps-and-rugs": { name: "Lamps and rugs", pieces: ["Garnet Floor Lamp", "Garnet Table Lamp", "Garnet Rug"] },
+  "dining-tables": { name: "Dining tables", pieces: ["Garnet Dining Table", "Column Dining Table"] },
+  "dining-chairs": { name: "Dining chairs", pieces: ["Garnet Dining Armchair", "Garnet Dining Chair", "Curve Dining Chair"] },
+  "sideboards": { name: "Sideboards", pieces: ["Garnet Sideboard"], also: ["Ash Sideboard"] },
+  "beds": { name: "Beds", pieces: ["Walnut Curved Bed", "Walnut Boho Bed", "Walnut Platform Bed", "Walnut Room Bed", "Oak Tufted Bed", "Oak Upholstered Bed", "Oak Wide Bed"] },
+  "dressers": { name: "Dressers and bedside tables", pieces: ["Curve Bedside Table", "Walnut Double Dresser", "Walnut Low Dresser", "Walnut Mid Dresser", "Oak Grand Dresser", "Ash Wide Dresser"] },
+  "desks-and-bookcases": { name: "Desks and bookcases", pieces: ["Curve Desk", "Curve Bookcase"] },
+  "shoe-cabinets": { name: "Shoe cabinets and benches", pieces: ["Walnut Bench", "Walnut Tower Cabinet", "Oak Slim Cabinet", "Ash Sideboard"] },
+};
+
+export const ROOMS = [
+  { slug: "living-room", name: "Living room", photo: "/room-living.jpg", cat: "Living Room", types: ["sofas", "corner-sofas", "armchairs", "coffee-tables", "tv-units", "lamps-and-rugs"] },
+  { slug: "dining-room", name: "Dining room", photo: "/room-dining.jpg", cat: "Dining", types: ["dining-tables", "dining-chairs", "sideboards"] },
+  { slug: "bedroom", name: "Bedroom", photo: "/room-bedroom.jpg", cat: "Bedroom", types: ["beds", "dressers"] },
+  { slug: "office", name: "Office", photo: "/room-office.jpg", cat: "Office", types: ["desks-and-bookcases"] },
+  { slug: "hallway", name: "Hallway", photo: "/room-hallway.jpg", cat: "Entryway", types: ["shoe-cabinets"] },
+];
+
+/** Families of pieces in one design. `set` is the piece in the catalogue that stands for the whole room. */
+export const COLLECTIONS = [
+  { slug: "garnet", name: "Garnet", set: "Garnet Collection", photo: "/garnet-all.jpg", line: "Curved bouclé, dark marble and wine red, for the living and the dining room.",
+    pieces: ["Garnet Sofa", "Garnet Armchair", "Garnet Coffee Tables", "Garnet Side Table", "Garnet Dining Table", "Garnet Dining Armchair", "Garnet Dining Chair", "Garnet Sideboard", "Garnet Floor Lamp", "Garnet Table Lamp", "Garnet Rug"] },
+  { slug: "curve", name: "Curve", set: "Curve Living Room Set", photo: "/room-curve.jpg", line: "Open frames in solid walnut or oak, for every room in the house.",
+    pieces: ["Curve Sofa", "Curve Armchair", "Curve Coffee Table", "Curve Dining Chair", "Curve Bedside Table", "Curve Desk", "Curve Bookcase"] },
+  { slug: "opal", name: "Opal", set: "Opal Living Room Set", photo: "/opal-room.jpg", line: "Soft round shapes in cream, light blue and wine red.",
+    pieces: ["Opal Corner Sofa", "Opal Armchair", "Opal Pouf", "Opal Coffee Tables"] },
+  { slug: "bonbon", name: "Bonbon", photo: "/room-bonbon.jpg", design: "/design/bonbon-sofa", line: "Four small sofas with soft rolls, in the colours you choose.",
+    desc: "One soft, rounded seat and four ways to finish the back. Every roll and cushion can have its own fabric, so no two need to look the same.",
+    pieces: ["Bonbon Duo Sofa", "Bonbon Bloom Sofa", "Bonbon Moss Sofa", "Bonbon Mosaic Sofa"] },
+];
+const SET_NAMES = new Set(COLLECTIONS.map((c) => c.set).filter(Boolean));
+
+/** Where a piece belongs. Known pieces are listed above; for anything added in the admin, its name says enough. */
+const GUESS = [
+  ["corner-sofas", /corner|u-shape|sectional|l-shape/i], ["sofas", /sofa|couch|loveseat/i], ["dining-chairs", /dining.*chair/i], ["armchairs", /armchair|lounge chair|pouf|ottoman/i],
+  ["lamps-and-rugs", /\blamp|\blight|chandelier|\brug|carpet/i], ["tv-units", /media|\btv\b/i], ["dressers", /bedside|nightstand|dresser|wardrobe|chest of/i], ["coffee-tables", /coffee|side table|end table/i],
+  ["beds", /\bbed\b/i], ["dining-tables", /dining.*table/i], ["sideboards", /sideboard|buffet/i], ["desks-and-bookcases", /desk|bookcase|shel(f|ves)|office/i], ["shoe-cabinets", /shoe|bench|console|cabinet|coat/i], ["dining-chairs", /chair|stool/i], ["dining-tables", /table/i],
+];
+const typeOf = (p) => {
+  const known = Object.keys(TYPES).find((t) => TYPES[t].pieces.includes(p.name));
+  if (known) return known;
+  const guess = GUESS.find(([, re]) => re.test(p.name));
+  if (guess) return guess[0];
+  const room = ROOMS.find((r) => r.cat === p.cat);
+  return room ? room.types[room.types.length - 1] : "coffee-tables";
+};
+const place = (p) => { const i = TYPES[p.type].pieces.indexOf(p.name); return i < 0 ? 99 : i; };
+
+/** The older photos were taken on white and grey. The same photos, matched to the warm studio of the newer ones, are in /p. */
+const OLDER = /^\/(bed-(oak|walnut)-|dresser-|shoe-|tv-|2seater-|sofa-(ivory|onyx|sand|slate)|(sofa|armchair|coffee|desk)-curve-|corner-(classic|clean|curved|deep|ushape|ivory|onyx|sand|slate))/;
+const matched = (src) => (src && OLDER.test(src) ? `/p${src}` : src);
+const matchPhotos = (p) => ({
+  ...p,
+  colors: p.colors.map((c) => ({ ...c, photo: matched(c.photo), ...(c.photos ? { photos: Object.fromEntries(Object.entries(c.photos).map(([k, v]) => [k, matched(v)])) } : {}) })),
+});
+
 /* ------------------------------------------------------------------ settings */
 
 export const DEFAULT_SETTINGS = {
@@ -300,8 +369,28 @@ export function ShopProvider({ children }) {
     list.forEach((p) => { const s = slugify(p.name); names[s] = (names[s] || 0) + 1; });
     const withSlugs = list.map((p) => {
       const s = slugify(p.name) || "piece";
-      return { ...p, slug: names[s] > 1 ? `${s}-${p.id}` : s };
+      const type = SET_NAMES.has(p.name) ? null : typeOf(p);
+      return { ...matchPhotos(p), slug: names[s] > 1 ? `${s}-${p.id}` : s, type, room: type && ROOMS.find((x) => x.types.includes(type)).slug };
     });
+    // the shop floor: every single piece with a photo, sorted into its place
+    const pieces = withSlugs.filter((p) => p.type && photoFor(p));
+    const byType = {};
+    Object.keys(TYPES).forEach((t) => {
+      byType[t] = [
+        ...pieces.filter((p) => p.type === t).sort((a, b) => place(a) - place(b)),
+        ...(TYPES[t].also || []).map((n) => pieces.find((p) => p.name === n)).filter(Boolean),
+      ];
+    });
+    const rooms = ROOMS.map((x) => ({
+      ...x,
+      types: x.types.filter((t) => byType[t].length).map((t) => ({ slug: t, ...TYPES[t], pieces: byType[t] })),
+      count: pieces.filter((p) => p.room === x.slug).length,
+    })).filter((x) => x.types.length);
+    const collections = COLLECTIONS.map((c) => ({
+      ...c,
+      set: c.set ? withSlugs.find((p) => p.name === c.set) || null : null,
+      pieces: c.pieces.map((n) => pieces.find((p) => p.name === n)).filter(Boolean),
+    })).filter((c) => c.pieces.length);
     const findBySlug = (slug) =>
       withSlugs.find((p) => p.slug === slug) || withSlugs.find((p) => slugify(p.name) === slug) || null;
     const categories = sortCategories([...new Set(withSlugs.map((p) => p.cat))]);
@@ -309,7 +398,7 @@ export function ShopProvider({ children }) {
     let featured = featuredKeys.map((k) => withSlugs.find((p) => p.name === k || String(p.id) === String(k))).filter(Boolean);
     if (featured.length < 3) featured = withSlugs.filter((p) => photoFor(p)).slice(0, 5);
     return {
-      loading: products === null, source, products: withSlugs, categories, featured, findBySlug,
+      loading: products === null, source, products: withSlugs, categories, featured, findBySlug, pieces, rooms, byType, collections,
       settings, settingsLive, refreshProducts, refreshSettings,
     };
   }, [products, source, settings, settingsLive, refreshProducts, refreshSettings]);

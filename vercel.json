@@ -9,6 +9,11 @@
       "has": [{ "type": "header", "key": "user-agent", "value": ".*(WhatsApp|facebookexternalhit|Facebot|Twitterbot|TelegramBot|Slackbot|LinkedInBot|Discordbot|Pinterest).*" }],
       "destination": "/api/share?slug=:slug"
     },
+    {
+      "source": "/collections/:slug",
+      "has": [{ "type": "header", "key": "user-agent", "value": ".*(WhatsApp|facebookexternalhit|Facebot|Twitterbot|TelegramBot|Slackbot|LinkedInBot|Discordbot|Pinterest).*" }],
+      "destination": "/api/share?collection=:slug"
+    },
     { "source": "/((?!api/|static/).*)", "destination": "/index.html" }
   ],
   "headers": [

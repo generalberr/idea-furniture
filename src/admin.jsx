@@ -283,7 +283,6 @@ const toForm = (p) => {
 function PieceEditor({ initial, categories, featured, onClose, onSaved, say }) {
   const ref = useLayer(onClose);
   const [f, setF] = useState(initial ? toForm(initial) : blankPiece());
-  const [isFeatured, setIsFeatured] = useState(featured);
   const [busy, setBusy] = useState(false);
   const [openSizes, setOpenSizes] = useState(-1);
   const set = (k) => (e) => setF((s) => ({ ...s, [k]: e && e.target ? e.target.value : e }));
@@ -310,7 +309,7 @@ function PieceEditor({ initial, categories, featured, onClose, onSaved, say }) {
     setBusy(false);
     if (error) return bad("Couldn't save: " + error.message);
     if (!data || data.length === 0) return bad("Nothing was saved. Your account may not have permission to edit pieces.");
-    onSaved(row.name, isFeatured, initial ? initial.name : null);
+    onSaved(row.name, featured, initial ? initial.name : null);
   };
 
   return (
@@ -329,11 +328,8 @@ function PieceEditor({ initial, categories, featured, onClose, onSaved, say }) {
         </div>
         <div className="form__row">
           <label className="field"><span>Materials</span><input className="input" value={f.mat} onChange={set("mat")} placeholder="Solid walnut, linen cushion" /></label>
-          <div className="form__row">
+          <div>
             <label className="field"><span>Price from (USD)</span><input className="input" type="number" min="0" value={f.price} onChange={set("price")} /></label>
-            <label className="field"><span>Badge</span>
-              <select className="select" style={{ minHeight: 50 }} value={f.tag} onChange={set("tag")}>{TAGS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
-            </label>
           </div>
         </div>
         <label className="field"><span>Description</span><textarea className="textarea" value={f.desc} onChange={set("desc")} placeholder="Two or three plain sentences about what it is and how it's made." /></label>
@@ -378,10 +374,6 @@ function PieceEditor({ initial, categories, featured, onClose, onSaved, say }) {
           </div>
         </div>
 
-        <label style={{ display: "flex", gap: 10, alignItems: "center" }}>
-          <input type="checkbox" checked={isFeatured} onChange={(e) => setIsFeatured(e.target.checked)} style={{ width: 18, height: 18 }} />
-          <span>Feature this piece on the home page</span>
-        </label>
         <div className="btn-row">
           <button className="btn" disabled={busy}>{busy ? "Saving…" : initial ? "Save changes" : "Add to the collection"}</button>
           <button type="button" className="btn btn--ghost" onClick={onClose}>Cancel</button>
@@ -461,7 +453,6 @@ function Pieces({ say, saveSettings }) {
               <b>{p.name}</b>
               <span>{p.cat}{p.price ? ` · from ${money(p.price)}` : ""}</span>
               {!photoFor(p) && <span className="warn">No photo, so it's hidden from the site</span>}
-              {featured.includes(p.name) && <span>On the home page</span>}
             </div>
             <div className="acard__actions">
               <button className="btn btn--ghost btn--small" onClick={() => setEditing(p)} disabled={source !== "live"}>Edit</button>

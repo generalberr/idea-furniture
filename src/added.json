@@ -206,7 +206,7 @@
       {
         "n": "Walnut and ivory linen",
         "h": "#6B4A36",
-        "photo": "/living-curve-home.jpg"
+        "photo": "/room-curve.jpg"
       }
     ]
   },
@@ -228,9 +228,9 @@
       {
         "n": "Rust velvet",
         "h": "#A5451E",
-        "photo": "/dune-room.jpg?v=2",
+        "photo": "/p/dune.jpg",
         "photos": {
-          "Corner on the right": "/dune-room-right.jpg?v=2"
+          "Corner on the right": "/p/dune-right.jpg"
         }
       },
       {
@@ -243,6 +243,13 @@
       }
     ],
     "views": [
+      {
+        "n": "The sofa in a living room",
+        "photo": "/dune-room.jpg?v=2",
+        "photos": {
+          "Corner on the right": "/dune-room-right.jpg?v=2"
+        }
+      },
       {
         "n": "Close-up of the seams",
         "photo": "/dune-close.jpg?v=2",
@@ -271,7 +278,7 @@
       {
         "n": "Sand bouclé and terracotta velvet",
         "h": "#B0654A",
-        "photo": "/bonbon-duo.jpg"
+        "photo": "/p/bonbon-duo.jpg"
       }
     ]
   },
@@ -294,7 +301,7 @@
       {
         "n": "Orange, dusty pink and a flower tapestry",
         "h": "#D0603A",
-        "photo": "/bonbon-bloom.jpg"
+        "photo": "/p/bonbon-bloom.jpg"
       }
     ]
   },
@@ -317,7 +324,7 @@
       {
         "n": "Taupe bouclé and olive velvet",
         "h": "#4A4F31",
-        "photo": "/bonbon-moss.jpg"
+        "photo": "/p/bonbon-moss.jpg"
       }
     ]
   },
@@ -340,7 +347,7 @@
       {
         "n": "Cream bouclé with mustard, sage, rust and flowers",
         "h": "#C99A2C",
-        "photo": "/bonbon-mosaic.jpg"
+        "photo": "/p/bonbon-mosaic.jpg"
       }
     ]
   },

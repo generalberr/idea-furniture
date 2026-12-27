@@ -1,0 +1,212 @@
+import React, { useEffect, useMemo } from "react";
+import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
+import { useShop, ROOMS, SETS, designLink, waLink, requestText } from "./data";
+import { Pic, ProductCard, CardSkeletons, WhatsAppIcon, useQuote, useTitle } from "./site";
+
+/* The shop floor. /furniture is the directory; /furniture/<room> shows a room sorted by kind;
+   /furniture/<kind> shows one kind. Full sets live apart, under /collections. */
+
+const n = (k) => `${k} ${k === 1 ? "piece" : "pieces"}`;
+/** A room with a single kind of furniture is that kind: one page, not two that look the same. */
+const typeTo = (room, t) => (room.types.length === 1 ? `/furniture/${room.slug}` : `/furniture/${t.slug}`);
+
+/** The rooms, each with its photo and what is in it. */
+export function RoomCards({ as: H = "h2" }) {
+  const { rooms, loading } = useShop();
+  if (loading) return <ul className="rcards" aria-hidden="true">{ROOMS.map((r) => <li key={r.slug}><span className="pic" /></li>)}</ul>;
+  return (
+    <ul className="rcards">
+      {rooms.map((r) => (
+        <li key={r.slug} className="rcard">
+          <Link className="rcard__pic" to={`/furniture/${r.slug}`} tabIndex={-1} aria-hidden="true"><Pic src={r.photo} alt="" /></Link>
+          <H className="h3"><Link to={`/furniture/${r.slug}`}>{r.name}</Link></H>
+          {r.types.length > 1
+            ? <ul className="rcard__types">{r.types.map((t) => <li key={t.slug}><Link to={typeTo(r, t)}>{t.name}</Link></li>)}</ul>
+            : <p className="rcard__types"><Link to={`/furniture/${r.slug}`}>{r.types[0].name}</Link></p>}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** The collections, each with its photo. */
+export function CollectionCards({ skip, big, as: H = "h2" }) {
+  const { collections } = useShop();
+  return (
+    <ul className={`ccards${skip ? " ccards--3" : ""}${big ? " ccards--big" : ""}`}>
+      {collections.filter((c) => c.slug !== skip).map((c) => (
+        <li key={c.slug}>
+          <Link className="ccard" to={`/collections/${c.slug}`}>
+            <Pic src={c.photo} alt="" />
+            <H className="h3">{c.name}</H>
+            <span>{c.line}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function Furniture() {
+  useTitle("Furniture");
+  const { pieces, loading } = useShop();
+  return (
+    <div className="wrap">
+      <header className="page-head">
+        <h1 className="h1">Furniture</h1>
+        <p className="lead">Choose a room, or go straight to what you're looking for. Every piece is made to order, so you can change the size, the wood and the fabric.</p>
+      </header>
+      <RoomCards />
+      <p className="allpieces"><Link className="btn btn--ghost" to="/furniture/all">{loading ? "See all pieces" : `See all ${pieces.length} pieces`}</Link></p>
+    </div>
+  );
+}
+
+/** Room tabs, then the kinds inside the room that is open. */
+function ShopNav({ room, type }) {
+  const { rooms } = useShop();
+  const tab = (to, on, label, key) => <Link key={key || to} className="tab" to={to} aria-current={on ? "page" : undefined}>{label}</Link>;
+  // on a phone the row scrolls: bring the open tab into view
+  useEffect(() => {
+    document.querySelectorAll(".shopnav .tabs").forEach((row) => {
+      const on = row.querySelector('[aria-current="page"]');
+      if (on) row.scrollLeft = Math.max(0, on.offsetLeft - 60);
+    });
+  }, [room, type]);
+  return (
+    <nav className="shopnav" aria-label="Furniture">
+      <div className="tabs shopnav__rooms">
+        {tab("/furniture/all", !room, "All", "all")}
+        {rooms.map((r) => tab(`/furniture/${r.slug}`, room && room.slug === r.slug, r.name))}
+      </div>
+      {room && room.types.length > 1 && (
+        <div className="tabs shopnav__types">
+          {tab(`/furniture/${room.slug}`, !type, "Everything", "every")}
+          {room.types.map((t) => tab(`/furniture/${t.slug}`, type && type.slug === t.slug, t.name))}
+        </div>
+      )}
+    </nav>
+  );
+}
+
+const Grid = ({ list, eager = 0 }) => <div className="grid">{list.map((p, i) => <ProductCard key={p.id} p={p} eager={i < eager} />)}</div>;
+
+export function Shelf() {
+  const { shelf } = useParams();
+  const { loading, rooms, pieces } = useShop();
+  const all = shelf === "all";
+  const room = rooms.find((r) => r.slug === shelf) || rooms.find((r) => r.types.some((t) => t.slug === shelf)) || null;
+  const type = room && room.slug !== shelf ? room.types.find((t) => t.slug === shelf) : null;
+  useTitle(all ? "All furniture" : type ? type.name : room ? `${room.name} furniture` : "Furniture");
+  if (loading) return <div className="wrap" style={{ paddingBlock: 60 }}><CardSkeletons /></div>;
+  if (!all && !room) return <Navigate to="/furniture" replace />;
+  if (type && room.types.length === 1) return <Navigate to={`/furniture/${room.slug}`} replace />;
+
+  const single = room && room.types.length === 1;
+  const groups = all ? rooms : null;
+  return (
+    <div className="wrap shelf">
+      <nav className="crumbs" aria-label="Breadcrumb">
+        <Link to="/furniture">Furniture</Link><span>/</span>
+        {type && <><Link to={`/furniture/${room.slug}`}>{room.name}</Link><span>/</span></>}
+        <span aria-current="page">{all ? "All pieces" : type ? type.name : room.name}</span>
+      </nav>
+      <header className="shelf__head">
+        <h1 className="h1">{all ? "All furniture" : type ? type.name : room.name}</h1>
+        <p className="muted">{n(all ? pieces.length : type ? type.pieces.length : room.count)}, all made to order</p>
+      </header>
+      <ShopNav room={room} type={type} />
+
+      {(type || single) && <Grid list={(type || room.types[0]).pieces} eager={4} />}
+
+      {room && !type && !single && room.types.map((t, i) => (
+        <section className="shelf__group" key={t.slug}>
+          <div className="shelf__title"><h2 className="h2">{t.name}</h2></div>
+          <Grid list={t.pieces} eager={i ? 0 : 4} />
+        </section>
+      ))}
+
+      {groups && groups.map((r, ri) => (
+        <section className="shelf__room" key={r.slug}>
+          <h2 className="h2">{r.name}</h2>
+          {r.types.map((t, i) => (
+            <div className="shelf__group" key={t.slug}>
+              {r.types.length > 1 && <h3 className="h3 shelf__kind">{t.name}</h3>}
+              <Grid list={t.pieces.filter((p) => p.room === r.slug)} eager={ri || i ? 0 : 4} />
+            </div>
+          ))}
+        </section>
+      ))}
+    </div>
+  );
+}
+
+/* =============================================================== Collections */
+
+export function Collections() {
+  useTitle("Collections");
+  return (
+    <div className="wrap" style={{ paddingBottom: "clamp(56px, 8vw, 110px)" }}>
+      <header className="page-head">
+        <h1 className="h1">Collections</h1>
+        <p className="lead">Pieces drawn to belong together. Take the whole room, or start with one piece and add to it later.</p>
+      </header>
+      <CollectionCards big />
+    </div>
+  );
+}
+
+/** "a 3-seater sofa, 2 armchairs and a coffee table" */
+const inWords = (set) => (SETS[set] || []).map((s) => (s.qty > 1 ? `${s.qty} ${s.label.toLowerCase()}s` : s.label.toLowerCase())).join(", ").replace(/, ([^,]*)$/, " and $1");
+
+export function CollectionPage() {
+  const { slug } = useParams();
+  const { loading, collections, settings } = useShop();
+  const openQuote = useQuote();
+  const c = collections.find((x) => x.slug === slug);
+  useTitle(c ? `The ${c.name} collection` : "Collections");
+  if (loading) return <div className="wrap" style={{ paddingBlock: 60 }}><CardSkeletons n={3} /></div>;
+  if (!c) return <Navigate to="/collections" replace />;
+  const design = c.design || (c.set && designLink(c.set));
+  const context = { piece: c.set ? c.set.name : `${c.name} Sofa`, photo: c.photo };
+  const wa = waLink(settings.whatsapp, requestText({ ...context, kind: "quote" }) + `\n${window.location.href}`);
+  const whole = c.set && !/collection$/i.test(c.set.name) ? inWords(c.set.name) : "";
+  return (
+    <div className="wrap">
+      <nav className="crumbs" aria-label="Breadcrumb">
+        <Link to="/collections">Collections</Link><span>/</span><span aria-current="page">{c.name}</span>
+      </nav>
+      <article className="cpage">
+        <span className="cpage__pic"><Pic src={c.photo} alt={`The ${c.name} collection`} eager /></span>
+        <div className="cpage__info">
+          <h1 className="h1">{c.name}</h1>
+          <p className="lead">{c.desc || (c.set && c.set.desc) || c.line}</p>
+          {whole && <p className="muted cpage__whole"><b>The room in the photo:</b> {whole}.</p>}
+          <div className="btn-row">
+            <button className="btn" onClick={() => openQuote(context)}>Request a quote</button>
+            {design && <Link className="btn btn--ghost" to={design}>Design it your way</Link>}
+            {wa && <a className="btn btn--ghost" href={wa} target="_blank" rel="noreferrer"><WhatsAppIcon /> WhatsApp</a>}
+          </div>
+        </div>
+      </article>
+      <section className="section section--tight" style={{ paddingTop: 0 }}>
+        <div className="section__head"><h2 className="h2">The {c.pieces.length} pieces</h2></div>
+        <Grid list={c.pieces} />
+      </section>
+      <section className="section section--tight" style={{ paddingTop: 0 }}>
+        <div className="section__head"><h2 className="h2">Other collections</h2></div>
+        <CollectionCards skip={c.slug} as="h3" />
+      </section>
+    </div>
+  );
+}
+
+/* ================================================================= old links */
+
+const OLD_ROOMS = { "living room": "living-room", bedroom: "bedroom", dining: "dining-room", office: "office", entryway: "hallway", lighting: "lamps-and-rugs" };
+/** /collection and /collection?room=Bedroom, as shared before the shop was reorganised. */
+export function OldCollection() {
+  const [params] = useSearchParams();
+  const to = useMemo(() => OLD_ROOMS[(params.get("room") || "").toLowerCase()], [params]);
+  return <Navigate to={to ? `/furniture/${to}` : "/furniture"} replace />;
+}

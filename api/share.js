@@ -17,7 +17,7 @@ module.exports = async (req, res) => {
   const slug = String((req.query && req.query.slug) || "");
   let title = "IDEA — Solid-wood furniture, made to measure in Lebanon";
   let desc = "Designed with you, built to your measurements in our own workshop.";
-  let image = `${host}/og-image.jpg`;
+  let image = `${host}/share-cover.jpg`;
   try {
     const r = await fetch(`${URL}/rest/v1/products?select=id,name,material,price,description,colors,image_url`, {
       headers: { apikey: KEY, Authorization: `Bearer ${KEY}` },

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useParams, useSearchParams } from "react-router-dom";
 import { useShop, money, waLink, photoFor, badgeFor, parseDims, requestText, SETS, designLink } from "./data";
 import { Pic, ProductCard, CardSkeletons, QuoteForm, Lightbox, WhatsAppIcon, useQuote, useTitle } from "./site";
@@ -18,12 +18,104 @@ const usePlace = () => {
 
 const ROOM_PICKS = { "Living Room": "Deep L Corner Sofa", Bedroom: "Walnut Platform Bed", Entryway: "Oak Slim Cabinet", Dining: "Garnet Dining Table", Lighting: "Garnet Floor Lamp" };
 
+/** The opening photos, in the order they roll past: a wide one for computers, an upright one for phones, and the piece each shows. */
+const COVERS = [
+  { wide: "/cover-garnet.jpg", tall: "/cover-garnet-tall.jpg", piece: "Garnet Sofa",
+    alt: "A curved bouclé sofa and round marble and walnut coffee tables in a bright ivory panelled room with a marble fireplace" },
+  { wide: "/cover-arc.jpg", tall: "/cover-arc-tall.jpg", piece: "Arc Sofa", tallY: "78%",
+    alt: "An ivory sofa on a walnut base and an oval walnut coffee table under a large abstract painting" },
+  { wide: "/cover-dining.jpg", tall: "/cover-dining-tall.jpg", piece: "Garnet Dining Table",
+    alt: "An oval walnut dining table with six wine-red velvet armchairs and a fluted walnut sideboard in an ivory panelled dining room" },
+];
+const COVER_SECONDS = 6;
+
+/** The rolling cover. The photos roll past behind the headline, which stays where it is. */
+function Hero({ place, products, onQuote }) {
+  const [{ at, from, dir }, setSlide] = useState({ at: 0, from: null, dir: 1 });
+  const [paused, setPaused] = useState(false);
+  const [more, setMore] = useState(false);       // the 2nd and 3rd photo are fetched only once the first is on screen
+  const [away, setAway] = useState(false);       // scrolled past, or another tab is in front
+  const box = useRef(null), touch = useRef(null), busy = useRef(false);
+
+  const go = useCallback((to, way) => {
+    if (busy.current) return;
+    const n = (to + COVERS.length) % COVERS.length;
+    const img = box.current && box.current.querySelectorAll(".hero__img")[n];
+    const move = () => { busy.current = true; setTimeout(() => { busy.current = false; }, 1250); setSlide((s) => (s.at === n ? s : { at: n, from: s.at, dir: way })); };
+    if (!img) { setMore(true); return; }
+    if (img.complete && img.naturalWidth) move();
+    else if (img.decode) img.decode().then(move, () => {});
+  }, []);
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el || !("IntersectionObserver" in window)) return undefined;
+    let seen = true;
+    const update = () => setAway(!seen || document.hidden);
+    const io = new IntersectionObserver(([e]) => { seen = e.intersectionRatio > 0.25; update(); }, { threshold: [0, 0.25, 0.5] });
+    io.observe(el); document.addEventListener("visibilitychange", update);
+    return () => { io.disconnect(); document.removeEventListener("visibilitychange", update); };
+  }, []);
+
+  useEffect(() => {
+    if (paused || away) return undefined;
+    // an interval, so on a slow connection it simply tries again until the next photo has arrived
+    const t = setInterval(() => go(at + 1, 1), COVER_SECONDS * 1000);
+    return () => clearInterval(t);
+  }, [at, paused, away, go]);
+
+  const firstIn = () => setTimeout(() => setMore(true), 600);
+  const swipeStart = (e) => { const t = e.touches[0]; touch.current = [t.clientX, t.clientY]; };
+  const swipeEnd = (e) => {
+    if (!touch.current) return;
+    const t = e.changedTouches[0], dx = t.clientX - touch.current[0], dy = t.clientY - touch.current[1];
+    touch.current = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) go(at + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+  };
+  const piece = products.find((p) => p.name === COVERS[at].piece);
+
+  return (
+    <section className="hero" ref={box} onTouchStart={swipeStart} onTouchEnd={swipeEnd} onTouchCancel={() => { touch.current = null; }}>
+      <div className="hero__stage" style={{ "--dir": dir }}>
+        {COVERS.map((c, i) => (i === 0 || more) && (
+          <div key={c.wide} className={`hero__slide${i === at ? " is-on" : ""}${from !== null && i === at ? " is-in" : ""}${i === from ? " is-out" : ""}`} style={c.tallY && { "--y": c.tallY }} aria-hidden={i !== at}>
+            <picture>
+              <source media="(max-width: 860px) and (orientation: portrait)" srcSet={c.tall} />
+              <img className="hero__img" src={c.wide} alt={c.alt} draggable={false} {...(i === 0 ? { fetchpriority: "high", onLoad: firstIn } : {})} />
+            </picture>
+          </div>
+        ))}
+      </div>
+      <div className="wrap hero__in">
+        <div className="hero__text">
+          <h1 className="display">Where every idea takes form.</h1>
+          <p className="hero__sub">Solid-wood furniture, made to order in our own workshop in {place}.</p>
+          <div className="btn-row">
+            <Link className="btn" to="/collection">See the collection</Link>
+            <button className="btn btn--ghost" onClick={onQuote}>Request a quote</button>
+          </div>
+        </div>
+        <div className={`hero__bar${paused ? " is-paused" : ""}${away ? " is-away" : ""}`} role="group" aria-label="Cover photos">
+          <button className="hero__pause" onClick={() => setPaused(!paused)} aria-label={paused ? "Play the photos" : "Pause the photos"}>
+            <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">{paused ? <path d="M3 1.5v9l7.5-4.5z" /> : <path d="M2.5 1.5h2.4v9H2.5zM7.1 1.5h2.4v9H7.1z" />}</svg>
+          </button>
+          {COVERS.map((c, i) => (
+            <button key={c.wide} className={`hero__dot${i === at ? " is-on" : ""}`} onClick={() => i !== at && go(i, i > at ? 1 : -1)} aria-label={`Photo ${i + 1} of ${COVERS.length}: ${c.piece}`} aria-current={i === at}>
+              <span><i key={i === at ? `on-${at}-${paused}-${away}` : "off"} /></span>
+            </button>
+          ))}
+          {piece && <Link className="link hero__piece" to={`/piece/${piece.slug}`}>{piece.name}</Link>}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function Home() {
   useTitle("");
   const { loading, featured, products, categories, settings } = useShop();
   const openQuote = useQuote();
   const place = usePlace();
-  const heroPiece = products.find((p) => p.name === "Curved Bouclé Corner II");
   const voices = (settings.testimonials || []).filter((t) => t && t.text && t.name);
 
   const rooms = categories.map((c) => {
@@ -37,7 +129,7 @@ export function Home() {
     const ld = {
       "@context": "https://schema.org", "@type": "FurnitureStore", name: "IDEA Furniture",
       description: "Solid-wood furniture made to order in Lebanon.",
-      url: window.location.origin, image: window.location.origin + "/og-image.jpg",
+      url: window.location.origin, image: window.location.origin + "/share-cover.jpg",
       address: { "@type": "PostalAddress", addressCountry: "LB", ...(settings.city ? { addressLocality: settings.city } : {}), ...(settings.address ? { streetAddress: settings.address } : {}) },
       ...(settings.phone ? { telephone: settings.phone } : {}),
     };
@@ -49,24 +141,7 @@ export function Home() {
 
   return (
     <>
-      <section className="hero on-dark">
-        <img className="hero__img" src="/hero-workshop.jpg" alt="A curved bouclé sofa standing on the workshop floor in late-afternoon light" fetchpriority="high" />
-        <div className="wrap hero__in">
-          <div>
-            <h1 className="display">Where every idea takes form.</h1>
-            <p className="hero__sub">Solid-wood furniture, made to order in our own workshop in {place}.</p>
-            <div className="btn-row">
-              <Link className="btn btn--light" to="/collection">See the collection</Link>
-              <button className="btn btn--ghost-light" onClick={() => openQuote({})}>Request a quote</button>
-            </div>
-          </div>
-          {heroPiece && (
-            <p className="hero__caption">
-              In the picture<br /><Link className="link" to={`/piece/${heroPiece.slug}`}>{heroPiece.name}</Link>
-            </p>
-          )}
-        </div>
-      </section>
+      <Hero place={place} products={products} onQuote={() => openQuote({})} />
 
       <section className="section">
         <div className="wrap intro">

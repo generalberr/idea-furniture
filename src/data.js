@@ -45,7 +45,7 @@ export const badgeFor = (tag) => {
   return "";
 };
 
-export const CATEGORY_ORDER = ["Living Room", "Bedroom", "Dining", "Office", "Entryway", "Lighting"];
+export const CATEGORY_ORDER = ["Living Room", "Dining", "Kitchen", "Bedroom", "Office", "Entryway", "Lighting"];
 export const sortCategories = (cats) =>
   [...cats].sort((a, b) => {
     const ia = CATEGORY_ORDER.indexOf(a), ib = CATEGORY_ORDER.indexOf(b);
@@ -244,6 +244,7 @@ export const TYPES = {
   "dining-tables": { name: "Dining tables", pieces: ["Garnet Dining Table", "Column Dining Table"] },
   "dining-chairs": { name: "Dining chairs", pieces: ["Garnet Dining Armchair", "Garnet Dining Chair", "Curve Dining Chair"] },
   "sideboards": { name: "Sideboards", pieces: ["Garnet Sideboard"], also: ["Ash Sideboard"] },
+  "kitchens": { name: "Full kitchens", pieces: ["Ridge Kitchen"] },
   "beds": { name: "Beds", pieces: ["Walnut Curved Bed", "Walnut Boho Bed", "Walnut Platform Bed", "Walnut Room Bed", "Oak Tufted Bed", "Oak Upholstered Bed", "Oak Wide Bed"] },
   "dressers": { name: "Dressers and bedside tables", pieces: ["Curve Bedside Table", "Walnut Double Dresser", "Walnut Low Dresser", "Walnut Mid Dresser", "Oak Grand Dresser", "Ash Wide Dresser"] },
   "desks-and-bookcases": { name: "Desks and bookcases", pieces: ["Curve Desk", "Curve Bookcase"] },
@@ -253,6 +254,7 @@ export const TYPES = {
 export const ROOMS = [
   { slug: "living-room", name: "Living room", photo: "/room-living.jpg", cat: "Living Room", types: ["sofas", "corner-sofas", "armchairs", "coffee-tables", "tv-units", "lamps-and-rugs"] },
   { slug: "dining-room", name: "Dining room", photo: "/room-dining.jpg", cat: "Dining", types: ["dining-tables", "dining-chairs", "sideboards"] },
+  { slug: "kitchen", name: "Kitchen", photo: "/room-kitchen.jpg", cat: "Kitchen", near: "dining-room", types: ["kitchens"] },
   { slug: "bedroom", name: "Bedroom", photo: "/room-bedroom.jpg", cat: "Bedroom", types: ["beds", "dressers"] },
   { slug: "office", name: "Office", photo: "/room-office.jpg", cat: "Office", types: ["desks-and-bookcases"] },
   { slug: "hallway", name: "Hallway", photo: "/room-hallway.jpg", cat: "Entryway", types: ["shoe-cabinets"] },
@@ -274,6 +276,7 @@ const SET_NAMES = new Set(COLLECTIONS.map((c) => c.set).filter(Boolean));
 
 /** Where a piece belongs. Known pieces are listed above; for anything added in the admin, its name says enough. */
 const GUESS = [
+  ["kitchens", /kitchen/i],
   ["corner-sofas", /corner|u-shape|sectional|l-shape/i], ["sofas", /sofa|couch|loveseat/i], ["dining-chairs", /dining.*chair/i], ["armchairs", /armchair|lounge chair|pouf|ottoman/i],
   ["lamps-and-rugs", /\blamp|\blight|chandelier|\brug|carpet/i], ["tv-units", /media|\btv\b/i], ["dressers", /bedside|nightstand|dresser|wardrobe|chest of/i], ["coffee-tables", /coffee|side table|end table/i],
   ["beds", /\bbed\b/i], ["dining-tables", /dining.*table/i], ["sideboards", /sideboard|buffet/i], ["desks-and-bookcases", /desk|bookcase|shel(f|ves)|office/i], ["shoe-cabinets", /shoe|bench|console|cabinet|coat/i], ["dining-chairs", /chair|stool/i], ["dining-tables", /table/i],

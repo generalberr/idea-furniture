@@ -89,7 +89,7 @@ function ShopNav({ room, type }) {
   );
 }
 
-const Grid = ({ list, eager = 0 }) => <div className="grid">{list.map((p, i) => <ProductCard key={p.id} p={p} eager={i < eager} />)}</div>;
+const Grid = ({ list, eager = 0 }) => <div className={`grid${list.length === 1 ? " grid--one" : ""}`}>{list.map((p, i) => <ProductCard key={p.id} p={p} eager={i < eager} full={list.length === 1} />)}</div>;
 
 export function Shelf() {
   const { shelf } = useParams();
@@ -113,7 +113,7 @@ export function Shelf() {
       </nav>
       <header className="shelf__head">
         <h1 className="h1">{all ? "All furniture" : type ? type.name : room.name}</h1>
-        <p className="muted">{n(all ? pieces.length : type ? type.pieces.length : room.count)}, all made to order</p>
+        <p className="muted">{n(all ? pieces.length : type ? type.pieces.length : room.count)}, {(all ? pieces.length : type ? type.pieces.length : room.count) === 1 ? "" : "all "}made to order</p>
       </header>
       <ShopNav room={room} type={type} />
 

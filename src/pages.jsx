@@ -292,6 +292,10 @@ export function Piece() {
   const others = [...(byType[p.type] || []), ...(room ? room.types.flatMap((t) => t.pieces) : [])].filter((x) => x.id !== p.id);
   const related = [...new Map(others.map((x) => [x.id, x])).values()].slice(0, 4);
   const sameKind = related.length > 0 && related.every((x) => x.type === p.type);
+  // alone in its room (the kitchen, for now): show the room next door
+  const next = related.length ? room : room && rooms.find((x) => x.slug === room.near);
+  if (!related.length && next) related.push(...next.types.map((t) => t.pieces[0]), ...next.types.flatMap((t) => t.pieces.slice(1)));
+  related.splice(4);
 
   const share = async () => {
     const data = { title: `${p.name} — IDEA Furniture`, url: window.location.href };
@@ -312,7 +316,7 @@ export function Piece() {
       </nav>
 
       <article className="piece">
-        <div className="gallery">
+        <div className={`gallery${p.type === "kitchens" ? " gallery--wide" : ""}`}>
           <button className="gallery__main" onClick={() => photo && setZoom(true)} aria-label="View larger photo">
             <Pic src={big} alt={view ? `${p.name}: ${view.n}` : `${p.name} in ${color.n}`} eager />
           </button>
@@ -352,7 +356,7 @@ export function Piece() {
 
           {p.sizes.length > 0 && (
             <div className="option">
-              <span className="option__label">{p.sizes.every((s) => /^corner/i.test(s)) ? "Layout" : "Size"}</span>
+              <span className="option__label">{p.type === "kitchens" || p.sizes.every((s) => /^corner/i.test(s)) ? "Layout" : "Size"}</span>
               <div className="chips">
                 {p.sizes.map((s) => (
                   <button key={s} className="chip" aria-pressed={s === activeSize} onClick={() => setSize(s)}>{s}</button>
@@ -417,6 +421,7 @@ export function Piece() {
 
           {nowDims && <p className="option muted">Dimensions as shown: {nowDims.w} × {nowDims.d} × {nowDims.h} cm (width × depth × height)</p>}
           {!nowDims && p.dims && <p className="option muted">Dimensions: {p.dims}</p>}
+          {p.type === "kitchens" && <p className="option muted">The photos show the {p.sizes[0].toLowerCase()} layout. Every kitchen is made to measure, so add the size of your room to your quote request.</p>}
 
           <ul className="notes">
             <li><b>Made to order.</b> {woodless && !upholstered ? "Made for you once you order" : "Built for you in our workshop"}{settings.leadTime ? `, usually ready in ${settings.leadTime}` : ""}.</li>
@@ -446,8 +451,8 @@ export function Piece() {
       {related.length > 0 && (
         <section className="section section--tight" style={{ paddingTop: 0 }}>
           <div className="section__head">
-            <h2 className="h2">{sameKind ? `More ${kind.name.toLowerCase()}` : `More for the ${room.name.toLowerCase()}`}</h2>
-            <Link className="link" to={sameKind ? kindTo : `/furniture/${room.slug}`}>See all</Link>
+            <h2 className="h2">{sameKind ? `More ${kind.name.toLowerCase()}` : `${next === room ? "More for" : "For"} the ${next.name.toLowerCase()}`}</h2>
+            <Link className="link" to={sameKind ? kindTo : `/furniture/${next.slug}`}>See all</Link>
           </div>
           <div className="grid grid--row">{related.map((x) => <ProductCard key={x.id} p={x} />)}</div>
         </section>

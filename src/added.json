@@ -745,5 +745,46 @@
         "photo": "/garnet-rug.jpg"
       }
     ]
+  },
+  {
+    "id": 1033,
+    "cat": "Kitchen",
+    "name": "Ridge Kitchen",
+    "mat": "Solid wood, cream marble and brushed brass",
+    "price": 0,
+    "desc": "A full kitchen built around one long island. The island has rounded ends and is wrapped in slim upright slats, under a single slab of cream marble. Behind it, two tall cabinets hold the oven and the pantry, with deep drawers and an open shelf between them.",
+    "dims": "",
+    "sizes": [
+      "Island and one wall",
+      "L-shape",
+      "U-shape",
+      "One wall"
+    ],
+    "colors": [
+      {
+        "n": "Walnut",
+        "h": "#6B4430",
+        "photo": "/kitchen-ridge-walnut.jpg"
+      },
+      {
+        "n": "Oak",
+        "h": "#C49A66",
+        "photo": "/kitchen-ridge-oak.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "The kitchen from the side",
+        "photo": "/kitchen-ridge-side.jpg"
+      },
+      {
+        "n": "Close-up of the island",
+        "photo": "/kitchen-ridge-island.jpg"
+      },
+      {
+        "n": "An open drawer",
+        "photo": "/kitchen-ridge-drawer.jpg"
+      }
+    ]
   }
 ]

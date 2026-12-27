@@ -76,7 +76,7 @@ export function Pic({ src, alt = "", eager = false, className = "", sizes, child
   );
 }
 
-export function ProductCard({ p, eager }) {
+export function ProductCard({ p, eager, full }) {
   return (
     <Link to={`/piece/${p.slug}`} className="card">
       <Pic src={photoFor(p)} alt={`${p.name}, ${p.mat}`} eager={eager} />
@@ -93,6 +93,8 @@ export function ProductCard({ p, eager }) {
         )}
       </div>
       {designLink(p) && <span className="card__design">Design it yourself</span>}
+      {full && <span className="card__desc">{p.desc}</span>}
+      {full && <span className="card__more"><span className="link">See the details</span></span>}
     </Link>
   );
 }

@@ -107,7 +107,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .fmenu { position: absolute; left: 0; right: 0; top: 100%; background: var(--paper); border-block: 1px solid var(--line); box-shadow: 0 24px 40px -24px rgba(26, 23, 20, .28); animation: drop .22s ease-out; }
 .fmenu[hidden] { display: none; }
 @keyframes drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-.fmenu__in { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px clamp(20px, 3vw, 56px); padding-block: 34px 30px; }
+.fmenu__in { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px clamp(20px, 3vw, 56px); padding-block: 34px 30px; }
 .fmenu__room { font-family: var(--serif); font-size: 1.3rem; }
 .fmenu ul { margin-top: 10px; }
 .fmenu li a { display: inline-block; padding: 5px 0; font-size: 0.95rem; color: var(--ink-2); }
@@ -181,6 +181,23 @@ main.main--flush { padding-top: 0; }
 /* ---------- product cards ---------- */
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3.4vw, 52px) clamp(16px, 2.2vw, 32px); }
 .card { display: block; }
+/* a shelf with one thing on it: give it room */
+.grid.grid--one { grid-template-columns: minmax(0, 1fr); }
+.grid--one .pic { aspect-ratio: 3 / 2; }
+.grid--one .card__name { font-size: clamp(1.6rem, 2.6vw, 2.6rem); }
+.grid--one .card__sub { justify-content: flex-start; gap: 18px; font-size: 1rem; }
+.card__desc { display: block; margin-top: 16px; color: var(--ink-2); max-width: 34em; }
+.card__more { display: block; margin-top: 18px; }
+@media (min-width: 861px) {
+  .grid--one .card { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); column-gap: clamp(28px, 4vw, 72px); grid-template-rows: 1fr repeat(5, auto) 1fr; }
+  .grid--one .pic { grid-row: 1 / -1; }
+  .grid--one .card > :not(.pic) { grid-column: 2; }
+  .grid--one .card__meta { grid-row: 2; margin-top: 0; }
+  .grid--one .card__sub { grid-row: 3; }
+  .grid--one .card__design { grid-row: 4; }
+  .grid--one .card__desc { grid-row: 5; }
+  .grid--one .card__more { grid-row: 6; }
+}
 .card:hover .pic img { transform: scale(1.035); }
 .card__meta { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-top: 14px; }
 .card__name { font-family: var(--serif); font-size: 1.25rem; line-height: 1.25; }
@@ -194,9 +211,9 @@ main.main--flush { padding-top: 0; }
 @media (min-width: 1025px) { .grid--row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* ---------- rooms and collections ---------- */
-.rcards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(32px, 3.6vw, 60px) clamp(16px, 2.2vw, 32px); }
-.rcards > li { grid-column: span 2; min-width: 0; }
-.rcards > li:nth-child(-n+2) { grid-column: span 3; }
+.rcards { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(32px, 3.6vw, 60px) clamp(16px, 2.2vw, 32px); }
+.rcards > li { grid-column: span 3; min-width: 0; }
+.rcards > li:nth-child(-n+2) { grid-column: span 6; }
 .rcards .pic { aspect-ratio: 3 / 2; }
 .rcard .h3 { margin-top: 16px; }
 .rcard .h3 a:hover { color: var(--walnut); }
@@ -293,6 +310,7 @@ main.main--flush { padding-top: 0; }
 .gallery { position: sticky; top: calc(var(--header) + 20px); }
 .gallery__main { cursor: zoom-in; width: 100%; }
 .gallery__main .pic { aspect-ratio: 4 / 3; }
+.gallery--wide .pic { aspect-ratio: 3 / 2; }
 .thumbs { display: flex; gap: 10px; margin-top: 10px; overflow-x: auto; }
 .thumb { width: 84px; flex: none; border: 1px solid transparent; padding: 2px; }
 .thumb[aria-pressed="true"] { border-color: var(--ink); }
@@ -626,8 +644,8 @@ button.row:hover, .row[aria-current="true"] { background: var(--paper); }
   .hero__sub { margin-top: 14px; }
   .hero .btn-row { margin-top: 22px; }
   .closing, .split, .piece, .cpage { grid-template-columns: minmax(0, 1fr); }
-  .rcards > li:nth-child(n) { grid-column: span 3; }
-  .rcards > li:first-child { grid-column: span 6; }
+  .rcards > li:nth-child(n) { grid-column: span 6; }
+  .rcards > li:nth-child(-n+2) { grid-column: 1 / -1; }
   .woods { grid-template-columns: 1fr 1fr; }
   .voices, .promise { grid-template-columns: 1fr; }
   .gallery { position: static; }

@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo } from "react";
 import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
-import { useShop, ROOMS, SETS, COLLECTION_ROOMS, designLink, waLink, requestText } from "./data";
+import { useShop, ROOMS, SETS, COLLECTION_ROOMS, LOOKS, designLink, waLink, requestText } from "./data";
 import { Pic, ProductCard, CardSkeletons, WhatsAppIcon, useQuote, useTitle, useHashScroll } from "./site";
 
 /* The shop floor. /furniture is the directory; /furniture/<room> shows a room sorted by kind;
@@ -29,15 +29,17 @@ export function RoomCards({ as: H = "h2" }) {
   );
 }
 
-/** Collections, each with its photo: those of one room (without the one you are looking at), or the ones named in `only`. */
-export function CollectionCards({ room, skip, only, big, as: H = "h2" }) {
+/** Collections, each with its photo: those of one room (of one `look`, or without the one you are looking at), or the ones named in `only`. */
+export function CollectionCards({ room, look, skip, only, big, as: H = "h2" }) {
   const { collections } = useShop();
-  const list = only ? only.map((slug) => collections.find((c) => c.slug === slug)).filter(Boolean) : collections.filter((c) => c.room === room);
+  const list = only ? only.map((slug) => collections.find((c) => c.slug === slug)).filter(Boolean) : collections.filter((c) => c.room === room && (!look || c.look === look));
   // on a collection's own page: the four that come after it, going round, so no page ends in a long wall of cards
   const at = list.findIndex((c) => c.slug === skip);
   const shown = at < 0 ? list : [...list.slice(at + 1), ...list.slice(0, at)].slice(0, 4);
+  // three in a row; what is left over opens the list instead of ending it: one card at full width, or two side by side
+  const many = big && shown.length > 6 ? ` ccards--many${["", " ccards--lead", " ccards--duo"][shown.length % 3]}` : "";
   return (
-    <ul className={`ccards ccards--${shown.length}${big ? " ccards--big" : ""}${big && shown.length > 6 ? " ccards--many" : ""}`}>
+    <ul className={`ccards ccards--${shown.length}${big ? " ccards--big" : ""}${many}`}>
       {shown.map((c) => (
         <li key={c.slug}>
           <Link className="ccard" to={`/collections/${c.slug}`}>
@@ -95,6 +97,10 @@ function ShopNav({ room, type }) {
 
 const Grid = ({ list, eager = 0 }) => <div className={`grid${list.length === 1 ? " grid--one" : ""}`}>{list.map((p, i) => <ProductCard key={p.id} p={p} eager={i < eager} full={list.length === 1} />)}</div>;
 
+/** On the page of a whole room, a kind with many pieces shows its first six and a way to the rest. */
+const FEW = 6;
+const lower = (name) => (/^[A-Z]{2}/.test(name) ? name : name.charAt(0).toLowerCase() + name.slice(1));
+
 export function Shelf() {
   const { shelf } = useParams();
   const { loading, rooms, pieces } = useShop();
@@ -126,7 +132,8 @@ export function Shelf() {
       {room && !type && !single && room.types.map((t, i) => (
         <section className="shelf__group" key={t.slug}>
           <div className="shelf__title"><h2 className="h2">{t.name}</h2></div>
-          <Grid list={t.pieces} eager={i ? 0 : 4} />
+          <Grid list={t.pieces.length > 9 ? t.pieces.slice(0, FEW) : t.pieces} eager={i ? 0 : 4} />
+          {t.pieces.length > 9 && <p className="shelf__more"><Link className="btn btn--ghost" to={typeTo(room, t)}>See all {t.pieces.length} {lower(t.name)}</Link></p>}
         </section>
       ))}
 
@@ -147,9 +154,21 @@ export function Shelf() {
 
 /* =============================================================== Collections */
 
+/** Buttons that narrow the bedrooms down by colour. The choice sits in the address, so "back" returns to it. */
+function LookChips({ list, look, onPick }) {
+  const looks = LOOKS.map((l) => ({ ...l, count: list.filter((c) => c.look === l.slug).length })).filter((l) => l.count);
+  if (looks.length < 2) return null;
+  const chip = (slug, name, count) => <button key={slug} type="button" className="chip" aria-pressed={look === slug} onClick={() => onPick(slug)}>{name} <span className="chip__n">{count}</span></button>;
+  return <div className="chips croom__looks" role="group" aria-label="Show bedrooms by colour">{chip("", "All", list.length)}{looks.map((l) => chip(l.slug, l.name, l.count))}</div>;
+}
+
 export function Collections() {
   useTitle("Collections");
   useHashScroll();
+  const { collections } = useShop();
+  const [params, setParams] = useSearchParams();
+  const look = LOOKS.some((l) => l.slug === params.get("look")) ? params.get("look") : "";
+  const pick = (slug) => setParams(slug ? { look: slug } : {}, { replace: true });
   return (
     <div className="wrap" style={{ paddingBottom: "clamp(56px, 8vw, 110px)" }}>
       <header className="page-head">
@@ -162,7 +181,8 @@ export function Collections() {
       {COLLECTION_ROOMS.map((r) => (
         <section className="croom anchor" id={r.slug} key={r.slug}>
           <h2 className="h2">{r.name}</h2>
-          <CollectionCards room={r.slug} big as="h3" />
+          {r.slug === "bedroom" && <LookChips list={collections.filter((c) => c.room === "bedroom")} look={look} onPick={pick} />}
+          <CollectionCards room={r.slug} look={r.slug === "bedroom" ? look : ""} big as="h3" />
         </section>
       ))}
     </div>

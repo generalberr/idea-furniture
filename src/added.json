@@ -1846,5 +1846,724 @@
         "photo": "/agate-wardrobe-open.jpg"
       }
     ]
+  },
+  {
+    "id": 1070,
+    "name": "Sapphire Bed",
+    "cat": "Bedroom",
+    "mat": "Velvet",
+    "price": 0,
+    "wide": true,
+    "desc": "A grand sleigh bed in navy velvet. The headboard and the foot end are deeply buttoned and finished with a thick, soft roll, and a fine line of small silver studs follows the curve of the foot end. The mattress lifts up, and the whole base under it is storage. You choose the fabric.",
+    "dims": "W225 × D240 × H135 cm",
+    "sizes": [
+      "Queen 160 cm",
+      "King 180 cm",
+      "Super king 200 cm"
+    ],
+    "colors": [
+      {
+        "n": "Navy velvet",
+        "h": "#17233C",
+        "photo": "/sapphire-room.jpg"
+      },
+      {
+        "n": "Silver grey velvet",
+        "h": "#B7BBC3",
+        "photo": "/sapphire-room-silver.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "The bed from the side",
+        "photo": "/sapphire-bed-side.jpg"
+      },
+      {
+        "n": "With the storage open",
+        "photo": "/sapphire-storage.jpg"
+      },
+      {
+        "n": "Close-up of the roll and the studs",
+        "photo": "/sapphire-close.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1071,
+    "name": "Sapphire Bedside Cabinet",
+    "cat": "Bedroom",
+    "mat": "Painted solid wood",
+    "price": 0,
+    "desc": "A classic cabinet in solid wood, painted satin white. It has two framed drawers with small round knobs in aged brass, fluted corners and short turned feet.",
+    "dims": "W58 × D44 × H64 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Satin white",
+        "h": "#EFEDE8",
+        "photo": "/sapphire-bedside.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "Next to the bed",
+        "photo": "/sapphire-bed-side.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1072,
+    "name": "Sapphire Wardrobe",
+    "cat": "Bedroom",
+    "mat": "Painted solid wood",
+    "price": 0,
+    "desc": "A big, classic wardrobe in the same satin white as the bedside cabinet. Each of the six doors has a tall framed panel with a small one below it. The corners are fluted, and the whole piece stands on short turned feet. We arrange the inside around what you own.",
+    "dims": "W280 × D62 × H245 cm",
+    "sizes": [
+      "200 cm",
+      "240 cm",
+      "280 cm"
+    ],
+    "colors": [
+      {
+        "n": "Satin white",
+        "h": "#EFEDE8",
+        "photo": "/sapphire-wardrobe.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the bedroom, with two doors open",
+        "photo": "/sapphire-wardrobe-open.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1073,
+    "name": "Raven Bed",
+    "cat": "Bedroom",
+    "mat": "Velvet, brushed brass",
+    "price": 0,
+    "wide": true,
+    "desc": "Black velvet almost to the ceiling. The headboard is a padded wall panel with slim strips of brushed brass that start at the top and end at different heights. The bed itself is low and plain, with softly rounded corners. The mattress lifts up, and the whole base under it is storage. You choose the fabric.",
+    "dims": "W240 × D225 × H230 cm",
+    "sizes": [
+      "Queen 160 cm",
+      "King 180 cm",
+      "Super king 200 cm"
+    ],
+    "colors": [
+      {
+        "n": "Black velvet",
+        "h": "#1B1A1B",
+        "photo": "/raven-room.jpg"
+      },
+      {
+        "n": "Cream velvet",
+        "h": "#DCCFB6",
+        "photo": "/raven-room-cream.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "The bed from the side",
+        "photo": "/raven-bed-side.jpg"
+      },
+      {
+        "n": "With the storage open",
+        "photo": "/raven-storage.jpg"
+      },
+      {
+        "n": "Close-up of the brass strips",
+        "photo": "/raven-close.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1074,
+    "name": "Raven Bedside Cabinet",
+    "cat": "Bedroom",
+    "mat": "Satin lacquer, brushed brass",
+    "price": 0,
+    "desc": "A simple black cabinet with two drawers and round brass ring handles. It stands on a slim open frame of brushed brass.",
+    "dims": "W50 × D42 × H58 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Black and brass",
+        "h": "#232122",
+        "photo": "/raven-bedside.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "Next to the bed",
+        "photo": "/raven-bed-side.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1075,
+    "name": "Raven Wardrobe",
+    "cat": "Bedroom",
+    "mat": "Satin lacquer, brushed brass",
+    "price": 0,
+    "desc": "A big black wardrobe with six flat doors. Slim strips of brass run down between the doors and end at different heights, like on the headboard. It has round brass ring handles and stands on a low brass frame. We arrange the inside around what you own.",
+    "dims": "W280 × D62 × H245 cm",
+    "sizes": [
+      "200 cm",
+      "240 cm",
+      "280 cm"
+    ],
+    "colors": [
+      {
+        "n": "Black and brass",
+        "h": "#232122",
+        "photo": "/raven-wardrobe.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the bedroom, with two doors open",
+        "photo": "/raven-wardrobe-open.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1076,
+    "name": "Vega Bed",
+    "cat": "Bedroom",
+    "mat": "Velvet, brushed brass",
+    "price": 0,
+    "wide": true,
+    "desc": "A navy bed with a large V in brushed brass on the headboard. On both sides of it the velvet is sewn in slim pleats that spread out like the rays of the sun, and the foot end repeats them. The mattress lifts up, and the whole base under it is storage. You choose the fabric.",
+    "dims": "W215 × D230 × H155 cm",
+    "sizes": [
+      "Queen 160 cm",
+      "King 180 cm",
+      "Super king 200 cm"
+    ],
+    "colors": [
+      {
+        "n": "Navy velvet",
+        "h": "#16223F",
+        "photo": "/vega-room.jpg"
+      },
+      {
+        "n": "Emerald velvet",
+        "h": "#0F4A2E",
+        "photo": "/vega-room-emerald.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "The bed from the side",
+        "photo": "/vega-bed-side.jpg"
+      },
+      {
+        "n": "With the storage open",
+        "photo": "/vega-storage.jpg"
+      },
+      {
+        "n": "Close-up of the brass and the pleats",
+        "photo": "/vega-close.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1077,
+    "name": "Vega Bedside Cabinet",
+    "cat": "Bedroom",
+    "mat": "Charcoal stained oak, brushed brass",
+    "price": 0,
+    "desc": "A round cabinet in dark charcoal oak, covered in fine upright ribs. It has two curved drawers, with a thin line of brass between them.",
+    "dims": "W50 × D50 × H55 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Charcoal oak and brass",
+        "h": "#3B3330",
+        "photo": "/vega-bedside.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "Next to the bed",
+        "photo": "/vega-bed-side.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1078,
+    "name": "Vega Wardrobe",
+    "cat": "Bedroom",
+    "mat": "Charcoal stained oak, brushed brass",
+    "price": 0,
+    "desc": "A big wardrobe in the same dark ribbed oak as the bedside cabinet, with fully rounded ends. It has six doors, and the tall strips of brass where they meet are the handles. We arrange the inside around what you own.",
+    "dims": "W280 × D62 × H245 cm",
+    "sizes": [
+      "200 cm",
+      "240 cm",
+      "280 cm"
+    ],
+    "colors": [
+      {
+        "n": "Charcoal oak and brass",
+        "h": "#3B3330",
+        "photo": "/vega-wardrobe.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the bedroom, with two doors open",
+        "photo": "/vega-wardrobe-open.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1079,
+    "name": "Willow Bed",
+    "cat": "Bedroom",
+    "mat": "Velvet, fully upholstered",
+    "price": 0,
+    "wide": true,
+    "desc": "A very tall, calm bed in ivory velvet. Wide and narrow padded panels follow each other across the headboard, and the foot end repeats the same rhythm. The mattress lifts up, and the whole base under it is storage. You choose the fabric.",
+    "dims": "W205 × D225 × H185 cm",
+    "sizes": [
+      "Queen 160 cm",
+      "King 180 cm",
+      "Super king 200 cm"
+    ],
+    "colors": [
+      {
+        "n": "Ivory velvet",
+        "h": "#DDD1BC",
+        "photo": "/willow-room.jpg"
+      },
+      {
+        "n": "Mocha velvet",
+        "h": "#6E4A31",
+        "photo": "/willow-room-mocha.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "The bed from the side",
+        "photo": "/willow-bed-side.jpg"
+      },
+      {
+        "n": "With the storage open",
+        "photo": "/willow-storage.jpg"
+      },
+      {
+        "n": "Close-up of the headboard",
+        "photo": "/willow-close.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1080,
+    "name": "Willow Bedside Cabinet",
+    "cat": "Bedroom",
+    "mat": "Solid oak, woven cane",
+    "price": 0,
+    "desc": "Two drawers with fronts in natural woven cane, set in slim frames of pale solid oak. They have small round oak knobs, and the cabinet stands on light tapered legs.",
+    "dims": "W52 × D42 × H58 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Pale oak and cane",
+        "h": "#C9B597",
+        "photo": "/willow-bedside.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "Next to the bed",
+        "photo": "/willow-bed-side.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1081,
+    "name": "Willow Wardrobe",
+    "cat": "Bedroom",
+    "mat": "Solid oak, woven cane",
+    "price": 0,
+    "desc": "A big, light wardrobe in pale solid oak. The six doors have woven cane in the upper part, so the air can move through, and flat oak below. It has small round oak knobs and light tapered legs, like the bedside cabinet. We arrange the inside around what you own.",
+    "dims": "W280 × D62 × H245 cm",
+    "sizes": [
+      "200 cm",
+      "240 cm",
+      "280 cm"
+    ],
+    "colors": [
+      {
+        "n": "Pale oak and cane",
+        "h": "#C9B597",
+        "photo": "/willow-wardrobe.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the bedroom, with two doors open",
+        "photo": "/willow-wardrobe-open.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1082,
+    "name": "Slate Bed",
+    "cat": "Bedroom",
+    "mat": "Velvet, fully upholstered",
+    "price": 0,
+    "wide": true,
+    "desc": "A light grey velvet bed with a geometric pattern. Padded pieces fit together in large, calm zigzags on the headboard and the foot end, and a flat border frames the headboard. The mattress lifts up, and the whole base under it is storage. You choose the fabric.",
+    "dims": "W210 × D228 × H130 cm",
+    "sizes": [
+      "Queen 160 cm",
+      "King 180 cm",
+      "Super king 200 cm"
+    ],
+    "colors": [
+      {
+        "n": "Stone grey velvet",
+        "h": "#B4ABA0",
+        "photo": "/slate-room.jpg"
+      },
+      {
+        "n": "Forest green velvet",
+        "h": "#17351D",
+        "photo": "/slate-room-green.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "The bed from the side",
+        "photo": "/slate-bed-side.jpg"
+      },
+      {
+        "n": "With the storage open",
+        "photo": "/slate-storage.jpg"
+      },
+      {
+        "n": "Close-up of the corner",
+        "photo": "/slate-close.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1083,
+    "name": "Slate Bedside Cabinet",
+    "cat": "Bedroom",
+    "mat": "Painted solid wood",
+    "price": 0,
+    "desc": "A simple, classic cabinet in solid wood, painted a pale warm grey. It has three drawers with small round knobs in aged brass, and short square legs.",
+    "dims": "W56 × D44 × H64 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Pale warm grey",
+        "h": "#CBC4BA",
+        "photo": "/slate-bedside.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "Next to the bed",
+        "photo": "/slate-bed-side.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1084,
+    "name": "Slate Wardrobe",
+    "cat": "Bedroom",
+    "mat": "Painted solid wood",
+    "price": 0,
+    "desc": "A big wardrobe in the same pale warm grey as the bedside cabinet. It has six framed doors with three wide drawers under them, small round knobs in aged brass and short square legs. We arrange the inside around what you own.",
+    "dims": "W280 × D62 × H245 cm",
+    "sizes": [
+      "200 cm",
+      "240 cm",
+      "280 cm"
+    ],
+    "colors": [
+      {
+        "n": "Pale warm grey",
+        "h": "#CBC4BA",
+        "photo": "/slate-wardrobe.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the bedroom, with two doors open",
+        "photo": "/slate-wardrobe-open.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1085,
+    "name": "Hazel Bed",
+    "cat": "Bedroom",
+    "mat": "Velvet, small brass studs",
+    "price": 0,
+    "wide": true,
+    "desc": "A warm beige velvet bed with wide, rounded channels. A flat border frames the headboard and the foot end, with two fine lines of small brass studs. The mattress lifts up, and the whole base under it is storage. You choose the fabric.",
+    "dims": "W215 × D230 × H155 cm",
+    "sizes": [
+      "Queen 160 cm",
+      "King 180 cm",
+      "Super king 200 cm"
+    ],
+    "colors": [
+      {
+        "n": "Beige velvet",
+        "h": "#C4AC8D",
+        "photo": "/hazel-room.jpg"
+      },
+      {
+        "n": "Chocolate velvet",
+        "h": "#42261B",
+        "photo": "/hazel-room-chocolate.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "The bed from the side",
+        "photo": "/hazel-bed-side.jpg"
+      },
+      {
+        "n": "With the storage open",
+        "photo": "/hazel-storage.jpg"
+      },
+      {
+        "n": "Close-up of the border and the studs",
+        "photo": "/hazel-close.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1086,
+    "name": "Hazel Bedside Cabinet",
+    "cat": "Bedroom",
+    "mat": "Solid walnut, brushed brass",
+    "price": 0,
+    "desc": "A clean walnut box with two drawers. The thin line of brass along the top of each drawer is the handle, and the cabinet stands on a slim base set back from the front.",
+    "dims": "W58 × D44 × H56 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Walnut and brass",
+        "h": "#6B4430",
+        "photo": "/hazel-bedside.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "Next to the bed",
+        "photo": "/hazel-bed-side.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1087,
+    "name": "Hazel Wardrobe",
+    "cat": "Bedroom",
+    "mat": "Solid walnut, brushed brass",
+    "price": 0,
+    "desc": "A big wardrobe in walnut with six flat doors and a calm, straight grain. One single line of brass runs across all of them at hand height, and it is also the handle. We arrange the inside around what you own.",
+    "dims": "W280 × D62 × H245 cm",
+    "sizes": [
+      "200 cm",
+      "240 cm",
+      "280 cm"
+    ],
+    "colors": [
+      {
+        "n": "Walnut and brass",
+        "h": "#6B4430",
+        "photo": "/hazel-wardrobe.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the bedroom, with two doors open",
+        "photo": "/hazel-wardrobe-open.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1088,
+    "name": "Amber Bed",
+    "cat": "Bedroom",
+    "mat": "Velvet, black velvet piping",
+    "price": 0,
+    "wide": true,
+    "desc": "A tailored bed in soft camel velvet. A thin black line of piping runs between the slim channels and the flat border, and draws a clean outline on the headboard and the foot end. You choose the fabric.",
+    "dims": "W215 × D230 × H155 cm",
+    "sizes": [
+      "Queen 160 cm",
+      "King 180 cm",
+      "Super king 200 cm"
+    ],
+    "colors": [
+      {
+        "n": "Camel velvet",
+        "h": "#C9AF8F",
+        "photo": "/amber-room.jpg"
+      },
+      {
+        "n": "Cognac velvet",
+        "h": "#7A4B24",
+        "photo": "/amber-room-cognac.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "The bed from the side",
+        "photo": "/amber-bed-side.jpg"
+      },
+      {
+        "n": "Close-up of the black piping",
+        "photo": "/amber-close.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1089,
+    "name": "Amber Bedside Cabinet",
+    "cat": "Bedroom",
+    "mat": "Solid oak, espresso stain",
+    "price": 0,
+    "desc": "Solid oak in a deep espresso brown. It has two drawers with a thin black line set into the front and small round brass knobs, and an open shelf below.",
+    "dims": "W52 × D42 × H58 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Espresso oak",
+        "h": "#4A3228",
+        "photo": "/amber-bedside.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "Next to the bed",
+        "photo": "/amber-bed-side.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1090,
+    "name": "Amber Wardrobe",
+    "cat": "Bedroom",
+    "mat": "Solid oak, espresso stain",
+    "price": 0,
+    "desc": "A big wardrobe in the same deep espresso oak as the bedside cabinet. Each of the six flat doors has a thin black line set into it, like a fine frame. It has small round brass knobs and short straight legs. We arrange the inside around what you own.",
+    "dims": "W280 × D62 × H245 cm",
+    "sizes": [
+      "200 cm",
+      "240 cm",
+      "280 cm"
+    ],
+    "colors": [
+      {
+        "n": "Espresso oak",
+        "h": "#4A3228",
+        "photo": "/amber-wardrobe.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the bedroom, with two doors open",
+        "photo": "/amber-wardrobe-open.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1091,
+    "name": "Mist Bed",
+    "cat": "Bedroom",
+    "mat": "Velvet, fully upholstered",
+    "price": 0,
+    "wide": true,
+    "desc": "Thick, soft rolls of silver grey velvet run all the way around this bed: along the foot end, around the corners and up both sides. The mattress lies low inside them, and the tall headboard repeats the same rolls. The mattress lifts up, and the whole base under it is storage. You choose the fabric.",
+    "dims": "W220 × D235 × H160 cm",
+    "sizes": [
+      "Queen 160 cm",
+      "King 180 cm",
+      "Super king 200 cm"
+    ],
+    "colors": [
+      {
+        "n": "Silver grey velvet",
+        "h": "#9B9C9E",
+        "photo": "/mist-room.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "The bed from the side",
+        "photo": "/mist-bed-side.jpg"
+      },
+      {
+        "n": "With the storage open",
+        "photo": "/mist-storage.jpg"
+      },
+      {
+        "n": "Close-up of the corner",
+        "photo": "/mist-close.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1092,
+    "name": "Mist Bedside Cabinet",
+    "cat": "Bedroom",
+    "mat": "Painted solid wood",
+    "price": 0,
+    "desc": "A simple cabinet in solid wood, painted a warm cream. It has two framed drawers with small dark bronze knobs, and stands flat on the floor on a plain base.",
+    "dims": "W56 × D44 × H54 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Warm cream",
+        "h": "#E8DDC8",
+        "photo": "/mist-bedside.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "Next to the bed",
+        "photo": "/mist-bed-side.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1093,
+    "name": "Mist Wardrobe",
+    "cat": "Bedroom",
+    "mat": "Painted solid wood",
+    "price": 0,
+    "desc": "A big, friendly wardrobe in the same warm cream as the bedside cabinet. It has six framed doors with small dark bronze knobs, and stands flat on the floor on a plain base. We arrange the inside around what you own.",
+    "dims": "W280 × D62 × H245 cm",
+    "sizes": [
+      "200 cm",
+      "240 cm",
+      "280 cm"
+    ],
+    "colors": [
+      {
+        "n": "Warm cream",
+        "h": "#E8DDC8",
+        "photo": "/mist-wardrobe.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the bedroom, with two doors open",
+        "photo": "/mist-wardrobe-open.jpg"
+      }
+    ]
   }
 ]

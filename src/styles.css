@@ -228,6 +228,8 @@ main.main--flush { padding-top: 0; }
 .croom { padding-top: clamp(12px, 2vw, 24px); }
 .croom + .croom { padding-top: clamp(56px, 8vw, 110px); }
 .croom > .h2 { margin-bottom: clamp(20px, 2.6vw, 36px); }
+.croom__looks { margin-bottom: clamp(24px, 3vw, 40px); }
+.chip__n { opacity: 0.6; margin-left: 4px; font-variant-numeric: tabular-nums; }
 .ccards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .ccards--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .ccards--6 .pic { aspect-ratio: 3 / 2; }
@@ -237,13 +239,18 @@ main.main--flush { padding-top: 0; }
 .ccards--5 .pic { aspect-ratio: 3 / 2; }
 .ccards--big { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .ccards--big > li:nth-child(n) { grid-column: auto; }
-.ccards--big.ccards--5 > li:first-child { grid-column: 1 / -1; }
+.ccards--big.ccards--5 > li:first-child, .ccards--big.ccards--3 > li:first-child { grid-column: 1 / -1; }
 .ccards--big .pic { aspect-ratio: 3 / 2; }
 .ccards--big .h3 { font-size: clamp(1.4rem, 2.2vw, 2rem); }
-.ccards--big.ccards--many > li:first-child { grid-column: 1 / -1; }
-@media (min-width: 861px) { .ccards--big.ccards--5 > li:first-child .pic, .ccards--big.ccards--many > li:first-child .pic { aspect-ratio: 21 / 9; } }
-@media (min-width: 1025px) { .ccards--big.ccards--many { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 1024px) { .ccards--big.ccards--many > li:last-child:nth-child(even) { grid-column: 1 / -1; } }
+.ccards--big.ccards--lead > li:first-child { grid-column: 1 / -1; }
+@media (min-width: 861px) { .ccards--big.ccards--5 > li:first-child .pic, .ccards--big.ccards--3 > li:first-child .pic, .ccards--big.ccards--lead > li:first-child .pic { aspect-ratio: 21 / 9; } }
+@media (min-width: 1025px) {
+  .ccards--big.ccards--many { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ccards--big.ccards--duo { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .ccards--big.ccards--duo > li:nth-child(n) { grid-column: span 2; }
+  .ccards--big.ccards--duo > li:nth-child(-n+2) { grid-column: span 3; }
+}
+@media (max-width: 1024px) { .ccards--big.ccards--lead > li:last-child:nth-child(even), .ccards--big.ccards--many:not(.ccards--lead) > li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 .ccard { display: block; }
 .ccard .h3 { margin-top: 16px; }
 .ccard > span:last-child { display: block; margin-top: 4px; font-size: 0.93rem; color: var(--ink-2); max-width: 30em; }
@@ -304,6 +311,7 @@ main.main--flush { padding-top: 0; }
 .shopnav__types { border-top: 1px solid var(--line); }
 .shelf__group + .shelf__group { margin-top: clamp(44px, 5vw, 80px); }
 .shelf__title { margin-bottom: clamp(18px, 2vw, 28px); }
+.shelf__more { margin-top: clamp(28px, 3vw, 44px); }
 .shelf__room + .shelf__room { margin-top: clamp(64px, 7vw, 112px); padding-top: clamp(32px, 3.4vw, 52px); border-top: 1px solid var(--line-strong); }
 .shelf__room > .h2 { margin-bottom: clamp(18px, 2vw, 28px); }
 .shelf__kind { margin-bottom: 18px; color: var(--ink-2); }

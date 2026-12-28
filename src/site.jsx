@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState, useCallback, createContext, useContext } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigationType } from "react-router-dom";
 import { useShop, money, waLink, photoFor, sendRequest, requestText, digits, designLink, SHOW_PRICES, COLLECTION_ROOMS } from "./data";
 
 /* --------------------------------------------------------------------- icons */
@@ -445,8 +445,10 @@ export function WhatsAppFab() {
   );
 }
 
+/** A new page starts at the top. Going back does not: the browser returns to where you were in the list. */
 export function ScrollToTop() {
   const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  const how = useNavigationType();
+  useEffect(() => { if (how !== "POP") window.scrollTo(0, 0); }, [pathname]); // eslint-disable-line react-hooks/exhaustive-deps
   return null;
 }

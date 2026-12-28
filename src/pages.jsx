@@ -316,7 +316,7 @@ export function Piece() {
       </nav>
 
       <article className="piece">
-        <div className={`gallery${p.type === "kitchens" ? " gallery--wide" : ""}`}>
+        <div className={`gallery${p.wide || p.type === "kitchens" ? " gallery--wide" : ""}`}>
           <button className="gallery__main" onClick={() => photo && setZoom(true)} aria-label="View larger photo">
             <Pic src={big} alt={view ? `${p.name}: ${view.n}` : `${p.name} in ${color.n}`} eager />
           </button>

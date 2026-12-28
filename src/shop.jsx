@@ -32,9 +32,10 @@ export function RoomCards({ as: H = "h2" }) {
 /** The collections, each with its photo. */
 export function CollectionCards({ skip, big, as: H = "h2" }) {
   const { collections } = useShop();
+  const list = collections.filter((c) => c.slug !== skip);
   return (
-    <ul className={`ccards${skip ? " ccards--3" : ""}${big ? " ccards--big" : ""}`}>
-      {collections.filter((c) => c.slug !== skip).map((c) => (
+    <ul className={`ccards ccards--${list.length}${big ? " ccards--big" : ""}`}>
+      {list.map((c) => (
         <li key={c.slug}>
           <Link className="ccard" to={`/collections/${c.slug}`}>
             <Pic src={c.photo} alt="" />
@@ -168,7 +169,7 @@ export function CollectionPage() {
   if (loading) return <div className="wrap" style={{ paddingBlock: 60 }}><CardSkeletons n={3} /></div>;
   if (!c) return <Navigate to="/collections" replace />;
   const design = c.design || (c.set && designLink(c.set));
-  const context = { piece: c.set ? c.set.name : `${c.name} Sofa`, photo: c.photo };
+  const context = { piece: c.set ? c.set.name : c.quote || `${c.name} Sofa`, photo: c.photo };
   const wa = waLink(settings.whatsapp, requestText({ ...context, kind: "quote" }) + `\n${window.location.href}`);
   const whole = c.set && !/collection$/i.test(c.set.name) ? inWords(c.set.name) : "";
   return (

@@ -11,6 +11,8 @@ const ADDED = require("../src/added.json").map((p) => ({ id: p.id, name: p.name,
 // the collections, as on the site (src/data.js)
 const COLLECTIONS = {
   garnet: ["Garnet", "Curved bouclé, dark marble and wine red, for the living and the dining room.", "/garnet-all.jpg"],
+  dusk: ["Dusk", "A bedroom in solid walnut and ivory, with a soft light behind the bed.", "/dusk-room.jpg"],
+  quill: ["Quill", "A tall, straight bedroom in smoked oak, patterned like a feather.", "/quill-room.jpg"],
   curve: ["Curve", "Open frames in solid walnut or oak, for every room in the house.", "/room-curve.jpg"],
   opal: ["Opal", "Soft round shapes in cream, light blue and wine red.", "/opal-room.jpg"],
   bonbon: ["Bonbon", "Four small sofas with soft rolls, in the colours you choose.", "/room-bonbon.jpg"],

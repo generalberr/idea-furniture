@@ -786,5 +786,349 @@
         "photo": "/kitchen-ridge-drawer.jpg"
       }
     ]
+  },
+  {
+    "id": 1034,
+    "cat": "Bedroom",
+    "name": "Dusk Bed",
+    "mat": "Solid walnut",
+    "price": 0,
+    "wide": true,
+    "desc": "A low bed that seems to float. The platform is thick solid walnut with a fully rounded edge, on a base set far back out of sight. The headboard is one long wall of walnut boards that runs behind the bedside tables too, with a soft light hidden along its top edge.",
+    "dims": "W340 × D220 × H105 cm",
+    "sizes": [
+      "Queen 160 cm",
+      "King 180 cm",
+      "Super king 200 cm"
+    ],
+    "colors": [
+      {
+        "n": "Walnut",
+        "h": "#6B4430",
+        "photo": "/dusk-bed-side.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "The bed from the front",
+        "photo": "/dusk-room.jpg"
+      },
+      {
+        "n": "Close-up of the headboard",
+        "photo": "/dusk-headboard.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1035,
+    "cat": "Bedroom",
+    "name": "Dusk Bedside Table",
+    "mat": "Solid walnut, ivory lacquer",
+    "price": 0,
+    "desc": "Two deep drawers in a thick, rounded walnut case. The rail between them is scooped out in the middle, so both drawers open with a fingertip and there are no handles.",
+    "dims": "W60 × D45 × H50 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Walnut and ivory",
+        "h": "#6B4430",
+        "photo": "/dusk-bedside.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "Next to the bed",
+        "photo": "/dusk-headboard.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1036,
+    "cat": "Bedroom",
+    "name": "Dusk Wide Chest",
+    "mat": "Solid walnut, ivory lacquer",
+    "price": 0,
+    "desc": "Six wide drawers, three on each side of a slim walnut post. The drawer boxes are walnut too, joined with dovetails, and the scooped rails do the work of handles.",
+    "dims": "W150 × D50 × H80 cm",
+    "sizes": [
+      "130 cm",
+      "150 cm",
+      "180 cm"
+    ],
+    "colors": [
+      {
+        "n": "Walnut and ivory",
+        "h": "#6B4430",
+        "photo": "/dusk-wide-chest.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the bedroom, with a drawer open",
+        "photo": "/dusk-chest-room.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1037,
+    "cat": "Bedroom",
+    "name": "Dusk Tall Chest",
+    "mat": "Solid walnut, ivory lacquer",
+    "price": 0,
+    "desc": "Five drawers one above the other, for a narrow wall or the corner by the wardrobe. The same rounded walnut case and scooped rails as the rest of the room.",
+    "dims": "W60 × D45 × H125 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Walnut and ivory",
+        "h": "#6B4430",
+        "photo": "/dusk-tall-chest.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "Close-up of the drawers",
+        "photo": "/dusk-drawer.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1038,
+    "cat": "Bedroom",
+    "name": "Dusk Wardrobe",
+    "mat": "Solid walnut, ivory lacquer",
+    "price": 0,
+    "desc": "Four full-height doors in a rounded walnut frame, two in walnut and two in ivory. Inside there is a hanging rail, shelves and two drawers, all in walnut. We arrange the inside around what you own.",
+    "dims": "W220 × D60 × H230 cm",
+    "sizes": [
+      "180 cm",
+      "220 cm",
+      "260 cm"
+    ],
+    "colors": [
+      {
+        "n": "Walnut and ivory",
+        "h": "#6B4430",
+        "photo": "/dusk-wardrobe.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "With the middle doors open",
+        "photo": "/dusk-wardrobe-open.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1039,
+    "cat": "Dining",
+    "name": "Stave Dining Chair",
+    "mat": "Solid walnut or black ash, bouclé",
+    "price": 0,
+    "desc": "A round back made of narrow upright staves that run all the way to the floor. The top slopes down at the sides to rest your arms on, and the seat is thick and softly domed.",
+    "dims": "W60 × D58 × H78 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Walnut",
+        "h": "#6B4430",
+        "photo": "/stave-chair-walnut.jpg"
+      },
+      {
+        "n": "Black ash",
+        "h": "#26231F",
+        "photo": "/stave-chair-black.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "Four chairs around a round table",
+        "photo": "/stave-chair-room.jpg"
+      },
+      {
+        "n": "The chair from behind",
+        "photo": "/stave-chair-back.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1040,
+    "cat": "Living Room",
+    "name": "Drift Corner Sofa",
+    "mat": "Solid walnut base, chenille",
+    "price": 0,
+    "wide": true,
+    "desc": "Deep, plump cushions on one long platform of solid walnut. At the open end the platform carries on past the seat and becomes a side table. A curved walnut rail holds the loose back cushions. We build it with the chaise on the left or the right.",
+    "dims": "W340 × D175 × H75 cm",
+    "sizes": [
+      "Corner on the left",
+      "Corner on the right"
+    ],
+    "colors": [
+      {
+        "n": "Ivory chenille",
+        "h": "#DDD0BA",
+        "photo": "/drift-left.jpg",
+        "photos": {
+          "Corner on the right": "/drift-right.jpg"
+        }
+      }
+    ],
+    "views": [
+      {
+        "n": "The sofa in a living room",
+        "photo": "/drift-room.jpg",
+        "photos": {
+          "Corner on the right": "/drift-room-right.jpg"
+        }
+      },
+      {
+        "n": "Close-up of the built-in table",
+        "photo": "/drift-close.jpg",
+        "photos": {
+          "Corner on the right": "/drift-close-right.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "id": 1041,
+    "cat": "Bedroom",
+    "name": "Quill Bed",
+    "mat": "Solid oak, smoked or natural",
+    "price": 0,
+    "wide": true,
+    "desc": "A tall, straight headboard covered in narrow strips of oak that meet in the middle like a feather. Because the grain runs in two directions, the pattern changes as the light moves across it. The frame is slim and stands on four tapered legs, with open space under the bed.",
+    "dims": "W190 × D215 × H145 cm",
+    "sizes": [
+      "Queen 160 cm",
+      "King 180 cm",
+      "Super king 200 cm"
+    ],
+    "colors": [
+      {
+        "n": "Smoked oak",
+        "h": "#4A3426",
+        "photo": "/quill-room.jpg"
+      },
+      {
+        "n": "Natural oak",
+        "h": "#C49A66",
+        "photo": "/quill-room-oak.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "The bed from the side",
+        "photo": "/quill-bed-side.jpg"
+      },
+      {
+        "n": "Close-up of the headboard",
+        "photo": "/quill-headboard.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1042,
+    "cat": "Bedroom",
+    "name": "Quill Bedside Table",
+    "mat": "Solid smoked oak",
+    "price": 0,
+    "desc": "One drawer for what you reach for at night and a cupboard below for the rest. The same chevron strips as the headboard, with small turned knobs in oak.",
+    "dims": "W50 × D42 × H62 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Smoked oak",
+        "h": "#4A3426",
+        "photo": "/quill-bedside.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "Next to the bed",
+        "photo": "/quill-bed-side.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1043,
+    "cat": "Bedroom",
+    "name": "Quill Wide Chest",
+    "mat": "Solid smoked oak",
+    "price": 0,
+    "desc": "Six drawers behind one large chevron. The strips are cut so the pattern carries on from drawer to drawer across the whole front.",
+    "dims": "W150 × D48 × H85 cm",
+    "sizes": [
+      "130 cm",
+      "150 cm",
+      "180 cm"
+    ],
+    "colors": [
+      {
+        "n": "Smoked oak",
+        "h": "#4A3426",
+        "photo": "/quill-wide-chest.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the bedroom, with a drawer open",
+        "photo": "/quill-chest-room.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1044,
+    "cat": "Bedroom",
+    "name": "Quill Dressing Table",
+    "mat": "Solid smoked oak, bouclé stool",
+    "price": 0,
+    "desc": "A slim table with two shallow drawers and plenty of room for your knees. It comes with a small square stool, and works just as well as a writing desk.",
+    "dims": "W120 × D48 × H76 cm",
+    "sizes": [
+      "100 cm",
+      "120 cm"
+    ],
+    "colors": [
+      {
+        "n": "Smoked oak",
+        "h": "#4A3426",
+        "photo": "/quill-dressing.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the bedroom",
+        "photo": "/quill-dressing-room.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1045,
+    "cat": "Bedroom",
+    "name": "Quill Wardrobe",
+    "mat": "Solid smoked oak",
+    "price": 0,
+    "desc": "Four full-height doors in a slim frame. The chevrons run from top to bottom and meet where each pair of doors closes. We arrange the inside around what you own.",
+    "dims": "W200 × D60 × H225 cm",
+    "sizes": [
+      "150 cm",
+      "200 cm",
+      "250 cm"
+    ],
+    "colors": [
+      {
+        "n": "Smoked oak",
+        "h": "#4A3426",
+        "photo": "/quill-wardrobe.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the bedroom, with two doors open",
+        "photo": "/quill-wardrobe-open.jpg"
+      }
+    ]
   }
 ]

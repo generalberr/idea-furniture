@@ -236,17 +236,18 @@ export const SHOW_PRICES = false;
 /** The kinds of furniture. `pieces` sets the order they are shown in; anything added later joins at the end. */
 export const TYPES = {
   "sofas": { name: "Sofas", one: "sofa", pieces: ["Garnet Sofa", "Arc Sofa", "Curve Sofa", "Bonbon Duo Sofa", "Bonbon Bloom Sofa", "Bonbon Moss Sofa", "Bonbon Mosaic Sofa"] },
-  "corner-sofas": { name: "Corner sofas", one: "corner sofa", pieces: ["Dune Corner Sofa", "Opal Corner Sofa", "Curved Bouclé Corner II", "Curved Bouclé Corner I", "Classic L Corner Sofa", "Clean L Corner Sofa", "Deep L Corner Sofa", "Grand U-Shape Sofa"] },
+  "corner-sofas": { name: "Corner sofas", one: "corner sofa", pieces: ["Drift Corner Sofa", "Dune Corner Sofa", "Opal Corner Sofa", "Curved Bouclé Corner II", "Curved Bouclé Corner I", "Classic L Corner Sofa", "Clean L Corner Sofa", "Deep L Corner Sofa", "Grand U-Shape Sofa"] },
   "armchairs": { name: "Armchairs and poufs", pieces: ["Curve Armchair", "Garnet Armchair", "Opal Armchair", "Opal Pouf"] },
   "coffee-tables": { name: "Coffee and side tables", pieces: ["Column Coffee Table", "Curve Coffee Table", "Garnet Coffee Tables", "Opal Coffee Tables", "Garnet Side Table"] },
   "tv-units": { name: "TV units", pieces: ["Walnut Media Wall", "Noir Media Wall", "Oak Media Wall", "Ash Media Wall"] },
   "lamps-and-rugs": { name: "Lamps and rugs", pieces: ["Garnet Floor Lamp", "Garnet Table Lamp", "Garnet Rug"] },
   "dining-tables": { name: "Dining tables", pieces: ["Garnet Dining Table", "Column Dining Table"] },
-  "dining-chairs": { name: "Dining chairs", pieces: ["Garnet Dining Armchair", "Garnet Dining Chair", "Curve Dining Chair"] },
+  "dining-chairs": { name: "Dining chairs", pieces: ["Stave Dining Chair", "Garnet Dining Armchair", "Garnet Dining Chair", "Curve Dining Chair"] },
   "sideboards": { name: "Sideboards", pieces: ["Garnet Sideboard"], also: ["Ash Sideboard"] },
   "kitchens": { name: "Full kitchens", pieces: ["Ridge Kitchen"] },
-  "beds": { name: "Beds", pieces: ["Walnut Curved Bed", "Walnut Boho Bed", "Walnut Platform Bed", "Walnut Room Bed", "Oak Tufted Bed", "Oak Upholstered Bed", "Oak Wide Bed"] },
-  "dressers": { name: "Dressers and bedside tables", pieces: ["Curve Bedside Table", "Walnut Double Dresser", "Walnut Low Dresser", "Walnut Mid Dresser", "Oak Grand Dresser", "Ash Wide Dresser"] },
+  "beds": { name: "Beds", pieces: ["Dusk Bed", "Quill Bed", "Walnut Curved Bed", "Walnut Boho Bed", "Walnut Platform Bed", "Walnut Room Bed", "Oak Tufted Bed", "Oak Upholstered Bed", "Oak Wide Bed"] },
+  "dressers": { name: "Dressers and bedside tables", pieces: ["Dusk Wide Chest", "Dusk Tall Chest", "Dusk Bedside Table", "Quill Wide Chest", "Quill Dressing Table", "Quill Bedside Table", "Curve Bedside Table", "Walnut Double Dresser", "Walnut Low Dresser", "Walnut Mid Dresser", "Oak Grand Dresser", "Ash Wide Dresser"] },
+  "wardrobes": { name: "Wardrobes", pieces: ["Dusk Wardrobe", "Quill Wardrobe"] },
   "desks-and-bookcases": { name: "Desks and bookcases", pieces: ["Curve Desk", "Curve Bookcase"] },
   "shoe-cabinets": { name: "Shoe cabinets and benches", pieces: ["Walnut Bench", "Walnut Tower Cabinet", "Oak Slim Cabinet", "Ash Sideboard"] },
 };
@@ -255,7 +256,7 @@ export const ROOMS = [
   { slug: "living-room", name: "Living room", photo: "/room-living.jpg", cat: "Living Room", types: ["sofas", "corner-sofas", "armchairs", "coffee-tables", "tv-units", "lamps-and-rugs"] },
   { slug: "dining-room", name: "Dining room", photo: "/room-dining.jpg", cat: "Dining", types: ["dining-tables", "dining-chairs", "sideboards"] },
   { slug: "kitchen", name: "Kitchen", photo: "/room-kitchen.jpg", cat: "Kitchen", near: "dining-room", types: ["kitchens"] },
-  { slug: "bedroom", name: "Bedroom", photo: "/room-bedroom.jpg", cat: "Bedroom", types: ["beds", "dressers"] },
+  { slug: "bedroom", name: "Bedroom", photo: "/room-bedroom.jpg", cat: "Bedroom", types: ["beds", "dressers", "wardrobes"] },
   { slug: "office", name: "Office", photo: "/room-office.jpg", cat: "Office", types: ["desks-and-bookcases"] },
   { slug: "hallway", name: "Hallway", photo: "/room-hallway.jpg", cat: "Entryway", types: ["shoe-cabinets"] },
 ];
@@ -264,6 +265,12 @@ export const ROOMS = [
 export const COLLECTIONS = [
   { slug: "garnet", name: "Garnet", set: "Garnet Collection", photo: "/garnet-all.jpg", line: "Curved bouclé, dark marble and wine red, for the living and the dining room.",
     pieces: ["Garnet Sofa", "Garnet Armchair", "Garnet Coffee Tables", "Garnet Side Table", "Garnet Dining Table", "Garnet Dining Armchair", "Garnet Dining Chair", "Garnet Sideboard", "Garnet Floor Lamp", "Garnet Table Lamp", "Garnet Rug"] },
+  { slug: "dusk", name: "Dusk", photo: "/dusk-room.jpg", quote: "Dusk Bedroom", line: "A bedroom in solid walnut and ivory, with a soft light behind the bed.",
+    desc: "A low bed that seems to float, in front of one long wall of walnut. A soft light sits hidden behind the headboard, so the room glows without a lamp. The tables, chests and wardrobe share the same rounded corners and ivory fronts, and every drawer opens by a scooped walnut rail instead of a handle.",
+    pieces: ["Dusk Bed", "Dusk Bedside Table", "Dusk Wide Chest", "Dusk Tall Chest", "Dusk Wardrobe"] },
+  { slug: "quill", name: "Quill", photo: "/quill-room.jpg", quote: "Quill Bedroom", line: "A tall, straight bedroom in smoked oak, patterned like a feather.",
+    desc: "Narrow strips of oak are laid in a wide chevron that meets in the middle, like a feather. The pattern runs across the headboard and every door and drawer. The frames around it are slim and straight, and everything stands on light tapered legs.",
+    pieces: ["Quill Bed", "Quill Bedside Table", "Quill Wide Chest", "Quill Dressing Table", "Quill Wardrobe"] },
   { slug: "curve", name: "Curve", set: "Curve Living Room Set", photo: "/room-curve.jpg", line: "Open frames in solid walnut or oak, for every room in the house.",
     pieces: ["Curve Sofa", "Curve Armchair", "Curve Coffee Table", "Curve Dining Chair", "Curve Bedside Table", "Curve Desk", "Curve Bookcase"] },
   { slug: "opal", name: "Opal", set: "Opal Living Room Set", photo: "/opal-room.jpg", line: "Soft round shapes in cream, light blue and wine red.",
@@ -278,7 +285,7 @@ const SET_NAMES = new Set(COLLECTIONS.map((c) => c.set).filter(Boolean));
 const GUESS = [
   ["kitchens", /kitchen/i],
   ["corner-sofas", /corner|u-shape|sectional|l-shape/i], ["sofas", /sofa|couch|loveseat/i], ["dining-chairs", /dining.*chair/i], ["armchairs", /armchair|lounge chair|pouf|ottoman/i],
-  ["lamps-and-rugs", /\blamp|\blight|chandelier|\brug|carpet/i], ["tv-units", /media|\btv\b/i], ["dressers", /bedside|nightstand|dresser|wardrobe|chest of/i], ["coffee-tables", /coffee|side table|end table/i],
+  ["lamps-and-rugs", /\blamp|\blight|chandelier|\brug|carpet/i], ["tv-units", /media|\btv\b/i], ["wardrobes", /wardrobe|closet/i], ["dressers", /bedside|nightstand|dresser|dressing|\bchest\b/i], ["coffee-tables", /coffee|side table|end table/i],
   ["beds", /\bbed\b/i], ["dining-tables", /dining.*table/i], ["sideboards", /sideboard|buffet/i], ["desks-and-bookcases", /desk|bookcase|shel(f|ves)|office/i], ["shoe-cabinets", /shoe|bench|console|cabinet|coat/i], ["dining-chairs", /chair|stool/i], ["dining-tables", /table/i],
 ];
 const typeOf = (p) => {
@@ -319,7 +326,7 @@ const remember = (key, value) => { try { localStorage.setItem(key, JSON.stringif
 const recall = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } };
 
 export function ShopProvider({ children }) {
-  const [products, setProducts] = useState(() => { const c = recall("idea.products"); return Array.isArray(c) && c.length ? c : null; }); // null = still loading
+  const [products, setProducts] = useState(() => { const c = recall("idea.products"); return Array.isArray(c) && c.length ? withAdded(c.filter((p) => !ADDED.some((a) => a.name === p.name && a.id === p.id))) : null; }); // null = still loading
   const [source, setSource] = useState("loading"); // loading | live | offline
   const [settings, setSettings] = useState(() => ({ ...DEFAULT_SETTINGS, ...(recall("idea.settings") || {}) }));
   const [settingsLive, setSettingsLive] = useState(false);

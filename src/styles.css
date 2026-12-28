@@ -224,6 +224,10 @@ main.main--flush { padding-top: 0; }
 .rcard__types a:hover { color: var(--ink); text-decoration-color: currentColor; }
 .allpieces { padding-block: clamp(40px, 5vw, 72px) clamp(56px, 8vw, 110px); }
 .ccards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(28px, 3.4vw, 52px) clamp(16px, 2.2vw, 32px); }
+.ccards--4 .pic, .ccards--3 .pic { aspect-ratio: 3 / 2; }
+.croom { padding-top: clamp(12px, 2vw, 24px); }
+.croom + .croom { padding-top: clamp(56px, 8vw, 110px); }
+.croom > .h2 { margin-bottom: clamp(20px, 2.6vw, 36px); }
 .ccards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .ccards--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .ccards--6 .pic { aspect-ratio: 3 / 2; }

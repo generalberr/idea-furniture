@@ -1130,5 +1130,274 @@
         "photo": "/quill-wardrobe-open.jpg"
       }
     ]
+  },
+  {
+    "id": 1046,
+    "cat": "Bedroom",
+    "name": "Alba Bed",
+    "mat": "Bouclé, solid walnut base",
+    "price": 0,
+    "wide": true,
+    "desc": "A big, soft bed made of thick padded blocks. The headboard curves forward at both ends, so it holds the pillows and is comfortable to lean against. Everything rests on a base of solid walnut with a thin brass line around it. You choose the fabric.",
+    "dims": "W230 × D240 × H112 cm",
+    "sizes": [
+      "Queen 160 cm",
+      "King 180 cm",
+      "Super king 200 cm"
+    ],
+    "colors": [
+      {
+        "n": "Cream bouclé",
+        "h": "#DDD0B8",
+        "photo": "/alba-room.jpg"
+      },
+      {
+        "n": "Mocha bouclé",
+        "h": "#7A5C48",
+        "photo": "/alba-room-mocha.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "The bed from the side",
+        "photo": "/alba-bed-side.jpg"
+      },
+      {
+        "n": "Close-up of the padding and the base",
+        "photo": "/alba-corner.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1047,
+    "cat": "Bedroom",
+    "name": "Alba Bedside Cabinet",
+    "mat": "Solid walnut, brushed brass",
+    "price": 0,
+    "desc": "Two deep drawers in solid walnut with softly rounded corners. The slim brass strip along the top of each drawer is the handle, and the tapered legs finish in brass too.",
+    "dims": "W60 × D42 × H55 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Walnut",
+        "h": "#6B4430",
+        "photo": "/alba-bedside.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "Next to the bed",
+        "photo": "/alba-bed-side.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1048,
+    "cat": "Bedroom",
+    "name": "Alba Wardrobe",
+    "mat": "Solid walnut, brushed brass handles",
+    "price": 0,
+    "desc": "A big wardrobe with six full-height doors. Each door is gently rounded across its width, like the tall blocks of the headboard, so the light rolls over the wood. Slim brass handles run the whole height of the doors. We arrange the inside around what you own.",
+    "dims": "W280 × D62 × H250 cm",
+    "sizes": [
+      "200 cm",
+      "240 cm",
+      "280 cm"
+    ],
+    "colors": [
+      {
+        "n": "Walnut",
+        "h": "#6B4430",
+        "photo": "/alba-wardrobe.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the bedroom, with two doors open",
+        "photo": "/alba-wardrobe-open.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1049,
+    "cat": "Bedroom",
+    "name": "Pearl Bed",
+    "mat": "Velvet, solid walnut frame",
+    "price": 0,
+    "wide": true,
+    "desc": "A tall headboard in wide padded panels, held in a slim frame of solid walnut with rounded corners. The sides turn forward a little, so it is comfortable to sit up against. The mattress lifts up, and the whole base under it is storage. You choose the fabric.",
+    "dims": "W195 × D222 × H145 cm",
+    "sizes": [
+      "Queen 160 cm",
+      "King 180 cm",
+      "Super king 200 cm"
+    ],
+    "colors": [
+      {
+        "n": "Cream velvet",
+        "h": "#D9C7AC",
+        "photo": "/pearl-bed-side.jpg"
+      },
+      {
+        "n": "Dusty blue velvet",
+        "h": "#8296A3",
+        "photo": "/pearl-bed-blue.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "The bed from the front",
+        "photo": "/pearl-room.jpg"
+      },
+      {
+        "n": "With the storage open",
+        "photo": "/pearl-storage.jpg"
+      },
+      {
+        "n": "Close-up of the headboard",
+        "photo": "/pearl-headboard.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1050,
+    "cat": "Bedroom",
+    "name": "Pearl Bedside Cabinet",
+    "mat": "Ivory lacquer, solid walnut top and legs",
+    "price": 0,
+    "desc": "A gently curved front with two drawers, covered in fine upright grooves. The top, the lower rail and the legs are solid walnut, and the small round knobs are brass.",
+    "dims": "W58 × D44 × H58 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Ivory and walnut",
+        "h": "#E6DDCB",
+        "photo": "/pearl-bedside.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "Next to the bed",
+        "photo": "/pearl-bed-side.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1051,
+    "cat": "Bedroom",
+    "name": "Pearl Wardrobe",
+    "mat": "Ivory lacquer, solid walnut frame",
+    "price": 0,
+    "desc": "A big wardrobe with six full-height doors in ivory, covered in the same fine upright grooves as the bedside cabinet. A slim walnut frame with rounded corners runs around the front, like the one on the headboard. We arrange the inside around what you own.",
+    "dims": "W280 × D62 × H245 cm",
+    "sizes": [
+      "200 cm",
+      "240 cm",
+      "280 cm"
+    ],
+    "colors": [
+      {
+        "n": "Ivory and walnut",
+        "h": "#E6DDCB",
+        "photo": "/pearl-wardrobe.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the bedroom, with two doors open",
+        "photo": "/pearl-wardrobe-open.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1052,
+    "cat": "Bedroom",
+    "name": "Jade Bed",
+    "mat": "Velvet, solid smoked oak feet",
+    "price": 0,
+    "wide": true,
+    "desc": "A grand bed in deep green velvet. Wide and narrow padded panels alternate across the headboard and the high foot end, and the sides sweep down in one long curve. The mattress lifts up, and the whole base under it is storage. You choose the fabric.",
+    "dims": "W210 × D232 × H140 cm",
+    "sizes": [
+      "Queen 160 cm",
+      "King 180 cm",
+      "Super king 200 cm"
+    ],
+    "colors": [
+      {
+        "n": "Green velvet",
+        "h": "#4A5445",
+        "photo": "/jade-bed-side.jpg"
+      },
+      {
+        "n": "Stone grey velvet",
+        "h": "#8E877D",
+        "photo": "/jade-bed-grey.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "The bed from the front",
+        "photo": "/jade-room.jpg"
+      },
+      {
+        "n": "With the storage open",
+        "photo": "/jade-storage.jpg"
+      },
+      {
+        "n": "Close-up of the headboard",
+        "photo": "/jade-headboard.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1053,
+    "cat": "Bedroom",
+    "name": "Jade Bedside Cabinet",
+    "mat": "Painted solid wood, smoked oak top",
+    "price": 0,
+    "desc": "Three framed drawers in solid wood, painted a soft grey-green. The top and the feet are dark smoked oak, and the small knobs are aged brass.",
+    "dims": "W55 × D42 × H64 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Grey-green and smoked oak",
+        "h": "#A3A192",
+        "photo": "/jade-bedside.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "Next to the bed",
+        "photo": "/jade-bed-side.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1054,
+    "cat": "Bedroom",
+    "name": "Jade Wardrobe",
+    "mat": "Painted solid wood, smoked oak top",
+    "price": 0,
+    "desc": "A big, classic wardrobe with six framed doors and three wide drawers underneath. It is solid wood painted the same soft grey-green as the bedside cabinet, with a top and a base in dark smoked oak. We arrange the inside around what you own.",
+    "dims": "W280 × D62 × H245 cm",
+    "sizes": [
+      "200 cm",
+      "240 cm",
+      "280 cm"
+    ],
+    "colors": [
+      {
+        "n": "Grey-green and smoked oak",
+        "h": "#A3A192",
+        "photo": "/jade-wardrobe.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the bedroom, with two doors open",
+        "photo": "/jade-wardrobe-open.jpg"
+      }
+    ]
   }
 ]

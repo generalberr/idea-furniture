@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo } from "react";
 import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
-import { useShop, ROOMS, SETS, designLink, waLink, requestText } from "./data";
+import { useShop, ROOMS, SETS, COLLECTION_ROOMS, designLink, waLink, requestText } from "./data";
 import { Pic, ProductCard, CardSkeletons, WhatsAppIcon, useQuote, useTitle } from "./site";
 
 /* The shop floor. /furniture is the directory; /furniture/<room> shows a room sorted by kind;
@@ -29,10 +29,10 @@ export function RoomCards({ as: H = "h2" }) {
   );
 }
 
-/** The collections, each with its photo. */
-export function CollectionCards({ skip, big, as: H = "h2" }) {
+/** Collections, each with its photo: those of one room (without the one you are looking at), or the ones named in `only`. */
+export function CollectionCards({ room, skip, only, big, as: H = "h2" }) {
   const { collections } = useShop();
-  const list = collections.filter((c) => c.slug !== skip);
+  const list = only ? only.map((slug) => collections.find((c) => c.slug === slug)).filter(Boolean) : collections.filter((c) => c.room === room && c.slug !== skip);
   return (
     <ul className={`ccards ccards--${list.length}${big ? " ccards--big" : ""}`}>
       {list.map((c) => (
@@ -151,8 +151,16 @@ export function Collections() {
       <header className="page-head">
         <h1 className="h1">Collections</h1>
         <p className="lead">Pieces drawn to belong together. Take the whole room, or start with one piece and add to it later.</p>
+        <nav className="jump" aria-label="On this page">
+          {COLLECTION_ROOMS.map((r) => <a key={r.slug} href={`#${r.slug}`}>{r.name}</a>)}
+        </nav>
       </header>
-      <CollectionCards big />
+      {COLLECTION_ROOMS.map((r) => (
+        <section className="croom anchor" id={r.slug} key={r.slug}>
+          <h2 className="h2">{r.name}</h2>
+          <CollectionCards room={r.slug} big as="h3" />
+        </section>
+      ))}
     </div>
   );
 }
@@ -195,8 +203,8 @@ export function CollectionPage() {
         <Grid list={c.pieces} />
       </section>
       <section className="section section--tight" style={{ paddingTop: 0 }}>
-        <div className="section__head"><h2 className="h2">Other collections</h2></div>
-        <CollectionCards skip={c.slug} as="h3" />
+        <div className="section__head"><h2 className="h2">{COLLECTION_ROOMS.find((r) => r.slug === c.room).others}</h2><Link className="link" to="/collections">See all collections</Link></div>
+        <CollectionCards room={c.room} skip={c.slug} as="h3" />
       </section>
     </div>
   );

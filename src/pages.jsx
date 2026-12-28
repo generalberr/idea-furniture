@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link, Navigate, useLocation, useParams } from "react-router-dom";
-import { useShop, money, waLink, photoFor, parseDims, requestText, designLink, SHOW_PRICES } from "./data";
+import { useShop, money, waLink, photoFor, parseDims, requestText, designLink, SHOW_PRICES, HOME_COLLECTIONS } from "./data";
 import { Pic, ProductCard, CardSkeletons, QuoteForm, Lightbox, WhatsAppIcon, useQuote, useTitle } from "./site";
 import { FabricLibrary, FabricPicker, FabricStrip, Swatch, useFabrics, fabricName, TYPE_LABEL } from "./fabrics";
 import { RoomCards, CollectionCards } from "./shop";
@@ -152,9 +152,9 @@ export function Home() {
               <h2 className="h2">Collections</h2>
               <p className="lead">Pieces drawn to belong together. Take the whole room or start with one.</p>
             </div>
-            <Link className="link" to="/collections">See the collections</Link>
+            <Link className="link" to="/collections">See all collections</Link>
           </div>
-          <CollectionCards as="h3" />
+          <CollectionCards only={HOME_COLLECTIONS} as="h3" />
         </div>
       </section>
 

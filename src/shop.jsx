@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
 import { useShop, ROOMS, SETS, COLLECTION_ROOMS, LOOKS, designLink, waLink, requestText } from "./data";
 import { Pic, ProductCard, CardSkeletons, WhatsAppIcon, useQuote, useTitle, useHashScroll } from "./site";
@@ -192,16 +192,42 @@ export function Collections() {
 /** "a 3-seater sofa, 2 armchairs and a coffee table" */
 const inWords = (set) => (SETS[set] || []).map((s) => (s.qty > 1 ? `${s.qty} ${s.label.toLowerCase()}s` : s.label.toLowerCase())).join(", ").replace(/, ([^,]*)$/, " and $1");
 
+/** A living room comes in more than one way: as a set of sofas, or as a corner sofa. One button for each, with its photo. */
+function Ways({ list, now, onPick }) {
+  return (
+    <div className="ways" role="group" aria-label="Choose how you want it">
+      {list.map((w) => (
+        <button key={w.id} type="button" className="way" aria-pressed={w.id === now.id} onClick={() => onPick(w.id)}>
+          <Pic src={w.photos[0].photo} alt="" />
+          <span><b>{w.name}</b><small>{w.has}</small></span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function CollectionPage() {
   const { slug } = useParams();
   const { loading, collections, settings } = useShop();
   const openQuote = useQuote();
+  const [params, setParams] = useSearchParams();
+  const [tone, setTone] = useState("");
+  const pic = useRef(null);
   const c = collections.find((x) => x.slug === slug);
   useTitle(c ? `The ${c.name} collection` : "Collections");
+  useEffect(() => setTone(""), [slug]);
   if (loading) return <div className="wrap" style={{ paddingBlock: 60 }}><CardSkeletons n={3} /></div>;
   if (!c) return <Navigate to="/collections" replace />;
   const design = c.design || (c.set && designLink(c.set));
-  const context = { piece: c.set ? c.set.name : c.quote || `${c.name} Sofa`, photo: c.photo };
+  // the way you chose (the set, the corner sofa) and the colour it is shown in; a colour stays on when the other way has it too
+  const way = c.ways && (c.ways.find((w) => w.id === params.get("as")) || c.ways[0]);
+  const shown = way && (way.photos.find((x) => x.n === tone) || way.photos[0]);
+  // on a phone the photo sits above the buttons: bring it back into view, so the choice shows
+  const showPic = () => { const y = pic.current ? pic.current.getBoundingClientRect().top : 0; if (y < 70) window.scrollBy({ top: y - 84, behavior: "smooth" }); };
+  const pickWay = (id) => { setParams(id === c.ways[0].id ? {} : { as: id }, { replace: true }); showPic(); };
+  const context = way
+    ? { piece: way.quote, finish: shown.n, photo: shown.photo }
+    : { piece: c.set ? c.set.name : c.quote || `${c.name} Sofa`, photo: c.photo };
   const wa = waLink(settings.whatsapp, requestText({ ...context, kind: "quote" }) + `\n${window.location.href}`);
   const whole = c.set && !/collection$/i.test(c.set.name) ? inWords(c.set.name) : "";
   return (
@@ -209,21 +235,35 @@ export function CollectionPage() {
       <nav className="crumbs" aria-label="Breadcrumb">
         <Link to="/collections">Collections</Link><span>/</span><span aria-current="page">{c.name}</span>
       </nav>
-      <article className="cpage">
-        <span className="cpage__pic"><Pic src={c.photo} alt={`The ${c.name} collection`} eager /></span>
+      <article className={`cpage${way ? " cpage--ways" : ""}`}>
+        <span className="cpage__pic" ref={pic}><Pic key={way ? shown.photo : c.photo} src={way ? shown.photo : c.photo} alt={way ? `${way.quote} in ${shown.n.toLowerCase()}` : `The ${c.name} collection`} eager /></span>
         <div className="cpage__info">
           <h1 className="h1">{c.name}</h1>
           <p className="lead">{c.desc || (c.set && c.set.desc) || c.line}</p>
           {whole && <p className="muted cpage__whole"><b>The room in the photo:</b> {whole}.</p>}
+          {way && <Ways list={c.ways} now={way} onPick={pickWay} />}
+          {way && way.photos.length > 1 && (
+            <div className="option">
+              <span className="option__label">Fabric: <span>{shown.n}</span></span>
+              <div className="swatches">
+                {way.photos.map((x) => <button key={x.n} type="button" className="swatch" style={{ background: x.h }} aria-pressed={x === shown} aria-label={x.n} title={x.n} onClick={() => { setTone(x.n); showPic(); }} />)}
+              </div>
+            </div>
+          )}
           <div className="btn-row">
-            <button className="btn" onClick={() => openQuote(context)}>Request a quote</button>
+            <button className="btn" onClick={() => openQuote(context)}>{way ? way.ask : "Request a quote"}</button>
             {design && <Link className="btn btn--ghost" to={design}>Design it your way</Link>}
             {wa && <a className="btn btn--ghost" href={wa} target="_blank" rel="noreferrer"><WhatsAppIcon /> WhatsApp</a>}
           </div>
         </div>
       </article>
       <section className="section section--tight" style={{ paddingTop: 0 }}>
-        <div className="section__head"><h2 className="h2">The {c.pieces.length} pieces</h2></div>
+        <div className="section__head">
+          <div>
+            <h2 className="h2">{way ? "Or take one piece" : `The ${c.pieces.length} pieces`}</h2>
+            {way && <p className="lead">You can order each piece by itself. Open one to choose its size and fabric.</p>}
+          </div>
+        </div>
         <Grid list={c.pieces} />
       </section>
       <section className="section section--tight" style={{ paddingTop: 0 }}>

@@ -260,6 +260,17 @@ main.main--flush { padding-top: 0; }
 .cpage__whole { margin-top: 18px; max-width: 34em; }
 .cpage__whole b { font-weight: 500; color: var(--ink); }
 .cpage .btn-row { margin-top: 28px; }
+/* a living room: the set or the corner sofa */
+.cpage--ways { align-items: start; }
+.cpage--ways .cpage__pic { position: sticky; top: calc(var(--header) + 20px); }
+.ways { display: grid; gap: 10px; margin-top: 26px; }
+.way { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 16px; align-items: center; text-align: left; padding: 8px; border: 1px solid var(--line-strong); border-radius: 2px; background: transparent; transition: border-color .15s, box-shadow .15s; }
+.way:hover { border-color: var(--ink); }
+.way[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.way .pic { aspect-ratio: 3 / 2; }
+.way b { display: block; font-weight: 500; color: var(--ink); }
+.way small { display: block; margin-top: 3px; font-size: 0.88rem; line-height: 1.45; color: var(--ink-2); }
+.cpage--ways .option { margin-top: 22px; }
 .mats { display: grid; gap: clamp(28px, 3vw, 44px); }
 
 /* ---------- process ---------- */
@@ -673,7 +684,7 @@ button.row:hover, .row[aria-current="true"] { background: var(--paper); }
   .rcards > li:nth-child(-n+2) { grid-column: 1 / -1; }
   .woods { grid-template-columns: 1fr 1fr; }
   .voices, .promise { grid-template-columns: 1fr; }
-  .gallery { position: static; }
+  .gallery, .cpage--ways .cpage__pic { position: static; }
   .piece { padding-top: 12px; }
   .buybar { display: grid; grid-template-columns: 1fr auto; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; background: rgba(244, 241, 237, .97); border-top: 1px solid var(--line); padding: 10px var(--pad) calc(10px + env(safe-area-inset-bottom)); backdrop-filter: blur(8px); }
   .buybar > :only-child { grid-column: 1 / -1; }

@@ -2843,5 +2843,597 @@
         "photo": "/aurora-wardrobe-open.jpg"
       }
     ]
+  },
+  {
+    "id": 1103,
+    "cat": "Living Room",
+    "name": "Regal 3-Seater Sofa",
+    "mat": "Velvet, solid walnut base",
+    "price": 0,
+    "wide": true,
+    "desc": "A big sofa for three. The wide arms and the front are deeply buttoned all over, while the seat and the loose back cushions are smooth and soft. It stands on a slim base of dark walnut. You choose the fabric.",
+    "dims": "W235 × D100 × H78 cm",
+    "sizes": [
+      "215 cm",
+      "235 cm",
+      "255 cm"
+    ],
+    "colors": [
+      {
+        "n": "Sand beige velvet",
+        "h": "#B99676",
+        "photo": "/regal-3.jpg"
+      },
+      {
+        "n": "Bottle green velvet",
+        "h": "#1C4A2B",
+        "photo": "/regal-3-green.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the living room set",
+        "photo": "/regal-set.jpg"
+      },
+      {
+        "n": "Close-up of the buttons",
+        "photo": "/regal-close.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1104,
+    "cat": "Living Room",
+    "name": "Regal 2-Seater Sofa",
+    "mat": "Velvet, solid walnut base",
+    "price": 0,
+    "wide": true,
+    "desc": "The smaller sofa of the set, for two. It has the same wide buttoned arms, smooth seat cushions and slim walnut base as the 3-seater. You choose the fabric.",
+    "dims": "W180 × D100 × H78 cm",
+    "sizes": [
+      "160 cm",
+      "180 cm",
+      "200 cm"
+    ],
+    "colors": [
+      {
+        "n": "Sand beige velvet",
+        "h": "#B99676",
+        "photo": "/regal-2.jpg"
+      },
+      {
+        "n": "Bottle green velvet",
+        "h": "#1C4A2B",
+        "photo": "/regal-2-green.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the living room set",
+        "photo": "/regal-set.jpg"
+      },
+      {
+        "n": "Close-up of the buttons",
+        "photo": "/regal-close.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1105,
+    "cat": "Living Room",
+    "name": "Regal Armchair",
+    "mat": "Velvet, solid walnut base",
+    "price": 0,
+    "wide": true,
+    "desc": "A deep armchair with buttoned arms all around you, one thick seat cushion and one big loose back cushion. The living room set has two of them. You choose the fabric.",
+    "dims": "W112 × D98 × H78 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Sand beige velvet",
+        "h": "#B99676",
+        "photo": "/regal-1.jpg"
+      },
+      {
+        "n": "Bottle green velvet",
+        "h": "#1C4A2B",
+        "photo": "/regal-1-green.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the living room set",
+        "photo": "/regal-set.jpg"
+      },
+      {
+        "n": "Close-up of the buttons",
+        "photo": "/regal-close.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1106,
+    "cat": "Living Room",
+    "name": "Regal Corner Sofa",
+    "mat": "Velvet, solid walnut base",
+    "price": 0,
+    "wide": true,
+    "desc": "Two equal sides with two deep seats on each, and a wide buttoned arm at both ends. A row of big loose cushions runs along the back, and it stands on the same slim walnut base as the rest of the set. You choose the fabric.",
+    "dims": "W285 × D285 × H78 cm",
+    "sizes": [
+      "255 × 255 cm",
+      "285 × 285 cm",
+      "285 × 315 cm"
+    ],
+    "colors": [
+      {
+        "n": "Sand beige velvet",
+        "h": "#B99676",
+        "photo": "/regal-corner.jpg"
+      },
+      {
+        "n": "Bottle green velvet",
+        "h": "#1C4A2B",
+        "photo": "/regal-corner-green.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In a living room, with the table",
+        "photo": "/regal-corner-room.jpg"
+      },
+      {
+        "n": "Close-up of the buttons",
+        "photo": "/regal-close.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1107,
+    "cat": "Living Room",
+    "name": "Regal Table",
+    "mat": "Solid walnut top, velvet, brass-coloured legs",
+    "price": 0,
+    "wide": true,
+    "desc": "A low table with soft buttoned sides in the same velvet as the sofas. The top is a flat tray of dark walnut, so cups and books stand straight. It goes with the set and with the corner sofa.",
+    "dims": "W115 × D75 × H42 cm",
+    "sizes": [
+      "100 × 65 cm",
+      "115 × 75 cm",
+      "130 × 80 cm"
+    ],
+    "colors": [
+      {
+        "n": "Sand beige and walnut",
+        "h": "#8A6A4E",
+        "photo": "/regal-table.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the living room set",
+        "photo": "/regal-set.jpg"
+      },
+      {
+        "n": "In a living room, with the table",
+        "photo": "/regal-corner-room.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1108,
+    "cat": "Living Room",
+    "name": "Regal Lounge Sofa",
+    "mat": "Velvet, solid walnut base",
+    "price": 0,
+    "wide": true,
+    "desc": "A wide sofa with a long seat on one side and a big matching footstool for the other. Push the footstool in and the whole sofa becomes one soft place to lie down. Pull it out and you have a corner sofa with a separate footstool. We build it with the long seat on the left or the right. You choose the fabric.",
+    "dims": "W285 × D185 × H78 cm",
+    "sizes": [
+      "255 cm",
+      "285 cm",
+      "315 cm"
+    ],
+    "colors": [
+      {
+        "n": "Sand beige velvet",
+        "h": "#B99676",
+        "photo": "/regal-lounge.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In a living room, with the footstool pushed in",
+        "photo": "/regal-lounge-room.jpg"
+      },
+      {
+        "n": "With the footstool pulled out",
+        "photo": "/regal-lounge-open.jpg"
+      },
+      {
+        "n": "Close-up of the buttons",
+        "photo": "/regal-close.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1113,
+    "cat": "Living Room",
+    "name": "Cocoa 3-Seater Sofa",
+    "mat": "Fully upholstered in velvet, brass-coloured metal legs",
+    "price": 0,
+    "wide": true,
+    "desc": "A sofa for three with wide soft ribs that run over the back and the arms. One slim gold line on the front of each arm goes down to the floor and turns into the leg, so the whole sofa looks light. You choose the fabric.",
+    "dims": "W240 × D98 × H80 cm",
+    "sizes": [
+      "220 cm",
+      "240 cm",
+      "260 cm"
+    ],
+    "colors": [
+      {
+        "n": "Light cocoa velvet",
+        "h": "#8A684C",
+        "photo": "/cocoa-3.jpg"
+      },
+      {
+        "n": "Ivory velvet",
+        "h": "#DDC8AD",
+        "photo": "/cocoa-3-ivory.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the living room set",
+        "photo": "/cocoa-set.jpg"
+      },
+      {
+        "n": "Close-up of the ribs and the gold line",
+        "photo": "/cocoa-close.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1114,
+    "cat": "Living Room",
+    "name": "Cocoa 2-Seater Sofa",
+    "mat": "Fully upholstered in velvet, brass-coloured metal legs",
+    "price": 0,
+    "wide": true,
+    "desc": "The smaller sofa of the set, for two. It has the same soft ribs and the same slim gold line that becomes the leg. You choose the fabric.",
+    "dims": "W185 × D98 × H80 cm",
+    "sizes": [
+      "165 cm",
+      "185 cm",
+      "205 cm"
+    ],
+    "colors": [
+      {
+        "n": "Light cocoa velvet",
+        "h": "#8A684C",
+        "photo": "/cocoa-2.jpg"
+      },
+      {
+        "n": "Ivory velvet",
+        "h": "#DDC8AD",
+        "photo": "/cocoa-2-ivory.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the living room set",
+        "photo": "/cocoa-set.jpg"
+      },
+      {
+        "n": "Close-up of the ribs and the gold line",
+        "photo": "/cocoa-close.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1115,
+    "cat": "Living Room",
+    "name": "Cocoa Armchair",
+    "mat": "Fully upholstered in velvet, brass-coloured metal legs",
+    "price": 0,
+    "wide": true,
+    "desc": "An armchair with the same ribbed back and arms as the sofas, one deep seat cushion and slim gold legs. The living room set has two of them. You choose the fabric.",
+    "dims": "W112 × D95 × H80 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Light cocoa velvet",
+        "h": "#8A684C",
+        "photo": "/cocoa-1.jpg"
+      },
+      {
+        "n": "Ivory velvet",
+        "h": "#DDC8AD",
+        "photo": "/cocoa-1-ivory.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the living room set",
+        "photo": "/cocoa-set.jpg"
+      },
+      {
+        "n": "Close-up of the ribs and the gold line",
+        "photo": "/cocoa-close.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1116,
+    "cat": "Living Room",
+    "name": "Cocoa Corner Sofa",
+    "mat": "Fully upholstered in velvet, brass-coloured metal legs",
+    "price": 0,
+    "wide": true,
+    "desc": "Two equal sides with two deep seats on each. The soft ribs run along the whole back and over the arm at both ends, and the sofa stands on the same slim gold legs as the rest of the set. You choose the fabric.",
+    "dims": "W290 × D290 × H80 cm",
+    "sizes": [
+      "260 × 260 cm",
+      "290 × 290 cm",
+      "290 × 320 cm"
+    ],
+    "colors": [
+      {
+        "n": "Light cocoa velvet",
+        "h": "#8A684C",
+        "photo": "/cocoa-corner.jpg"
+      },
+      {
+        "n": "Ivory velvet",
+        "h": "#DDC8AD",
+        "photo": "/cocoa-corner-ivory.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In a living room, with the table",
+        "photo": "/cocoa-corner-room.jpg"
+      },
+      {
+        "n": "Close-up of the ribs and the gold line",
+        "photo": "/cocoa-close.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1117,
+    "cat": "Living Room",
+    "name": "Cocoa Coffee Table",
+    "mat": "Cream marble, brass-coloured metal frame",
+    "price": 0,
+    "wide": true,
+    "desc": "A thin top of light cream marble on a slim gold frame with soft corners. It goes with the set and with the corner sofa.",
+    "dims": "W120 × D70 × H40 cm",
+    "sizes": [
+      "100 × 60 cm",
+      "120 × 70 cm",
+      "140 × 80 cm"
+    ],
+    "colors": [
+      {
+        "n": "Cream marble and gold",
+        "h": "#D9C9AE",
+        "photo": "/cocoa-table.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the living room set",
+        "photo": "/cocoa-set.jpg"
+      },
+      {
+        "n": "In a living room, with the table",
+        "photo": "/cocoa-corner-room.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1118,
+    "cat": "Living Room",
+    "name": "Cocoa Ribbed Table",
+    "mat": "Fully upholstered in velvet, glass top",
+    "price": 0,
+    "wide": true,
+    "desc": "A soft, heavier table with the same wide ribs as the sofas. A clear glass top lies inside the padded edge. Choose it instead of the marble table, or use both.",
+    "dims": "W110 × D70 × H40 cm",
+    "sizes": [
+      "100 × 60 cm",
+      "110 × 70 cm",
+      "130 × 80 cm"
+    ],
+    "colors": [
+      {
+        "n": "Light cocoa and glass",
+        "h": "#A08466",
+        "photo": "/cocoa-ribbed.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In front of the sofa",
+        "photo": "/cocoa-ribbed-room.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1123,
+    "cat": "Living Room",
+    "name": "Baron 3-Seater Sofa",
+    "mat": "Velvet, smoked oak feet",
+    "price": 0,
+    "wide": true,
+    "desc": "A deep, classic sofa for three with big round arms. One thick ribbed roll runs over the arms and the back without a break. It has two long, smooth seat cushions and turned feet in dark smoked oak. You choose the fabric.",
+    "dims": "W240 × D100 × H76 cm",
+    "sizes": [
+      "220 cm",
+      "240 cm",
+      "260 cm"
+    ],
+    "colors": [
+      {
+        "n": "Stone grey velvet",
+        "h": "#8B7A69",
+        "photo": "/baron-3.jpg"
+      },
+      {
+        "n": "Midnight blue velvet",
+        "h": "#152650",
+        "photo": "/baron-3-blue.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the living room set",
+        "photo": "/baron-set.jpg"
+      },
+      {
+        "n": "Close-up of the round arm",
+        "photo": "/baron-close.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1124,
+    "cat": "Living Room",
+    "name": "Baron 2-Seater Sofa",
+    "mat": "Velvet, smoked oak feet",
+    "price": 0,
+    "wide": true,
+    "desc": "The smaller sofa of the set, for two. The same thick ribbed roll goes all the way around it, and it stands on the same dark turned feet. You choose the fabric.",
+    "dims": "W190 × D100 × H76 cm",
+    "sizes": [
+      "170 cm",
+      "190 cm",
+      "210 cm"
+    ],
+    "colors": [
+      {
+        "n": "Stone grey velvet",
+        "h": "#8B7A69",
+        "photo": "/baron-2.jpg"
+      },
+      {
+        "n": "Midnight blue velvet",
+        "h": "#152650",
+        "photo": "/baron-2-blue.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the living room set",
+        "photo": "/baron-set.jpg"
+      },
+      {
+        "n": "Close-up of the round arm",
+        "photo": "/baron-close.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1125,
+    "cat": "Living Room",
+    "name": "Baron Armchair",
+    "mat": "Velvet, smoked oak feet",
+    "price": 0,
+    "wide": true,
+    "desc": "A round, deep club armchair. The ribbed roll wraps around you from one arm to the other, with one thick seat cushion inside. The living room set has two of them. You choose the fabric.",
+    "dims": "W115 × D98 × H76 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Stone grey velvet",
+        "h": "#8B7A69",
+        "photo": "/baron-1.jpg"
+      },
+      {
+        "n": "Midnight blue velvet",
+        "h": "#152650",
+        "photo": "/baron-1-blue.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the living room set",
+        "photo": "/baron-set.jpg"
+      },
+      {
+        "n": "Close-up of the round arm",
+        "photo": "/baron-close.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1126,
+    "cat": "Living Room",
+    "name": "Baron Corner Sofa",
+    "mat": "Velvet, smoked oak feet",
+    "price": 0,
+    "wide": true,
+    "desc": "Two equal sides joined by a corner seat. The thick ribbed roll runs all the way around, from the round arm at one end to the round arm at the other. You choose the fabric.",
+    "dims": "W290 × D290 × H76 cm",
+    "sizes": [
+      "260 × 260 cm",
+      "290 × 290 cm",
+      "290 × 320 cm"
+    ],
+    "colors": [
+      {
+        "n": "Stone grey velvet",
+        "h": "#8B7A69",
+        "photo": "/baron-corner.jpg"
+      },
+      {
+        "n": "Midnight blue velvet",
+        "h": "#152650",
+        "photo": "/baron-corner-blue.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In a living room, with the table",
+        "photo": "/baron-corner-room.jpg"
+      },
+      {
+        "n": "Close-up of the round arm",
+        "photo": "/baron-close.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1127,
+    "cat": "Living Room",
+    "name": "Baron Table",
+    "mat": "Smoked oak top, velvet, smoked oak feet",
+    "price": 0,
+    "wide": true,
+    "desc": "A low table with round corners. The sides are padded and ribbed like the sofas, and the top is a flat panel of dark smoked oak. It goes with the set and with the corner sofa.",
+    "dims": "W110 × D70 × H40 cm",
+    "sizes": [
+      "100 × 60 cm",
+      "110 × 70 cm",
+      "130 × 80 cm"
+    ],
+    "colors": [
+      {
+        "n": "Stone grey and smoked oak",
+        "h": "#6F6258",
+        "photo": "/baron-table.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the living room set",
+        "photo": "/baron-set.jpg"
+      },
+      {
+        "n": "In a living room, with the table",
+        "photo": "/baron-corner-room.jpg"
+      }
+    ]
   }
 ]

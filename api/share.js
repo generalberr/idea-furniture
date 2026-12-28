@@ -10,6 +10,9 @@ const ADDED = require("../src/added.json").map((p) => ({ id: p.id, name: p.name,
 
 // the collections, as on the site (src/data.js)
 const COLLECTIONS = {
+  regal: ["Regal", "Buttoned beige velvet and dark walnut, as a set or as a corner sofa.", "/regal-set.jpg"],
+  baron: ["Baron", "Stone grey velvet with big round arms, as a set or as a corner sofa.", "/baron-set.jpg"],
+  cocoa: ["Cocoa", "Light brown velvet with soft ribs and slim gold legs, as a set or as a corner sofa.", "/cocoa-set.jpg"],
   garnet: ["Garnet", "Curved bouclé, dark marble and wine red, for the living and the dining room.", "/garnet-all.jpg"],
   alba: ["Alba", "A soft, padded bedroom in cream bouclé, walnut and brass.", "/alba-set.jpg"],
   pearl: ["Pearl", "A light, classic bedroom in cream velvet, ivory and walnut.", "/pearl-set.jpg"],

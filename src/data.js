@@ -235,10 +235,10 @@ export const SHOW_PRICES = false;
 
 /** The kinds of furniture. `pieces` sets the order they are shown in; anything added later joins at the end. */
 export const TYPES = {
-  "sofas": { name: "Sofas", one: "sofa", pieces: ["Garnet Sofa", "Arc Sofa", "Curve Sofa", "Bonbon Duo Sofa", "Bonbon Bloom Sofa", "Bonbon Moss Sofa", "Bonbon Mosaic Sofa"] },
-  "corner-sofas": { name: "Corner sofas", one: "corner sofa", pieces: ["Drift Corner Sofa", "Dune Corner Sofa", "Opal Corner Sofa", "Curved Bouclé Corner II", "Curved Bouclé Corner I", "Classic L Corner Sofa", "Clean L Corner Sofa", "Deep L Corner Sofa", "Grand U-Shape Sofa"] },
-  "armchairs": { name: "Armchairs and poufs", pieces: ["Curve Armchair", "Garnet Armchair", "Opal Armchair", "Opal Pouf"] },
-  "coffee-tables": { name: "Coffee and side tables", pieces: ["Column Coffee Table", "Curve Coffee Table", "Garnet Coffee Tables", "Opal Coffee Tables", "Garnet Side Table"] },
+  "sofas": { name: "Sofas", one: "sofa", pieces: ["Regal 3-Seater Sofa", "Baron 3-Seater Sofa", "Cocoa 3-Seater Sofa", "Garnet Sofa", "Arc Sofa", "Curve Sofa", "Regal 2-Seater Sofa", "Baron 2-Seater Sofa", "Cocoa 2-Seater Sofa", "Bonbon Duo Sofa", "Bonbon Bloom Sofa", "Bonbon Moss Sofa", "Bonbon Mosaic Sofa"] },
+  "corner-sofas": { name: "Corner sofas", one: "corner sofa", pieces: ["Regal Corner Sofa", "Baron Corner Sofa", "Cocoa Corner Sofa", "Regal Lounge Sofa", "Drift Corner Sofa", "Dune Corner Sofa", "Opal Corner Sofa", "Curved Bouclé Corner II", "Curved Bouclé Corner I", "Classic L Corner Sofa", "Clean L Corner Sofa", "Deep L Corner Sofa", "Grand U-Shape Sofa"] },
+  "armchairs": { name: "Armchairs and poufs", pieces: ["Regal Armchair", "Baron Armchair", "Cocoa Armchair", "Curve Armchair", "Garnet Armchair", "Opal Armchair", "Opal Pouf"] },
+  "coffee-tables": { name: "Coffee and side tables", pieces: ["Regal Table", "Baron Table", "Cocoa Coffee Table", "Cocoa Ribbed Table", "Column Coffee Table", "Curve Coffee Table", "Garnet Coffee Tables", "Opal Coffee Tables", "Garnet Side Table"] },
   "tv-units": { name: "TV units", pieces: ["Walnut Media Wall", "Noir Media Wall", "Oak Media Wall", "Ash Media Wall"] },
   "lamps-and-rugs": { name: "Lamps and rugs", pieces: ["Garnet Floor Lamp", "Garnet Table Lamp", "Garnet Rug"] },
   "dining-tables": { name: "Dining tables", pieces: ["Garnet Dining Table", "Column Dining Table"] },
@@ -274,10 +274,33 @@ export const LOOKS = [
   { slug: "dark", name: "Dark colours" },
   { slug: "wood", name: "Wood" },
 ];
-export const HOME_COLLECTIONS = ["garnet", "alba", "curve", "raven", "opal", "hazel"];
+export const HOME_COLLECTIONS = ["garnet", "alba", "regal", "raven", "opal", "hazel"];
 
-/** Families of pieces in one design. `set` is the piece in the catalogue that stands for the whole room. */
+/** Families of pieces in one design. `set` is the piece in the catalogue that stands for the whole room.
+ *  `ways` are the ways a living room is sold together: as a set, as a corner sofa. `sofa` names the piece that is that way. */
 export const COLLECTIONS = [
+  { slug: "regal", room: "living", name: "Regal", photo: "/regal-set.jpg", line: "Buttoned beige velvet and dark walnut, as a set or as a corner sofa.",
+    desc: "A grand living room with deep buttons on the arms and along the front, soft smooth seats and big loose cushions. Everything stands on a slim base of dark walnut, and the table has a walnut tray as its top.",
+    ways: [
+      { id: "set", name: "The living room set", quote: "Regal Living Room Set", ask: "Ask for a quote for the set", has: "A 3-seater, a 2-seater, two armchairs and the table.", photos: [{ n: "Sand beige velvet", h: "#B99676", photo: "/regal-set.jpg" }, { n: "Bottle green velvet", h: "#1C4A2B", photo: "/regal-set-green.jpg" }] },
+      { id: "corner", name: "The corner sofa", quote: "Regal Corner Sofa with table", ask: "Ask for a quote for the corner sofa", has: "One big corner sofa and the same table.", sofa: "Regal Corner Sofa", photos: [{ n: "Sand beige velvet", h: "#B99676", photo: "/regal-corner-room.jpg" }, { n: "Bottle green velvet", h: "#1C4A2B", photo: "/regal-corner-room-green.jpg" }] },
+      { id: "lounge", name: "The lounge sofa", quote: "Regal Lounge Sofa", ask: "Ask for a quote for the lounge sofa", has: "With a long seat on one side and a big footstool that fills the other, so you can lie down on it.", sofa: "Regal Lounge Sofa", photos: [{ n: "Sand beige velvet", h: "#B99676", photo: "/regal-lounge-room.jpg" }] },
+    ],
+    pieces: ["Regal 3-Seater Sofa", "Regal 2-Seater Sofa", "Regal Armchair", "Regal Corner Sofa", "Regal Table", "Regal Lounge Sofa"] },
+  { slug: "baron", room: "living", name: "Baron", photo: "/baron-set.jpg", line: "Stone grey velvet with big round arms, as a set or as a corner sofa.",
+    desc: "A classic club sofa without the buttons. One thick, soft roll runs over the arms and the back, with wide ribs all along it. The seats are deep and smooth, and everything stands on small turned feet in dark oak.",
+    ways: [
+      { id: "set", name: "The living room set", quote: "Baron Living Room Set", ask: "Ask for a quote for the set", has: "A 3-seater, a 2-seater, two armchairs and the table.", photos: [{ n: "Stone grey velvet", h: "#8B7A69", photo: "/baron-set.jpg" }, { n: "Midnight blue velvet", h: "#152650", photo: "/baron-set-blue.jpg" }] },
+      { id: "corner", name: "The corner sofa", quote: "Baron Corner Sofa with table", ask: "Ask for a quote for the corner sofa", has: "One big corner sofa and the same table.", sofa: "Baron Corner Sofa", photos: [{ n: "Stone grey velvet", h: "#8B7A69", photo: "/baron-corner-room.jpg" }, { n: "Midnight blue velvet", h: "#152650", photo: "/baron-corner-room-blue.jpg" }] },
+    ],
+    pieces: ["Baron 3-Seater Sofa", "Baron 2-Seater Sofa", "Baron Armchair", "Baron Corner Sofa", "Baron Table"] },
+  { slug: "cocoa", room: "living", name: "Cocoa", photo: "/cocoa-set.jpg", line: "Light brown velvet with soft ribs and slim gold legs, as a set or as a corner sofa.",
+    desc: "A light, modern living room in soft brown velvet. Wide ribs run over the backs and the arms, and one slim gold line on the front of each arm goes down and becomes the leg.",
+    ways: [
+      { id: "set", name: "The living room set", quote: "Cocoa Living Room Set", ask: "Ask for a quote for the set", has: "A 3-seater, a 2-seater, two armchairs and the table.", photos: [{ n: "Light cocoa velvet", h: "#8A684C", photo: "/cocoa-set.jpg" }, { n: "Ivory velvet", h: "#DDC8AD", photo: "/cocoa-set-ivory.jpg" }] },
+      { id: "corner", name: "The corner sofa", quote: "Cocoa Corner Sofa with table", ask: "Ask for a quote for the corner sofa", has: "One big corner sofa and the same table.", sofa: "Cocoa Corner Sofa", photos: [{ n: "Light cocoa velvet", h: "#8A684C", photo: "/cocoa-corner-room.jpg" }, { n: "Ivory velvet", h: "#DDC8AD", photo: "/cocoa-corner-room-ivory.jpg" }] },
+    ],
+    pieces: ["Cocoa 3-Seater Sofa", "Cocoa 2-Seater Sofa", "Cocoa Armchair", "Cocoa Corner Sofa", "Cocoa Coffee Table", "Cocoa Ribbed Table"] },
   { slug: "garnet", room: "living", name: "Garnet", set: "Garnet Collection", photo: "/garnet-all.jpg", line: "Curved bouclé, dark marble and wine red, for the living and the dining room.",
     pieces: ["Garnet Sofa", "Garnet Armchair", "Garnet Coffee Tables", "Garnet Side Table", "Garnet Dining Table", "Garnet Dining Armchair", "Garnet Dining Chair", "Garnet Sideboard", "Garnet Floor Lamp", "Garnet Table Lamp", "Garnet Rug"] },
   { slug: "curve", room: "living", name: "Curve", set: "Curve Living Room Set", photo: "/room-curve.jpg", line: "Open frames in solid walnut or oak, for every room in the house.",

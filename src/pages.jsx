@@ -280,10 +280,11 @@ export function Piece() {
   const big = view ? viewPhoto(view) : photo;
   const pickFinish = (i) => { setCi(i); setVi(-1); };
   const woodless = /fully upholstered|metal|\brug\b|wine-red finish|mirror-glass/i.test(p.mat); // no bare wood in sight, so none to choose
-  const upholstered = UPHOLSTERY.test(`${p.name} ${p.mat} ${p.cat === "Bedroom" || p.cat === "Dining" || p.cat === "Office" ? "" : p.desc}`);
+  const upholstered = UPHOLSTERY.test(`${p.name} ${p.mat} ${p.cat === "Bedroom" || p.cat === "Dining" || p.cat === "Office" || p.type === "coffee-tables" ? "" : p.desc}`);
   const context = { piece: p.name, finish: color.n, size: activeSize, photo, fabric: fabric ? fabricName(fabric) : undefined, wood: wood ? woodName(wood.w, wood.f) : undefined };
   const wa = waLink(settings.whatsapp, requestText({ ...context, kind: "quote" }) + `\n${window.location.href}`);
   const partOf = collections.find((c) => c.pieces.some((x) => x.name === p.name));
+  const way = partOf && partOf.ways && partOf.ways.find((w) => w.sofa === p.name); // a corner sofa opens its own way of the collection
   const design = designLink(p, activeSize);
   const room = rooms.find((x) => x.slug === p.room);
   const kind = room && room.types.find((t) => t.slug === p.type);
@@ -437,8 +438,8 @@ export function Piece() {
 
       {partOf && (
         <section className="section section--tight" style={{ paddingTop: 0 }}>
-          <Link className="partof" to={`/collections/${partOf.slug}`}>
-            <span className="partof__pic"><Pic src={partOf.photo} alt={`The ${partOf.name} collection`} /></span>
+          <Link className="partof" to={`/collections/${partOf.slug}${way ? `?as=${way.id}` : ""}`}>
+            <span className="partof__pic"><Pic src={way ? way.photos[0].photo : partOf.photo} alt={`The ${partOf.name} collection`} /></span>
             <span className="partof__text">
               <span className="h2">Part of the {partOf.name} collection</span>
               <span className="lead">{partOf.line}</span>

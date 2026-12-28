@@ -245,9 +245,9 @@ export const TYPES = {
   "dining-chairs": { name: "Dining chairs", pieces: ["Stave Dining Chair", "Garnet Dining Armchair", "Garnet Dining Chair", "Curve Dining Chair"] },
   "sideboards": { name: "Sideboards", pieces: ["Garnet Sideboard"], also: ["Ash Sideboard"] },
   "kitchens": { name: "Full kitchens", pieces: ["Ridge Kitchen"] },
-  "beds": { name: "Beds", pieces: ["Alba Bed", "Pearl Bed", "Jade Bed", "Dusk Bed", "Quill Bed", "Walnut Curved Bed", "Walnut Boho Bed", "Walnut Platform Bed", "Walnut Room Bed", "Oak Tufted Bed", "Oak Upholstered Bed", "Oak Wide Bed"] },
-  "dressers": { name: "Dressers and bedside tables", pieces: ["Alba Bedside Cabinet", "Pearl Bedside Cabinet", "Jade Bedside Cabinet", "Dusk Wide Chest", "Dusk Tall Chest", "Dusk Bedside Table", "Quill Wide Chest", "Quill Dressing Table", "Quill Bedside Table", "Curve Bedside Table", "Walnut Double Dresser", "Walnut Low Dresser", "Walnut Mid Dresser", "Oak Grand Dresser", "Ash Wide Dresser"] },
-  "wardrobes": { name: "Wardrobes", pieces: ["Alba Wardrobe", "Pearl Wardrobe", "Jade Wardrobe", "Dusk Wardrobe", "Quill Wardrobe"] },
+  "beds": { name: "Beds", pieces: ["Alba Bed", "Pearl Bed", "Jade Bed", "Luna Bed", "Onyx Bed", "Topaz Bed", "Frost Bed", "Agate Bed", "Dusk Bed", "Quill Bed", "Walnut Curved Bed", "Walnut Boho Bed", "Walnut Platform Bed", "Walnut Room Bed", "Oak Tufted Bed", "Oak Upholstered Bed", "Oak Wide Bed"] },
+  "dressers": { name: "Dressers and bedside tables", pieces: ["Alba Bedside Cabinet", "Pearl Bedside Cabinet", "Jade Bedside Cabinet", "Luna Bedside Cabinet", "Onyx Bedside Cabinet", "Topaz Bedside Cabinet", "Frost Bedside Cabinet", "Agate Bedside Cabinet", "Dusk Wide Chest", "Dusk Tall Chest", "Dusk Bedside Table", "Quill Wide Chest", "Quill Dressing Table", "Quill Bedside Table", "Curve Bedside Table", "Walnut Double Dresser", "Walnut Low Dresser", "Walnut Mid Dresser", "Oak Grand Dresser", "Ash Wide Dresser"] },
+  "wardrobes": { name: "Wardrobes", pieces: ["Alba Wardrobe", "Pearl Wardrobe", "Jade Wardrobe", "Luna Wardrobe", "Onyx Wardrobe", "Topaz Wardrobe", "Frost Wardrobe", "Agate Wardrobe", "Dusk Wardrobe", "Quill Wardrobe"] },
   "desks-and-bookcases": { name: "Desks and bookcases", pieces: ["Curve Desk", "Curve Bookcase"] },
   "shoe-cabinets": { name: "Shoe cabinets and benches", pieces: ["Walnut Bench", "Walnut Tower Cabinet", "Oak Slim Cabinet", "Ash Sideboard"] },
 };
@@ -266,7 +266,7 @@ export const COLLECTION_ROOMS = [
   { slug: "living", name: "Living and dining rooms", others: "Other living room collections" },
   { slug: "bedroom", name: "Bedrooms", others: "Other bedrooms" },
 ];
-export const HOME_COLLECTIONS = ["garnet", "alba", "curve", "jade", "opal", "pearl"];
+export const HOME_COLLECTIONS = ["garnet", "alba", "curve", "jade", "opal", "frost"];
 
 /** Families of pieces in one design. `set` is the piece in the catalogue that stands for the whole room. */
 export const COLLECTIONS = [
@@ -280,14 +280,29 @@ export const COLLECTIONS = [
     desc: "One soft, rounded seat and four ways to finish the back. Every roll and cushion can have its own fabric, so no two need to look the same.",
     pieces: ["Bonbon Duo Sofa", "Bonbon Bloom Sofa", "Bonbon Moss Sofa", "Bonbon Mosaic Sofa"] },
   { slug: "alba", room: "bedroom", name: "Alba", photo: "/alba-set.jpg", quote: "Alba Bedroom", line: "A soft, padded bedroom in cream bouclé, walnut and brass.",
-    desc: "A soft bed made of thick padded blocks, on a base of solid walnut. The bedside cabinets share its rounded corners and thin lines of brass. The doors of the big wardrobe are gently rounded too, so its front repeats the rhythm of the headboard in wood.",
+    desc: "A soft bed made of thick padded blocks, on a base of solid walnut. The two bedside cabinets share its rounded corners and thin lines of brass. The doors of the big wardrobe are gently rounded too, so its front repeats the rhythm of the headboard in wood.",
     pieces: ["Alba Bed", "Alba Bedside Cabinet", "Alba Wardrobe"] },
   { slug: "pearl", room: "bedroom", name: "Pearl", photo: "/pearl-set.jpg", quote: "Pearl Bedroom", line: "A light, classic bedroom in cream velvet, ivory and walnut.",
     desc: "Cream and ivory, held together by slim lines of solid walnut. The tall velvet headboard sits in a walnut frame with rounded corners, and the big wardrobe has the same frame around its front. The mattress lifts up, so the whole base of the bed is storage.",
     pieces: ["Pearl Bed", "Pearl Bedside Cabinet", "Pearl Wardrobe"] },
   { slug: "jade", room: "bedroom", name: "Jade", photo: "/jade-set.jpg", quote: "Jade Bedroom", line: "A grand bedroom in green velvet, painted wood and smoked oak.",
-    desc: "A tall velvet bed with a high foot end and sides that sweep down in one long curve. The bedside cabinets and the big wardrobe are solid wood, painted a soft grey-green, with tops in dark smoked oak. The mattress lifts up, so the whole base of the bed is storage.",
+    desc: "A tall velvet bed with a high foot end and sides that sweep down in one long curve. The two bedside cabinets and the big wardrobe are solid wood, painted a soft grey-green, with tops in dark smoked oak. The mattress lifts up, so the whole base of the bed is storage.",
     pieces: ["Jade Bed", "Jade Bedside Cabinet", "Jade Wardrobe"] },
+  { slug: "luna", room: "bedroom", name: "Luna", photo: "/luna-set.jpg", quote: "Luna Bedroom", line: "A round, glamorous bedroom in white velvet, cream and brass.",
+    desc: "A round bed with a headboard like a half moon, made of big soft rolls. The two bedside cabinets and the big wardrobe are just as round, in smooth cream lacquer with thin lines of brass.",
+    pieces: ["Luna Bed", "Luna Bedside Cabinet", "Luna Wardrobe"] },
+  { slug: "onyx", room: "bedroom", name: "Onyx", photo: "/onyx-set.jpg", quote: "Onyx Bedroom", line: "A classic bedroom in charcoal velvet and painted dove grey wood.",
+    desc: "A tall charcoal velvet bed with a soft arch in the middle of the headboard. The two bedside cabinets and the big wardrobe are solid wood, painted a pale dove grey, and the doors repeat the arch. The mattress lifts up, so the whole base of the bed is storage.",
+    pieces: ["Onyx Bed", "Onyx Bedside Cabinet", "Onyx Wardrobe"] },
+  { slug: "topaz", room: "bedroom", name: "Topaz", photo: "/topaz-set.jpg", quote: "Topaz Bedroom", line: "A low, warm bedroom in oat bouclé, dark walnut and brass.",
+    desc: "A low bed with one long padded headboard that runs behind both bedside cabinets. The cabinets and the big wardrobe are dark walnut with straight lines and thin edges of brass. The mattress lifts up, so the whole base of the bed is storage.",
+    pieces: ["Topaz Bed", "Topaz Bedside Cabinet", "Topaz Wardrobe"] },
+  { slug: "frost", room: "bedroom", name: "Frost", photo: "/frost-set.jpg", quote: "Frost Bedroom", line: "A polished bedroom in silver grey velvet, white and walnut.",
+    desc: "A silver grey bed with scooped corners and a fine line of small silver studs. The two bedside cabinets are round, in soft white with walnut tops, and the big wardrobe follows them with rounded corners. The mattress lifts up, so the whole base of the bed is storage.",
+    pieces: ["Frost Bed", "Frost Bedside Cabinet", "Frost Wardrobe"] },
+  { slug: "agate", room: "bedroom", name: "Agate", photo: "/agate-set.jpg", quote: "Agate Bedroom", line: "A calm, modern bedroom in stone velvet, white and pale oak.",
+    desc: "A tall bed with narrow padded lines in soft stone velvet. The two bedside cabinets and the big wardrobe are plain and white, each held in a slim frame of pale solid oak, with no handles to interrupt the front.",
+    pieces: ["Agate Bed", "Agate Bedside Cabinet", "Agate Wardrobe"] },
   { slug: "dusk", room: "bedroom", name: "Dusk", photo: "/dusk-room.jpg", quote: "Dusk Bedroom", line: "A bedroom in solid walnut and ivory, with a soft light behind the bed.",
     desc: "A low bed that seems to float, in front of one long wall of walnut. A soft light sits hidden behind the headboard, so the room glows without a lamp. The tables, chests and wardrobe share the same rounded corners and ivory fronts, and every drawer opens by a scooped walnut rail instead of a handle.",
     pieces: ["Dusk Bed", "Dusk Bedside Table", "Dusk Wide Chest", "Dusk Tall Chest", "Dusk Wardrobe"] },

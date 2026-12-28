@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import { useShop, money, waLink, photoFor, parseDims, requestText, designLink, SHOW_PRICES, HOME_COLLECTIONS } from "./data";
-import { Pic, ProductCard, CardSkeletons, QuoteForm, Lightbox, WhatsAppIcon, useQuote, useTitle } from "./site";
+import { Pic, ProductCard, CardSkeletons, QuoteForm, Lightbox, WhatsAppIcon, useQuote, useTitle, useHashScroll } from "./site";
 import { FabricLibrary, FabricPicker, FabricStrip, Swatch, useFabrics, fabricName, TYPE_LABEL } from "./fabrics";
 import { RoomCards, CollectionCards } from "./shop";
 import { WoodLibrary, WoodPicker, WoodStrip, WoodPhoto, WoodCredits, WOODS, woodName } from "./woods";
@@ -270,7 +270,7 @@ export function Piece() {
   const color = p.colors[ci] || p.colors[0];
   const dims = parseDims(p.dims);
   // start on the size in the photo
-  const shownSize = dims && p.sizes.find((s) => s.split(" ").includes(String(dims.w)));
+  const shownSize = dims && p.type !== "beds" && p.sizes.find((s) => s.split(" ").includes(String(dims.w)));
   const activeSize = (p.sizes.includes(size) && size) || (p.sizes.includes("3-Seater") ? "3-Seater" : shownSize || p.sizes[0] || "");
   const nowDims = parseDims((p.sizeDims || {})[activeSize]) || dims;
   const photo = photoFor(p, ci, activeSize);
@@ -473,16 +473,8 @@ export function Piece() {
 
 export function Materials() {
   useTitle("Wood and fabric");
-  const { hash } = useLocation();
   const openQuote = useQuote();
-  useEffect(() => {
-    if (!hash) return undefined;
-    const t = setTimeout(() => {
-      const el = document.getElementById(hash.slice(1));
-      if (el) el.scrollIntoView({ block: "start" });
-    }, 60);
-    return () => clearTimeout(t);
-  }, [hash]);
+  useHashScroll();
   return (
     <>
       <div className="wrap">

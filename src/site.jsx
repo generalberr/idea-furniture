@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback, createContext, useContext } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { useShop, money, waLink, photoFor, sendRequest, requestText, digits, designLink, SHOW_PRICES } from "./data";
+import { useShop, money, waLink, photoFor, sendRequest, requestText, digits, designLink, SHOW_PRICES, COLLECTION_ROOMS } from "./data";
 
 /* --------------------------------------------------------------------- icons */
 
@@ -17,6 +17,19 @@ const MenuIcon = () => (
 );
 
 /* --------------------------------------------------------------------- hooks */
+
+/** Links like /collections#bedroom come from other pages too, so the section has to be found after the page is there. */
+export function useHashScroll() {
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (!hash) return undefined;
+    const t = setTimeout(() => {
+      const el = document.getElementById(hash.slice(1));
+      if (el) el.scrollIntoView({ block: "start" });
+    }, 60);
+    return () => clearTimeout(t);
+  }, [hash]);
+}
 
 export function useTitle(title) {
   useEffect(() => {
@@ -387,7 +400,8 @@ export function Footer() {
           <div>
             <h2>Collections</h2>
             <ul>
-              {collections.map((c) => <li key={c.slug}><Link to={`/collections/${c.slug}`}>{c.name}</Link></li>)}
+              {COLLECTION_ROOMS.map((r) => <li key={r.slug}><Link to={`/collections#${r.slug}`}>{r.name}</Link></li>)}
+              <li><Link to="/collections">All {collections.length} collections</Link></li>
             </ul>
           </div>
           <div>

@@ -240,7 +240,10 @@ main.main--flush { padding-top: 0; }
 .ccards--big.ccards--5 > li:first-child { grid-column: 1 / -1; }
 .ccards--big .pic { aspect-ratio: 3 / 2; }
 .ccards--big .h3 { font-size: clamp(1.4rem, 2.2vw, 2rem); }
-@media (min-width: 861px) { .ccards--big.ccards--5 > li:first-child .pic { aspect-ratio: 21 / 9; } }
+.ccards--big.ccards--many > li:first-child { grid-column: 1 / -1; }
+@media (min-width: 861px) { .ccards--big.ccards--5 > li:first-child .pic, .ccards--big.ccards--many > li:first-child .pic { aspect-ratio: 21 / 9; } }
+@media (min-width: 1025px) { .ccards--big.ccards--many { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1024px) { .ccards--big.ccards--many > li:last-child:nth-child(even) { grid-column: 1 / -1; } }
 .ccard { display: block; }
 .ccard .h3 { margin-top: 16px; }
 .ccard > span:last-child { display: block; margin-top: 4px; font-size: 0.93rem; color: var(--ink-2); max-width: 30em; }

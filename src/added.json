@@ -1399,5 +1399,452 @@
         "photo": "/jade-wardrobe-open.jpg"
       }
     ]
+  },
+  {
+    "id": 1055,
+    "cat": "Bedroom",
+    "name": "Luna Bed",
+    "mat": "Velvet, fully upholstered",
+    "price": 0,
+    "wide": true,
+    "desc": "A round, soft bed made of big padded rolls. The headboard rises to the middle like a half moon, and one thick ring of rolls runs around the foot and both sides, so there is no hard edge anywhere. You choose the fabric.",
+    "dims": "W215 × D240 × H125 cm",
+    "sizes": [
+      "Queen 160 cm",
+      "King 180 cm",
+      "Super king 200 cm"
+    ],
+    "colors": [
+      {
+        "n": "White velvet",
+        "h": "#EDEAE4",
+        "photo": "/luna-room.jpg"
+      },
+      {
+        "n": "Cream velvet",
+        "h": "#D3C5B2",
+        "photo": "/luna-room-cream.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "The bed from the side",
+        "photo": "/luna-bed-side.jpg"
+      },
+      {
+        "n": "Close-up of the headboard",
+        "photo": "/luna-close.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1056,
+    "cat": "Bedroom",
+    "name": "Luna Bedside Cabinet",
+    "mat": "Satin lacquer, brushed brass",
+    "price": 0,
+    "desc": "A smooth, rounded cabinet with no corners. It has one drawer and an open shelf below, with a thin line of brass running all the way around between them.",
+    "dims": "W58 × D42 × H50 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Cream and brass",
+        "h": "#E3D8C6",
+        "photo": "/luna-bedside.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "Next to the bed",
+        "photo": "/luna-bed-side.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1057,
+    "cat": "Bedroom",
+    "name": "Luna Wardrobe",
+    "mat": "Satin lacquer, brushed brass",
+    "price": 0,
+    "desc": "A big wardrobe with rounded ends, like the bedside cabinet. It has six full-height doors with slim brass handles as tall as the doors, and curved open shelves at one end. We arrange the inside around what you own.",
+    "dims": "W290 × D62 × H245 cm",
+    "sizes": [
+      "230 cm",
+      "260 cm",
+      "290 cm"
+    ],
+    "colors": [
+      {
+        "n": "Cream and brass",
+        "h": "#E3D8C6",
+        "photo": "/luna-wardrobe.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the bedroom, with two doors open",
+        "photo": "/luna-wardrobe-open.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1058,
+    "cat": "Bedroom",
+    "name": "Onyx Bed",
+    "mat": "Velvet, solid black oak base",
+    "price": 0,
+    "wide": true,
+    "desc": "A tall, elegant bed in charcoal velvet. The sides are smooth and plain, and a group of narrow padded lines runs down the middle under a soft arch. The high foot end repeats the same lines. The mattress lifts up, and the whole base under it is storage. You choose the fabric.",
+    "dims": "W205 × D228 × H155 cm",
+    "sizes": [
+      "Queen 160 cm",
+      "King 180 cm",
+      "Super king 200 cm"
+    ],
+    "colors": [
+      {
+        "n": "Charcoal velvet",
+        "h": "#4B4948",
+        "photo": "/onyx-room.jpg"
+      },
+      {
+        "n": "Navy velvet",
+        "h": "#25304A",
+        "photo": "/onyx-room-navy.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "The bed from the side",
+        "photo": "/onyx-bed-side.jpg"
+      },
+      {
+        "n": "With the storage open",
+        "photo": "/onyx-storage.jpg"
+      },
+      {
+        "n": "Close-up of the arch",
+        "photo": "/onyx-close.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1059,
+    "cat": "Bedroom",
+    "name": "Onyx Bedside Cabinet",
+    "mat": "Painted solid wood",
+    "price": 0,
+    "desc": "A classic cabinet in solid wood, painted a pale dove grey. The front is gently curved, with three drawers, small round nickel knobs and short turned legs.",
+    "dims": "W56 × D44 × H62 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Dove grey",
+        "h": "#C3C3BD",
+        "photo": "/onyx-bedside.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "Next to the bed",
+        "photo": "/onyx-bed-side.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1060,
+    "cat": "Bedroom",
+    "name": "Onyx Wardrobe",
+    "mat": "Painted solid wood",
+    "price": 0,
+    "desc": "A big, classic wardrobe in the same pale dove grey as the bedside cabinet. Each of the six doors has a tall panel with a softly arched top, like the arch on the headboard, and the whole piece stands on short turned feet. We arrange the inside around what you own.",
+    "dims": "W280 × D62 × H245 cm",
+    "sizes": [
+      "200 cm",
+      "240 cm",
+      "280 cm"
+    ],
+    "colors": [
+      {
+        "n": "Dove grey",
+        "h": "#C3C3BD",
+        "photo": "/onyx-wardrobe.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the bedroom, with two doors open",
+        "photo": "/onyx-wardrobe-open.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1061,
+    "cat": "Bedroom",
+    "name": "Topaz Bed",
+    "mat": "Bouclé, solid walnut base",
+    "price": 0,
+    "wide": true,
+    "desc": "A low, wide bed made of deep, soft cushions. The headboard runs along the wall behind both bedside cabinets, like a padded wall panel. The mattress lifts up, and the whole base under it is storage. You choose the fabric.",
+    "dims": "W350 × D230 × H95 cm",
+    "sizes": [
+      "Queen 160 cm",
+      "King 180 cm",
+      "Super king 200 cm"
+    ],
+    "colors": [
+      {
+        "n": "Oat bouclé",
+        "h": "#D5C4A6",
+        "photo": "/topaz-room.jpg"
+      },
+      {
+        "n": "Olive bouclé",
+        "h": "#7A7349",
+        "photo": "/topaz-room-olive.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "The bed from the side",
+        "photo": "/topaz-bed-side.jpg"
+      },
+      {
+        "n": "With the storage open",
+        "photo": "/topaz-storage.jpg"
+      },
+      {
+        "n": "Close-up of the cushions and the base",
+        "photo": "/topaz-close.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1062,
+    "cat": "Bedroom",
+    "name": "Topaz Bedside Cabinet",
+    "mat": "Solid walnut, brushed brass",
+    "price": 0,
+    "desc": "Dark walnut with straight, simple lines. It has one deep drawer above an open shelf, a slim brass handle and a thin line of brass around the front.",
+    "dims": "W60 × D42 × H48 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Dark walnut",
+        "h": "#4C3226",
+        "photo": "/topaz-bedside.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "Next to the bed",
+        "photo": "/topaz-bed-side.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1063,
+    "cat": "Bedroom",
+    "name": "Topaz Wardrobe",
+    "mat": "Solid walnut, brushed brass",
+    "price": 0,
+    "desc": "A big wardrobe in dark walnut with six flat, full-height doors. It shares the details of the bedside cabinet: thin lines of brass around the front, slim brass handles and short tapered legs. We arrange the inside around what you own.",
+    "dims": "W280 × D62 × H245 cm",
+    "sizes": [
+      "200 cm",
+      "240 cm",
+      "280 cm"
+    ],
+    "colors": [
+      {
+        "n": "Dark walnut",
+        "h": "#4C3226",
+        "photo": "/topaz-wardrobe.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the bedroom, with two doors open",
+        "photo": "/topaz-wardrobe-open.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1064,
+    "cat": "Bedroom",
+    "name": "Frost Bed",
+    "mat": "Velvet, solid walnut feet",
+    "price": 0,
+    "wide": true,
+    "desc": "A classic bed in silver grey velvet. The headboard has scooped corners and a wide padded border, with a fine line of small silver studs around the panels, and the foot end is framed the same way. The mattress lifts up, and the whole base under it is storage. You choose the fabric.",
+    "dims": "W205 × D228 × H142 cm",
+    "sizes": [
+      "Queen 160 cm",
+      "King 180 cm",
+      "Super king 200 cm"
+    ],
+    "colors": [
+      {
+        "n": "Silver grey velvet",
+        "h": "#BDBDBB",
+        "photo": "/frost-room.jpg"
+      },
+      {
+        "n": "Taupe velvet",
+        "h": "#978B7F",
+        "photo": "/frost-room-taupe.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "The bed from the side",
+        "photo": "/frost-bed-side.jpg"
+      },
+      {
+        "n": "With the storage open",
+        "photo": "/frost-storage.jpg"
+      },
+      {
+        "n": "Close-up of the corner and the studs",
+        "photo": "/frost-close.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1065,
+    "cat": "Bedroom",
+    "name": "Frost Bedside Cabinet",
+    "mat": "Satin lacquer, solid walnut top",
+    "price": 0,
+    "desc": "A round cabinet in soft white with two curved drawers. You open them by a slim groove instead of a handle. The top and the base are solid walnut.",
+    "dims": "W52 × D52 × H52 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Soft white and walnut",
+        "h": "#EAE5DC",
+        "photo": "/frost-bedside.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "Next to the bed",
+        "photo": "/frost-bed-side.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1066,
+    "cat": "Bedroom",
+    "name": "Frost Wardrobe",
+    "mat": "Satin lacquer, solid walnut top",
+    "price": 0,
+    "desc": "A big wardrobe in soft white with rounded corners, like the round bedside cabinet. It has six plain full-height doors with slim grooves instead of handles, between a top and a base in solid walnut. We arrange the inside around what you own.",
+    "dims": "W280 × D62 × H245 cm",
+    "sizes": [
+      "200 cm",
+      "240 cm",
+      "280 cm"
+    ],
+    "colors": [
+      {
+        "n": "Soft white and walnut",
+        "h": "#EAE5DC",
+        "photo": "/frost-wardrobe.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the bedroom, with two doors open",
+        "photo": "/frost-wardrobe-open.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1067,
+    "cat": "Bedroom",
+    "name": "Agate Bed",
+    "mat": "Velvet, solid bleached oak base",
+    "price": 0,
+    "wide": true,
+    "desc": "A tall, calm bed with narrow padded lines inside a wide, smooth border with rounded corners. The foot end repeats the same lines, and everything stands on a slim base of pale oak. You choose the fabric.",
+    "dims": "W200 × D225 × H155 cm",
+    "sizes": [
+      "Queen 160 cm",
+      "King 180 cm",
+      "Super king 200 cm"
+    ],
+    "colors": [
+      {
+        "n": "Stone velvet",
+        "h": "#C9BFB0",
+        "photo": "/agate-room.jpg"
+      },
+      {
+        "n": "Taupe velvet",
+        "h": "#8B7D6C",
+        "photo": "/agate-room-taupe.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "The bed from the side",
+        "photo": "/agate-bed-side.jpg"
+      },
+      {
+        "n": "Close-up of the headboard",
+        "photo": "/agate-close.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1068,
+    "cat": "Bedroom",
+    "name": "Agate Bedside Cabinet",
+    "mat": "Matt lacquer, solid bleached oak",
+    "price": 0,
+    "desc": "Two plain white drawers with no handles, held in a slim frame of pale solid oak. You open them by the gap above each drawer.",
+    "dims": "W58 × D42 × H50 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "White and pale oak",
+        "h": "#EDE6DA",
+        "photo": "/agate-bedside.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "Next to the bed",
+        "photo": "/agate-bed-side.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1069,
+    "cat": "Bedroom",
+    "name": "Agate Wardrobe",
+    "mat": "Matt lacquer, solid bleached oak",
+    "price": 0,
+    "desc": "A big, simple wardrobe with six plain white doors in a slim frame of pale oak, like the bedside cabinet. A narrow strip of oak where each pair of doors meets is the handle. We arrange the inside around what you own.",
+    "dims": "W280 × D62 × H245 cm",
+    "sizes": [
+      "200 cm",
+      "240 cm",
+      "280 cm"
+    ],
+    "colors": [
+      {
+        "n": "White and pale oak",
+        "h": "#EDE6DA",
+        "photo": "/agate-wardrobe.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the bedroom, with two doors open",
+        "photo": "/agate-wardrobe-open.jpg"
+      }
+    ]
   }
 ]

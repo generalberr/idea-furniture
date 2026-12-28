@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo } from "react";
 import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
 import { useShop, ROOMS, SETS, COLLECTION_ROOMS, designLink, waLink, requestText } from "./data";
-import { Pic, ProductCard, CardSkeletons, WhatsAppIcon, useQuote, useTitle } from "./site";
+import { Pic, ProductCard, CardSkeletons, WhatsAppIcon, useQuote, useTitle, useHashScroll } from "./site";
 
 /* The shop floor. /furniture is the directory; /furniture/<room> shows a room sorted by kind;
    /furniture/<kind> shows one kind. Full sets live apart, under /collections. */
@@ -32,10 +32,13 @@ export function RoomCards({ as: H = "h2" }) {
 /** Collections, each with its photo: those of one room (without the one you are looking at), or the ones named in `only`. */
 export function CollectionCards({ room, skip, only, big, as: H = "h2" }) {
   const { collections } = useShop();
-  const list = only ? only.map((slug) => collections.find((c) => c.slug === slug)).filter(Boolean) : collections.filter((c) => c.room === room && c.slug !== skip);
+  const list = only ? only.map((slug) => collections.find((c) => c.slug === slug)).filter(Boolean) : collections.filter((c) => c.room === room);
+  // on a collection's own page: the four that come after it, going round, so no page ends in a long wall of cards
+  const at = list.findIndex((c) => c.slug === skip);
+  const shown = at < 0 ? list : [...list.slice(at + 1), ...list.slice(0, at)].slice(0, 4);
   return (
-    <ul className={`ccards ccards--${list.length}${big ? " ccards--big" : ""}`}>
-      {list.map((c) => (
+    <ul className={`ccards ccards--${shown.length}${big ? " ccards--big" : ""}${big && shown.length > 6 ? " ccards--many" : ""}`}>
+      {shown.map((c) => (
         <li key={c.slug}>
           <Link className="ccard" to={`/collections/${c.slug}`}>
             <Pic src={c.photo} alt="" />
@@ -146,13 +149,14 @@ export function Shelf() {
 
 export function Collections() {
   useTitle("Collections");
+  useHashScroll();
   return (
     <div className="wrap" style={{ paddingBottom: "clamp(56px, 8vw, 110px)" }}>
       <header className="page-head">
         <h1 className="h1">Collections</h1>
         <p className="lead">Pieces drawn to belong together. Take the whole room, or start with one piece and add to it later.</p>
         <nav className="jump" aria-label="On this page">
-          {COLLECTION_ROOMS.map((r) => <a key={r.slug} href={`#${r.slug}`}>{r.name}</a>)}
+          {COLLECTION_ROOMS.map((r) => <Link key={r.slug} to={`#${r.slug}`}>{r.name}</Link>)}
         </nav>
       </header>
       {COLLECTION_ROOMS.map((r) => (

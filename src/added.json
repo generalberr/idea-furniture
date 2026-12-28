@@ -2400,7 +2400,7 @@
     "mat": "Velvet, black velvet piping",
     "price": 0,
     "wide": true,
-    "desc": "A tailored bed in soft camel velvet. A thin black line of piping runs between the slim channels and the flat border, and draws a clean outline on the headboard and the foot end. You choose the fabric.",
+    "desc": "A tailored bed in soft camel velvet. A thin black line of piping runs between the slim channels and the flat border, and draws a clean outline on the headboard and the foot end. The mattress lifts up, and the whole base under it is storage. You choose the fabric.",
     "dims": "W215 × D230 × H155 cm",
     "sizes": [
       "Queen 160 cm",
@@ -2423,6 +2423,10 @@
       {
         "n": "The bed from the side",
         "photo": "/amber-bed-side.jpg"
+      },
+      {
+        "n": "With the storage open",
+        "photo": "/amber-storage.jpg"
       },
       {
         "n": "Close-up of the black piping",
@@ -2499,6 +2503,11 @@
         "n": "Silver grey velvet",
         "h": "#9B9C9E",
         "photo": "/mist-room.jpg"
+      },
+      {
+        "n": "Dusty rose velvet",
+        "h": "#BC9893",
+        "photo": "/mist-room-rose.jpg"
       }
     ],
     "views": [
@@ -2563,6 +2572,275 @@
       {
         "n": "In the bedroom, with two doors open",
         "photo": "/mist-wardrobe-open.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1094,
+    "name": "Storm Bed",
+    "cat": "Bedroom",
+    "mat": "Velvet, fully upholstered",
+    "price": 0,
+    "wide": true,
+    "desc": "An art deco bed in slate grey velvet. The top of the headboard rises in steps towards the middle, with a scooped corner on each side, and the foot end repeats the same outline. You choose the fabric.",
+    "dims": "W205 × D228 × H150 cm",
+    "sizes": [
+      "Queen 160 cm",
+      "King 180 cm",
+      "Super king 200 cm"
+    ],
+    "colors": [
+      {
+        "n": "Slate grey velvet",
+        "h": "#707070",
+        "photo": "/storm-room.jpg"
+      },
+      {
+        "n": "Charcoal velvet",
+        "h": "#3A3532",
+        "photo": "/storm-room-charcoal.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "The bed from the side",
+        "photo": "/storm-bed-side.jpg"
+      },
+      {
+        "n": "Close-up of the steps and the scooped corner",
+        "photo": "/storm-close.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1095,
+    "name": "Storm Bedside Cabinet",
+    "cat": "Bedroom",
+    "mat": "Solid walnut",
+    "price": 0,
+    "desc": "A walnut cabinet with two wide drawers. The fronts have fine upright ribs inside a slim frame, with small brass knobs, and light tapered legs lift it off the floor.",
+    "dims": "W65 × D44 × H56 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Walnut",
+        "h": "#80573C",
+        "photo": "/storm-bedside.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "Next to the bed",
+        "photo": "/storm-bed-side.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1096,
+    "name": "Storm Wardrobe",
+    "cat": "Bedroom",
+    "mat": "Solid walnut",
+    "price": 0,
+    "desc": "A big wardrobe in walnut. Its six doors are filled from top to bottom with fine upright ribs inside slim frames, like the bedside cabinet. It has small brass knobs and light tapered legs. We arrange the inside around what you own.",
+    "dims": "W280 × D62 × H245 cm",
+    "sizes": [
+      "200 cm",
+      "240 cm",
+      "280 cm"
+    ],
+    "colors": [
+      {
+        "n": "Walnut",
+        "h": "#80573C",
+        "photo": "/storm-wardrobe.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the bedroom, with two doors open",
+        "photo": "/storm-wardrobe-open.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1097,
+    "name": "Bianca Bed",
+    "cat": "Bedroom",
+    "mat": "Bouclé, fully upholstered",
+    "price": 0,
+    "wide": true,
+    "desc": "A bright, soft bed in ivory bouclé. Slim channels run up the headboard, and the high foot end is made of wide, full, rounded ones. The mattress lifts up, and the whole base under it is storage. You choose the fabric.",
+    "dims": "W220 × D232 × H150 cm",
+    "sizes": [
+      "Queen 160 cm",
+      "King 180 cm",
+      "Super king 200 cm"
+    ],
+    "colors": [
+      {
+        "n": "Ivory bouclé",
+        "h": "#DDCFBB",
+        "photo": "/bianca-room.jpg"
+      },
+      {
+        "n": "Camel bouclé",
+        "h": "#AD8152",
+        "photo": "/bianca-room-camel.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "The bed from the side",
+        "photo": "/bianca-bed-side.jpg"
+      },
+      {
+        "n": "With the storage open",
+        "photo": "/bianca-storage.jpg"
+      },
+      {
+        "n": "Close-up of the foot end",
+        "photo": "/bianca-close.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1098,
+    "name": "Bianca Bedside Cabinet",
+    "cat": "Bedroom",
+    "mat": "Satin lacquer, marble, brushed brass",
+    "price": 0,
+    "desc": "Smooth cream lacquer with rounded corners, two drawers and a slim top in rose-brown marble. A tall arched plate of brushed brass runs across both drawers as the handle.",
+    "dims": "W62 × D44 × H52 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Cream and brass",
+        "h": "#E6DAC8",
+        "photo": "/bianca-bedside.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "Next to the bed",
+        "photo": "/bianca-bed-side.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1099,
+    "name": "Bianca Wardrobe",
+    "cat": "Bedroom",
+    "mat": "Satin lacquer, brushed brass",
+    "price": 0,
+    "desc": "A big, smooth wardrobe in the same cream lacquer as the bedside cabinet, with rounded corners and six flat doors. Where the doors meet, a tall arched plate of brushed brass is the handle. We arrange the inside around what you own.",
+    "dims": "W280 × D62 × H245 cm",
+    "sizes": [
+      "200 cm",
+      "240 cm",
+      "280 cm"
+    ],
+    "colors": [
+      {
+        "n": "Cream and brass",
+        "h": "#E6DAC8",
+        "photo": "/bianca-wardrobe.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the bedroom, with two doors open",
+        "photo": "/bianca-wardrobe-open.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1100,
+    "name": "Aurora Bed",
+    "cat": "Bedroom",
+    "mat": "Velvet, fully upholstered",
+    "price": 0,
+    "wide": true,
+    "desc": "A very tall bed in champagne velvet. Soft padded bands meet in a large zigzag pattern on the headboard and the low foot end, and a flat border frames them both. The mattress lifts up, and the whole base under it is storage. You choose the fabric.",
+    "dims": "W210 × D225 × H195 cm",
+    "sizes": [
+      "Queen 160 cm",
+      "King 180 cm",
+      "Super king 200 cm"
+    ],
+    "colors": [
+      {
+        "n": "Champagne velvet",
+        "h": "#D5BEA3",
+        "photo": "/aurora-room.jpg"
+      },
+      {
+        "n": "Dusty blue velvet",
+        "h": "#7A90A4",
+        "photo": "/aurora-room-blue.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "The bed from the side",
+        "photo": "/aurora-bed-side.jpg"
+      },
+      {
+        "n": "With the storage open",
+        "photo": "/aurora-storage.jpg"
+      },
+      {
+        "n": "Close-up of the pattern",
+        "photo": "/aurora-close.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1101,
+    "name": "Aurora Bedside Cabinet",
+    "cat": "Bedroom",
+    "mat": "Solid walnut",
+    "price": 0,
+    "desc": "Dark walnut with an open shelf on top and two drawers below it, with very small brass knobs. A low rim runs around the top, and the legs are slim and tapered.",
+    "dims": "W56 × D42 × H62 cm",
+    "sizes": [],
+    "colors": [
+      {
+        "n": "Dark walnut",
+        "h": "#4B3226",
+        "photo": "/aurora-bedside.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "Next to the bed",
+        "photo": "/aurora-bed-side.jpg"
+      }
+    ]
+  },
+  {
+    "id": 1102,
+    "name": "Aurora Wardrobe",
+    "cat": "Bedroom",
+    "mat": "Walnut",
+    "price": 0,
+    "desc": "A big wardrobe in dark walnut. The grain of its six doors is laid in the same large zigzag as the bed, inside a slim walnut frame. It has very small brass knobs and slim tapered legs. We arrange the inside around what you own.",
+    "dims": "W280 × D62 × H245 cm",
+    "sizes": [
+      "200 cm",
+      "240 cm",
+      "280 cm"
+    ],
+    "colors": [
+      {
+        "n": "Dark walnut",
+        "h": "#4B3226",
+        "photo": "/aurora-wardrobe.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the bedroom, with two doors open",
+        "photo": "/aurora-wardrobe-open.jpg"
       }
     ]
   }

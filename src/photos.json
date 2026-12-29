@@ -1,0 +1,152 @@
+{
+  "newer": {
+    "/sofa-ivory.jpg": "/arcsofa-3-ivory.jpg",
+    "/2seater-ivory.jpg": "/arcsofa-2-ivory.jpg",
+    "/corner-ivory.jpg": "/arcsofa-corner-ivory.jpg",
+    "/sofa-sand.jpg": "/arcsofa-3-sand.jpg",
+    "/2seater-sand.jpg": "/arcsofa-2-sand.jpg",
+    "/corner-sand.jpg": "/arcsofa-corner-sand.jpg",
+    "/sofa-slate.jpg": "/arcsofa-3-slate.jpg",
+    "/2seater-slate.jpg": "/arcsofa-2-slate.jpg",
+    "/corner-slate.jpg": "/arcsofa-corner-slate.jpg",
+    "/sofa-onyx.jpg": "/arcsofa-3-onyx.jpg",
+    "/2seater-onyx.jpg": "/arcsofa-2-onyx.jpg",
+    "/corner-onyx.jpg": "/arcsofa-corner-onyx.jpg",
+    "/corner-curved-1.jpg": "/cornersofa-1.jpg",
+    "/corner-curved-2.jpg": "/cornersofa-2.jpg",
+    "/corner-deep.jpg": "/cornersofa-deep.jpg",
+    "/corner-classic.jpg": "/cornersofa-classic.jpg",
+    "/corner-clean.jpg": "/cornersofa-clean.jpg",
+    "/corner-ushape.jpg": "/cornersofa-u.jpg",
+    "/tv-walnut.jpg": "/media-walnut.jpg",
+    "/tv-ebonized.jpg": "/media-noir.jpg",
+    "/tv-ash.jpg": "/media-ash.jpg",
+    "/tv-oak.jpg": "/media-oak.jpg",
+    "/dresser-walnut-double.jpg": "/chest-walnut-double.jpg",
+    "/dresser-walnut-low.jpg": "/chest-walnut-low.jpg",
+    "/dresser-walnut-mid.jpg": "/chest-walnut-mid.jpg",
+    "/dresser-ash.jpg": "/chest-ash.jpg",
+    "/dresser-oak.jpg": "/chest-oak.jpg",
+    "/shoe-tower.jpg": "/hall-tower.jpg",
+    "/shoe-bench.jpg": "/hall-bench.jpg",
+    "/shoe-slim.jpg": "/hall-slim.jpg",
+    "/shoe-sideboard.jpg": "/hall-sideboard.jpg",
+    "/bed-oak-tufted.jpg": "/woodbed-tufted.jpg",
+    "/bed-oak-upholstered.jpg": "/woodbed-upholstered.jpg",
+    "/bed-oak-wide.jpg": "/woodbed-wide.jpg",
+    "/bed-walnut-curved.jpg": "/woodbed-curved.jpg",
+    "/bed-walnut-boho.jpg": "/woodbed-boho.jpg",
+    "/bed-walnut-platform.jpg": "/woodbed-platform.jpg",
+    "/bed-walnut-room.jpg": "/woodbed-room.jpg",
+    "/table-column-walnut.jpg": "/columntable-walnut.jpg",
+    "/table-column-oak.jpg": "/columntable-oak.jpg",
+    "/coffee-column-walnut.jpg": "/columncoffee-walnut.jpg",
+    "/coffee-column-oak.jpg": "/columncoffee-oak.jpg",
+    "/chair-curve-walnut.jpg": "/curvechair-walnut.jpg",
+    "/chair-curve-oak.jpg": "/curvechair-oak.jpg",
+    "/bookcase-curve-walnut.jpg": "/curvebookcase-walnut.jpg",
+    "/bookcase-curve-oak.jpg": "/curvebookcase-oak.jpg",
+    "/desk-curve-walnut.jpg": "/curvedesk-walnut.jpg",
+    "/desk-curve-oak.jpg": "/curvedesk-oak.jpg",
+    "/bedside-curve-walnut.jpg": "/curvebedside-walnut.jpg",
+    "/bedside-curve-oak.jpg": "/curvebedside-oak.jpg"
+  },
+  "views": {
+    "Arc Sofa": [
+      {
+        "n": "The corner version in a living room",
+        "photo": "/arcsofa-corner-home.jpg"
+      }
+    ],
+    "Curved Bouclé Corner I": [
+      {
+        "n": "In a living room",
+        "photo": "/cornersofa-1-home.jpg"
+      }
+    ],
+    "Curved Bouclé Corner II": [
+      {
+        "n": "In a living room",
+        "photo": "/cornersofa-2-home.jpg"
+      }
+    ],
+    "Deep L Corner Sofa": [
+      {
+        "n": "In a living room",
+        "photo": "/cornersofa-deep-home.jpg"
+      }
+    ],
+    "Classic L Corner Sofa": [
+      {
+        "n": "In a living room",
+        "photo": "/cornersofa-classic-home.jpg"
+      }
+    ],
+    "Clean L Corner Sofa": [
+      {
+        "n": "In a living room",
+        "photo": "/cornersofa-clean-home.jpg"
+      }
+    ],
+    "Grand U-Shape Sofa": [
+      {
+        "n": "In a living room",
+        "photo": "/cornersofa-u-home.jpg"
+      }
+    ],
+    "Walnut Double Dresser": [
+      {
+        "n": "In a bedroom",
+        "photo": "/chest-walnut-double-home.jpg"
+      }
+    ],
+    "Walnut Low Dresser": [
+      {
+        "n": "In a hallway",
+        "photo": "/chest-walnut-low-home.jpg"
+      }
+    ],
+    "Walnut Mid Dresser": [
+      {
+        "n": "In a bedroom",
+        "photo": "/chest-walnut-mid-home.jpg"
+      }
+    ],
+    "Ash Wide Dresser": [
+      {
+        "n": "In a bedroom",
+        "photo": "/chest-ash-home.jpg"
+      }
+    ],
+    "Oak Grand Dresser": [
+      {
+        "n": "In a bedroom",
+        "photo": "/chest-oak-home.jpg"
+      }
+    ],
+    "Walnut Tower Cabinet": [
+      {
+        "n": "In a hallway",
+        "photo": "/hall-tower-home.jpg"
+      }
+    ],
+    "Walnut Bench": [
+      {
+        "n": "In a hallway",
+        "photo": "/hall-bench-home.jpg"
+      }
+    ],
+    "Oak Slim Cabinet": [
+      {
+        "n": "In a hallway",
+        "photo": "/hall-slim-home.jpg"
+      }
+    ],
+    "Ash Sideboard": [
+      {
+        "n": "In a hallway",
+        "photo": "/hall-sideboard-home.jpg"
+      }
+    ]
+  }
+}

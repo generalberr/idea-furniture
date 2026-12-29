@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useMemo, useState, useCallback } from "react";
 import { supabase, rowToProduct } from "./supabaseClient";
 import ADDED from "./added.json"; // also read by api/share.js for link previews
+import PHOTOS from "./photos.json"; // same
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -254,12 +255,12 @@ export const TYPES = {
 };
 
 export const ROOMS = [
-  { slug: "living-room", name: "Living room", photo: "/room-living.jpg", cat: "Living Room", types: ["sofas", "corner-sofas", "armchairs", "coffee-tables", "tv-units", "lamps-and-rugs"] },
-  { slug: "dining-room", name: "Dining room", photo: "/room-dining.jpg", cat: "Dining", types: ["dining-tables", "dining-chairs", "sideboards"] },
-  { slug: "kitchen", name: "Kitchen", photo: "/room-kitchen.jpg", cat: "Kitchen", near: "dining-room", types: ["kitchens"] },
-  { slug: "bedroom", name: "Bedroom", photo: "/room-bedroom.jpg", cat: "Bedroom", types: ["beds", "bedside-tables", "dressers", "wardrobes"] },
-  { slug: "office", name: "Office", photo: "/room-office.jpg", cat: "Office", types: ["desks-and-bookcases"] },
-  { slug: "hallway", name: "Hallway", photo: "/room-hallway.jpg", cat: "Entryway", types: ["shoe-cabinets"] },
+  { slug: "living-room", name: "Living room", photo: "/cocoa-home-corner.jpg", cat: "Living Room", types: ["sofas", "corner-sofas", "armchairs", "coffee-tables", "tv-units", "lamps-and-rugs"] },
+  { slug: "bedroom", name: "Bedroom", photo: "/storm-home.jpg", cat: "Bedroom", types: ["beds", "bedside-tables", "dressers", "wardrobes"] },
+  { slug: "dining-room", name: "Dining room", photo: "/garnet-dining.jpg", cat: "Dining", types: ["dining-tables", "dining-chairs", "sideboards"] },
+  { slug: "kitchen", name: "Kitchen", photo: "/ridge-side.jpg", cat: "Kitchen", near: "dining-room", types: ["kitchens"] },
+  { slug: "office", name: "Office", photo: "/office-home.jpg", cat: "Office", types: ["desks-and-bookcases"] },
+  { slug: "hallway", name: "Hallway", photo: "/hallway-home.jpg", cat: "Entryway", types: ["shoe-cabinets"] },
 ];
 
 /** The collections, grouped by the room they are for. `home` are the six on the home page. */
@@ -267,110 +268,110 @@ export const COLLECTION_ROOMS = [
   { slug: "living", name: "Living and dining rooms", others: "Other living room collections" },
   { slug: "bedroom", name: "Bedrooms", others: "Other bedrooms" },
 ];
-/** The bedrooms by the colour you notice first, for the buttons on the Collections page. */
+/** The bedrooms by the colour you notice first, for the buttons on the Collections page and above the beds. */
 export const LOOKS = [
   { slug: "light", name: "White, cream and beige" },
   { slug: "grey", name: "Grey" },
   { slug: "dark", name: "Dark colours" },
   { slug: "wood", name: "Wood" },
 ];
-export const HOME_COLLECTIONS = ["garnet", "alba", "regal", "raven", "opal", "hazel"];
+export const HOME_COLLECTIONS = ["regal", "alba", "garnet", "raven", "curve", "hazel"];
 
 /** Families of pieces in one design. `set` is the piece in the catalogue that stands for the whole room.
  *  `ways` are the ways a living room is sold together: as a set, as a corner sofa. `sofa` names the piece that is that way. */
 export const COLLECTIONS = [
-  { slug: "regal", room: "living", name: "Regal", photo: "/regal-set.jpg", line: "Buttoned beige velvet and dark walnut, as a set or as a corner sofa.",
+  { slug: "regal", room: "living", name: "Regal", photo: "/regal-home.jpg", line: "Buttoned beige velvet and dark walnut, as a set or as a corner sofa.",
     desc: "A grand living room with deep buttons on the arms and along the front, soft smooth seats and big loose cushions. Everything stands on a slim base of dark walnut, and the table has a walnut tray as its top.",
     ways: [
-      { id: "set", name: "The living room set", quote: "Regal Living Room Set", ask: "Ask for a quote for the set", has: "A 3-seater, a 2-seater, two armchairs and the table.", photos: [{ n: "Sand beige velvet", h: "#B99676", photo: "/regal-set.jpg" }, { n: "Bottle green velvet", h: "#1C4A2B", photo: "/regal-set-green.jpg" }] },
-      { id: "corner", name: "The corner sofa", quote: "Regal Corner Sofa with table", ask: "Ask for a quote for the corner sofa", has: "One big corner sofa and the same table.", sofa: "Regal Corner Sofa", photos: [{ n: "Sand beige velvet", h: "#B99676", photo: "/regal-corner-room.jpg" }, { n: "Bottle green velvet", h: "#1C4A2B", photo: "/regal-corner-room-green.jpg" }] },
-      { id: "lounge", name: "The lounge sofa", quote: "Regal Lounge Sofa", ask: "Ask for a quote for the lounge sofa", has: "With a long seat on one side and a big footstool that fills the other, so you can lie down on it.", sofa: "Regal Lounge Sofa", photos: [{ n: "Sand beige velvet", h: "#B99676", photo: "/regal-lounge-room.jpg" }] },
+      { id: "set", name: "The living room set", quote: "Regal Living Room Set", ask: "Ask for a quote for the set", has: "A 3-seater, a 2-seater, two armchairs and the table.", photos: [{ n: "Sand beige velvet", h: "#B99676", photo: "/regal-home.jpg" }, { n: "Bottle green velvet", h: "#1C4A2B", photo: "/regal-home-green.jpg" }] },
+      { id: "corner", name: "The corner sofa", quote: "Regal Corner Sofa with table", ask: "Ask for a quote for the corner sofa", has: "One big corner sofa and the same table.", sofa: "Regal Corner Sofa", photos: [{ n: "Sand beige velvet", h: "#B99676", photo: "/regal-home-corner.jpg" }, { n: "Bottle green velvet", h: "#1C4A2B", photo: "/regal-home-corner-green.jpg" }] },
+      { id: "lounge", name: "The lounge sofa", quote: "Regal Lounge Sofa", ask: "Ask for a quote for the lounge sofa", has: "With a long seat on one side and a big footstool that fills the other, so you can lie down on it.", sofa: "Regal Lounge Sofa", photos: [{ n: "Sand beige velvet", h: "#B99676", photo: "/regal-home-lounge.jpg" }] },
     ],
     pieces: ["Regal 3-Seater Sofa", "Regal 2-Seater Sofa", "Regal Armchair", "Regal Corner Sofa", "Regal Table", "Regal Lounge Sofa"] },
-  { slug: "baron", room: "living", name: "Baron", photo: "/baron-set.jpg", line: "Stone grey velvet with big round arms, as a set or as a corner sofa.",
+  { slug: "baron", room: "living", name: "Baron", photo: "/baron-home.jpg", line: "Stone grey velvet with big round arms, as a set or as a corner sofa.",
     desc: "A classic club sofa without the buttons. One thick, soft roll runs over the arms and the back, with wide ribs all along it. The seats are deep and smooth, and everything stands on small turned feet in dark oak.",
     ways: [
-      { id: "set", name: "The living room set", quote: "Baron Living Room Set", ask: "Ask for a quote for the set", has: "A 3-seater, a 2-seater, two armchairs and the table.", photos: [{ n: "Stone grey velvet", h: "#8B7A69", photo: "/baron-set.jpg" }, { n: "Midnight blue velvet", h: "#152650", photo: "/baron-set-blue.jpg" }] },
-      { id: "corner", name: "The corner sofa", quote: "Baron Corner Sofa with table", ask: "Ask for a quote for the corner sofa", has: "One big corner sofa and the same table.", sofa: "Baron Corner Sofa", photos: [{ n: "Stone grey velvet", h: "#8B7A69", photo: "/baron-corner-room.jpg" }, { n: "Midnight blue velvet", h: "#152650", photo: "/baron-corner-room-blue.jpg" }] },
+      { id: "set", name: "The living room set", quote: "Baron Living Room Set", ask: "Ask for a quote for the set", has: "A 3-seater, a 2-seater, two armchairs and the table.", photos: [{ n: "Stone grey velvet", h: "#8B7A69", photo: "/baron-home.jpg" }, { n: "Midnight blue velvet", h: "#152650", photo: "/baron-home-blue.jpg" }] },
+      { id: "corner", name: "The corner sofa", quote: "Baron Corner Sofa with table", ask: "Ask for a quote for the corner sofa", has: "One big corner sofa and the same table.", sofa: "Baron Corner Sofa", photos: [{ n: "Stone grey velvet", h: "#8B7A69", photo: "/baron-home-corner.jpg" }, { n: "Midnight blue velvet", h: "#152650", photo: "/baron-home-corner-blue.jpg" }] },
     ],
     pieces: ["Baron 3-Seater Sofa", "Baron 2-Seater Sofa", "Baron Armchair", "Baron Corner Sofa", "Baron Table"] },
-  { slug: "cocoa", room: "living", name: "Cocoa", photo: "/cocoa-set.jpg", line: "Light brown velvet with soft ribs and slim gold legs, as a set or as a corner sofa.",
+  { slug: "cocoa", room: "living", name: "Cocoa", photo: "/cocoa-home.jpg", line: "Light brown velvet with soft ribs and slim gold legs, as a set or as a corner sofa.",
     desc: "A light, modern living room in soft brown velvet. Wide ribs run over the backs and the arms, and one slim gold line on the front of each arm goes down and becomes the leg.",
     ways: [
-      { id: "set", name: "The living room set", quote: "Cocoa Living Room Set", ask: "Ask for a quote for the set", has: "A 3-seater, a 2-seater, two armchairs and the table.", photos: [{ n: "Light cocoa velvet", h: "#8A684C", photo: "/cocoa-set.jpg" }, { n: "Ivory velvet", h: "#DDC8AD", photo: "/cocoa-set-ivory.jpg" }] },
-      { id: "corner", name: "The corner sofa", quote: "Cocoa Corner Sofa with table", ask: "Ask for a quote for the corner sofa", has: "One big corner sofa and the same table.", sofa: "Cocoa Corner Sofa", photos: [{ n: "Light cocoa velvet", h: "#8A684C", photo: "/cocoa-corner-room.jpg" }, { n: "Ivory velvet", h: "#DDC8AD", photo: "/cocoa-corner-room-ivory.jpg" }] },
+      { id: "set", name: "The living room set", quote: "Cocoa Living Room Set", ask: "Ask for a quote for the set", has: "A 3-seater, a 2-seater, two armchairs and the table.", photos: [{ n: "Light cocoa velvet", h: "#8A684C", photo: "/cocoa-home.jpg" }, { n: "Ivory velvet", h: "#DDC8AD", photo: "/cocoa-home-ivory.jpg" }] },
+      { id: "corner", name: "The corner sofa", quote: "Cocoa Corner Sofa with table", ask: "Ask for a quote for the corner sofa", has: "One big corner sofa and the same table.", sofa: "Cocoa Corner Sofa", photos: [{ n: "Light cocoa velvet", h: "#8A684C", photo: "/cocoa-home-corner.jpg" }, { n: "Ivory velvet", h: "#DDC8AD", photo: "/cocoa-home-corner-ivory.jpg" }] },
     ],
     pieces: ["Cocoa 3-Seater Sofa", "Cocoa 2-Seater Sofa", "Cocoa Armchair", "Cocoa Corner Sofa", "Cocoa Coffee Table", "Cocoa Ribbed Table"] },
-  { slug: "garnet", room: "living", name: "Garnet", set: "Garnet Collection", photo: "/garnet-all.jpg", line: "Curved bouclé, dark marble and wine red, for the living and the dining room.",
+  { slug: "garnet", room: "living", name: "Garnet", set: "Garnet Collection", photo: "/garnet-home.jpg", line: "Curved bouclé, dark marble and wine red, for the living and the dining room.",
     pieces: ["Garnet Sofa", "Garnet Armchair", "Garnet Coffee Tables", "Garnet Side Table", "Garnet Dining Table", "Garnet Dining Armchair", "Garnet Dining Chair", "Garnet Sideboard", "Garnet Floor Lamp", "Garnet Table Lamp", "Garnet Rug"] },
-  { slug: "curve", room: "living", name: "Curve", set: "Curve Living Room Set", photo: "/room-curve.jpg", line: "Open frames in solid walnut or oak, for every room in the house.",
+  { slug: "curve", room: "living", name: "Curve", set: "Curve Living Room Set", photo: "/curve-home.jpg", line: "Open frames in solid walnut or oak, for every room in the house.",
     pieces: ["Curve Sofa", "Curve Armchair", "Curve Coffee Table", "Curve Dining Chair", "Curve Bedside Table", "Curve Desk", "Curve Bookcase"] },
-  { slug: "opal", room: "living", name: "Opal", set: "Opal Living Room Set", photo: "/opal-room.jpg", line: "Soft round shapes in cream, light blue and wine red.",
+  { slug: "opal", room: "living", name: "Opal", set: "Opal Living Room Set", photo: "/opal-home.jpg", line: "Soft round shapes in cream, light blue and wine red.",
     pieces: ["Opal Corner Sofa", "Opal Armchair", "Opal Pouf", "Opal Coffee Tables"] },
-  { slug: "bonbon", room: "living", name: "Bonbon", photo: "/room-bonbon.jpg", design: "/design/bonbon-sofa", line: "Four small sofas with soft rolls, in the colours you choose.",
+  { slug: "bonbon", room: "living", name: "Bonbon", photo: "/bonbon-home.jpg", design: "/design/bonbon-sofa", line: "Four small sofas with soft rolls, in the colours you choose.",
     desc: "One soft, rounded seat and four ways to finish the back. Every roll and cushion can have its own fabric, so no two need to look the same.",
     pieces: ["Bonbon Duo Sofa", "Bonbon Bloom Sofa", "Bonbon Moss Sofa", "Bonbon Mosaic Sofa"] },
-  { slug: "alba", room: "bedroom", look: "light", name: "Alba", photo: "/alba-set.jpg", quote: "Alba Bedroom", line: "A soft, padded bedroom in cream bouclé, walnut and brass.",
+  { slug: "alba", room: "bedroom", look: "light", name: "Alba", photo: "/alba-home.jpg", quote: "Alba Bedroom", line: "A soft, padded bedroom in cream bouclé, walnut and brass.",
     desc: "A soft bed made of thick padded blocks, on a base of solid walnut. The two bedside cabinets share its rounded corners and thin lines of brass. The doors of the big wardrobe are gently rounded too, so its front repeats the rhythm of the headboard in wood.",
     pieces: ["Alba Bed", "Alba Bedside Cabinet", "Alba Wardrobe"] },
-  { slug: "raven", room: "bedroom", look: "dark", name: "Raven", photo: "/raven-set.jpg", quote: "Raven Bedroom", line: "A dramatic bedroom in black velvet, black lacquer and brass.",
+  { slug: "raven", room: "bedroom", look: "dark", name: "Raven", photo: "/raven-home.jpg", quote: "Raven Bedroom", line: "A dramatic bedroom in black velvet, black lacquer and brass.",
     desc: "A headboard that goes almost to the ceiling, in black velvet with slim strips of brass. The two bedside cabinets and the big wardrobe are black too, with brass ring handles and slim brass frames under them. The mattress lifts up, so the whole base of the bed is storage.",
     pieces: ["Raven Bed", "Raven Bedside Cabinet", "Raven Wardrobe"] },
-  { slug: "luna", room: "bedroom", look: "light", name: "Luna", photo: "/luna-set.jpg", quote: "Luna Bedroom", line: "A round, glamorous bedroom in white velvet, cream and brass.",
+  { slug: "luna", room: "bedroom", look: "light", name: "Luna", photo: "/luna-home.jpg", quote: "Luna Bedroom", line: "A round, glamorous bedroom in white velvet, cream and brass.",
     desc: "A round bed with a headboard like a half moon, made of big soft rolls. The two bedside cabinets and the big wardrobe are just as round, in smooth cream lacquer with thin lines of brass.",
     pieces: ["Luna Bed", "Luna Bedside Cabinet", "Luna Wardrobe"] },
-  { slug: "sapphire", room: "bedroom", look: "dark", name: "Sapphire", photo: "/sapphire-set.jpg", quote: "Sapphire Bedroom", line: "A grand bedroom in buttoned navy velvet and white painted wood.",
+  { slug: "sapphire", room: "bedroom", look: "dark", name: "Sapphire", photo: "/sapphire-home.jpg", quote: "Sapphire Bedroom", line: "A grand bedroom in buttoned navy velvet and white painted wood.",
     desc: "A sleigh bed in deep navy velvet, buttoned all over, with a thick soft roll at the top and at the foot. The two bedside cabinets and the big wardrobe are classic and white, in painted solid wood with small brass knobs. The mattress lifts up, so the whole base of the bed is storage.",
     pieces: ["Sapphire Bed", "Sapphire Bedside Cabinet", "Sapphire Wardrobe"] },
-  { slug: "hazel", room: "bedroom", look: "light", name: "Hazel", photo: "/hazel-set.jpg", quote: "Hazel Bedroom", line: "A warm bedroom in beige velvet, walnut and small brass studs.",
+  { slug: "hazel", room: "bedroom", look: "light", name: "Hazel", photo: "/hazel-home.jpg", quote: "Hazel Bedroom", line: "A warm bedroom in beige velvet, walnut and small brass studs.",
     desc: "A beige velvet bed with wide rounded channels, framed by fine lines of small brass studs. The two bedside cabinets and the big wardrobe are clean and straight in warm walnut, each with thin lines of brass. The mattress lifts up, so the whole base of the bed is storage.",
     pieces: ["Hazel Bed", "Hazel Bedside Cabinet", "Hazel Wardrobe"] },
-  { slug: "mist", room: "bedroom", look: "grey", name: "Mist", photo: "/mist-set.jpg", quote: "Mist Bedroom", line: "A soft bedroom in silver grey velvet and cream painted wood.",
+  { slug: "mist", room: "bedroom", look: "grey", name: "Mist", photo: "/mist-home.jpg", quote: "Mist Bedroom", line: "A soft bedroom in silver grey velvet and cream painted wood.",
     desc: "A bed you sink into: thick rolls of silver grey velvet run all the way around it. The two bedside cabinets and the big wardrobe are simple framed pieces in solid wood, painted a warm cream. The mattress lifts up, so the whole base of the bed is storage.",
     pieces: ["Mist Bed", "Mist Bedside Cabinet", "Mist Wardrobe"] },
-  { slug: "vega", room: "bedroom", look: "dark", name: "Vega", photo: "/vega-set.jpg", quote: "Vega Bedroom", line: "A glamorous bedroom in navy velvet, dark ribbed oak and brass.",
+  { slug: "vega", room: "bedroom", look: "dark", name: "Vega", photo: "/vega-home.jpg", quote: "Vega Bedroom", line: "A glamorous bedroom in navy velvet, dark ribbed oak and brass.",
     desc: "A large V in brass shines in the middle of the navy headboard, with slim pleats spreading out on both sides. The two bedside cabinets are round and the big wardrobe has rounded ends, all in dark oak with fine upright ribs. The mattress lifts up, so the whole base of the bed is storage.",
     pieces: ["Vega Bed", "Vega Bedside Cabinet", "Vega Wardrobe"] },
-  { slug: "willow", room: "bedroom", look: "light", name: "Willow", photo: "/willow-set.jpg", quote: "Willow Bedroom", line: "A light, natural bedroom in ivory velvet, pale oak and woven cane.",
+  { slug: "willow", room: "bedroom", look: "light", name: "Willow", photo: "/willow-home.jpg", quote: "Willow Bedroom", line: "A light, natural bedroom in ivory velvet, pale oak and woven cane.",
     desc: "A very tall ivory bed with a quiet rhythm of wide and narrow panels. The two bedside cabinets and the big wardrobe are pale solid oak, with fronts in natural woven cane. The mattress lifts up, so the whole base of the bed is storage.",
     pieces: ["Willow Bed", "Willow Bedside Cabinet", "Willow Wardrobe"] },
-  { slug: "onyx", room: "bedroom", look: "dark", name: "Onyx", photo: "/onyx-set.jpg", quote: "Onyx Bedroom", line: "A classic bedroom in charcoal velvet and painted dove grey wood.",
+  { slug: "onyx", room: "bedroom", look: "dark", name: "Onyx", photo: "/onyx-home.jpg", quote: "Onyx Bedroom", line: "A classic bedroom in charcoal velvet and painted dove grey wood.",
     desc: "A tall charcoal velvet bed with a soft arch in the middle of the headboard. The two bedside cabinets and the big wardrobe are solid wood, painted a pale dove grey, and the doors repeat the arch. The mattress lifts up, so the whole base of the bed is storage.",
     pieces: ["Onyx Bed", "Onyx Bedside Cabinet", "Onyx Wardrobe"] },
-  { slug: "bianca", room: "bedroom", look: "light", name: "Bianca", photo: "/bianca-set.jpg", quote: "Bianca Bedroom", line: "A bright bedroom in ivory bouclé, cream lacquer and brass arches.",
+  { slug: "bianca", room: "bedroom", look: "light", name: "Bianca", photo: "/bianca-home.jpg", quote: "Bianca Bedroom", line: "A bright bedroom in ivory bouclé, cream lacquer and brass arches.",
     desc: "An ivory bouclé bed with a high, full foot end. The two bedside cabinets and the big wardrobe are smooth cream lacquer with rounded corners and tall arched handles in brass. The cabinets have tops in rose-brown marble. The mattress lifts up, so the whole base of the bed is storage.",
     pieces: ["Bianca Bed", "Bianca Bedside Cabinet", "Bianca Wardrobe"] },
-  { slug: "jade", room: "bedroom", look: "dark", name: "Jade", photo: "/jade-set.jpg", quote: "Jade Bedroom", line: "A grand bedroom in green velvet, painted wood and smoked oak.",
+  { slug: "jade", room: "bedroom", look: "dark", name: "Jade", photo: "/jade-home.jpg", quote: "Jade Bedroom", line: "A grand bedroom in green velvet, painted wood and smoked oak.",
     desc: "A tall velvet bed with a high foot end and sides that sweep down in one long curve. The two bedside cabinets and the big wardrobe are solid wood, painted a soft grey-green, with tops in dark smoked oak. The mattress lifts up, so the whole base of the bed is storage.",
     pieces: ["Jade Bed", "Jade Bedside Cabinet", "Jade Wardrobe"] },
-  { slug: "frost", room: "bedroom", look: "grey", name: "Frost", photo: "/frost-set.jpg", quote: "Frost Bedroom", line: "A polished bedroom in silver grey velvet, white and walnut.",
+  { slug: "frost", room: "bedroom", look: "grey", name: "Frost", photo: "/frost-home.jpg", quote: "Frost Bedroom", line: "A polished bedroom in silver grey velvet, white and walnut.",
     desc: "A silver grey bed with scooped corners and a fine line of small silver studs. The two bedside cabinets are round, in soft white with walnut tops, and the big wardrobe follows them with rounded corners. The mattress lifts up, so the whole base of the bed is storage.",
     pieces: ["Frost Bed", "Frost Bedside Cabinet", "Frost Wardrobe"] },
-  { slug: "amber", room: "bedroom", look: "light", name: "Amber", photo: "/amber-set.jpg", quote: "Amber Bedroom", line: "A tailored bedroom in camel velvet and deep espresso oak.",
+  { slug: "amber", room: "bedroom", look: "light", name: "Amber", photo: "/amber-home.jpg", quote: "Amber Bedroom", line: "A tailored bedroom in camel velvet and deep espresso oak.",
     desc: "A soft camel bed with one thin black line that outlines the headboard and the foot end. The two bedside cabinets and the big wardrobe are deep espresso oak, with the same thin black line around their doors and drawers. The mattress lifts up, so the whole base of the bed is storage.",
     pieces: ["Amber Bed", "Amber Bedside Cabinet", "Amber Wardrobe"] },
-  { slug: "storm", room: "bedroom", look: "grey", name: "Storm", photo: "/storm-set.jpg", quote: "Storm Bedroom", line: "An art deco bedroom in slate grey velvet and ribbed walnut.",
+  { slug: "storm", room: "bedroom", look: "grey", name: "Storm", photo: "/storm-home.jpg", quote: "Storm Bedroom", line: "An art deco bedroom in slate grey velvet and ribbed walnut.",
     desc: "The headboard and the foot end rise in steps, with a scooped corner on each side, like a building from the 1920s. The two bedside cabinets and the big wardrobe are warm walnut with fine upright ribs.",
     pieces: ["Storm Bed", "Storm Bedside Cabinet", "Storm Wardrobe"] },
-  { slug: "pearl", room: "bedroom", look: "light", name: "Pearl", photo: "/pearl-set.jpg", quote: "Pearl Bedroom", line: "A light, classic bedroom in cream velvet, ivory and walnut.",
+  { slug: "pearl", room: "bedroom", look: "light", name: "Pearl", photo: "/pearl-home.jpg", quote: "Pearl Bedroom", line: "A light, classic bedroom in cream velvet, ivory and walnut.",
     desc: "Cream and ivory, held together by slim lines of solid walnut. The tall velvet headboard sits in a walnut frame with rounded corners, and the big wardrobe has the same frame around its front. The mattress lifts up, so the whole base of the bed is storage.",
     pieces: ["Pearl Bed", "Pearl Bedside Cabinet", "Pearl Wardrobe"] },
-  { slug: "slate", room: "bedroom", look: "grey", name: "Slate", photo: "/slate-set.jpg", quote: "Slate Bedroom", line: "A fresh bedroom in stone grey velvet and pale painted wood.",
+  { slug: "slate", room: "bedroom", look: "grey", name: "Slate", photo: "/slate-home.jpg", quote: "Slate Bedroom", line: "A fresh bedroom in stone grey velvet and pale painted wood.",
     desc: "Large padded zigzags in stone grey velvet give this bed its pattern. The two bedside cabinets and the big wardrobe are simple and classic, in solid wood painted a pale warm grey. The mattress lifts up, so the whole base of the bed is storage.",
     pieces: ["Slate Bed", "Slate Bedside Cabinet", "Slate Wardrobe"] },
-  { slug: "aurora", room: "bedroom", look: "light", name: "Aurora", photo: "/aurora-set.jpg", quote: "Aurora Bedroom", line: "A warm, grand bedroom in champagne velvet and dark walnut.",
+  { slug: "aurora", room: "bedroom", look: "light", name: "Aurora", photo: "/aurora-home.jpg", quote: "Aurora Bedroom", line: "A warm, grand bedroom in champagne velvet and dark walnut.",
     desc: "A very tall champagne bed with a large zigzag pattern, like herringbone. The two bedside cabinets are dark walnut, and the doors of the big wardrobe repeat the zigzag in the grain of the wood. The mattress lifts up, so the whole base of the bed is storage.",
     pieces: ["Aurora Bed", "Aurora Bedside Cabinet", "Aurora Wardrobe"] },
-  { slug: "topaz", room: "bedroom", look: "light", name: "Topaz", photo: "/topaz-set.jpg", quote: "Topaz Bedroom", line: "A low, warm bedroom in oat bouclé, dark walnut and brass.",
+  { slug: "topaz", room: "bedroom", look: "light", name: "Topaz", photo: "/topaz-home.jpg", quote: "Topaz Bedroom", line: "A low, warm bedroom in oat bouclé, dark walnut and brass.",
     desc: "A low bed with one long padded headboard that runs behind both bedside cabinets. The cabinets and the big wardrobe are dark walnut with straight lines and thin edges of brass. The mattress lifts up, so the whole base of the bed is storage.",
     pieces: ["Topaz Bed", "Topaz Bedside Cabinet", "Topaz Wardrobe"] },
-  { slug: "agate", room: "bedroom", look: "light", name: "Agate", photo: "/agate-set.jpg", quote: "Agate Bedroom", line: "A calm, modern bedroom in stone velvet, white and pale oak.",
+  { slug: "agate", room: "bedroom", look: "light", name: "Agate", photo: "/agate-home.jpg", quote: "Agate Bedroom", line: "A calm, modern bedroom in stone velvet, white and pale oak.",
     desc: "A tall bed with narrow padded lines in soft stone velvet. The two bedside cabinets and the big wardrobe are plain and white, each held in a slim frame of pale solid oak, with no handles to interrupt the front.",
     pieces: ["Agate Bed", "Agate Bedside Cabinet", "Agate Wardrobe"] },
-  { slug: "dusk", room: "bedroom", look: "wood", name: "Dusk", photo: "/dusk-room.jpg", quote: "Dusk Bedroom", line: "A bedroom in solid walnut and ivory, with a soft light behind the bed.",
+  { slug: "dusk", room: "bedroom", look: "wood", name: "Dusk", photo: "/dusk-home.jpg", quote: "Dusk Bedroom", line: "A bedroom in solid walnut and ivory, with a soft light behind the bed.",
     desc: "A low bed that seems to float, in front of one long wall of walnut. A soft light sits hidden behind the headboard, so the room glows without a lamp. The tables, chests and wardrobe share the same rounded corners and ivory fronts, and every drawer opens by a scooped walnut rail instead of a handle.",
     pieces: ["Dusk Bed", "Dusk Bedside Table", "Dusk Wide Chest", "Dusk Tall Chest", "Dusk Wardrobe"] },
-  { slug: "quill", room: "bedroom", look: "wood", name: "Quill", photo: "/quill-room.jpg", quote: "Quill Bedroom", line: "A tall, straight bedroom in smoked oak, patterned like a feather.",
+  { slug: "quill", room: "bedroom", look: "wood", name: "Quill", photo: "/quill-home.jpg", quote: "Quill Bedroom", line: "A tall, straight bedroom in smoked oak, patterned like a feather.",
     desc: "Narrow strips of oak are laid in a wide chevron that meets in the middle, like a feather. The pattern runs across the headboard and every door and drawer. The frames around it are slim and straight, and everything stands on light tapered legs.",
     pieces: ["Quill Bed", "Quill Bedside Table", "Quill Wide Chest", "Quill Dressing Table", "Quill Wardrobe"] },
 ];
@@ -395,9 +396,11 @@ const place = (p) => { const i = TYPES[p.type].pieces.indexOf(p.name); return i 
 
 /** The older photos were taken on white and grey. The same photos, matched to the warm studio of the newer ones, are in /p. */
 const OLDER = /^\/(bed-(oak|walnut)-|dresser-|shoe-|tv-|2seater-|sofa-(ivory|onyx|sand|slate)|(sofa|armchair|coffee|desk)-curve-|corner-(classic|clean|curved|deep|ushape|ivory|onyx|sand|slate))/;
-const matched = (src) => (src && OLDER.test(src) ? `/p${src}` : src);
+/** The first pieces keep their photo names in the database; photos.json says which newer photo to show instead, and has the photos of them at home. */
+const matched = (src) => (src && (PHOTOS.newer[src] || (OLDER.test(src) ? `/p${src}` : src))) || src;
 const matchPhotos = (p) => ({
   ...p,
+  ...(!p.views && PHOTOS.views[p.name] ? { views: PHOTOS.views[p.name] } : {}),
   colors: p.colors.map((c) => ({ ...c, photo: matched(c.photo), ...(c.photos ? { photos: Object.fromEntries(Object.entries(c.photos).map(([k, v]) => [k, matched(v)])) } : {}) })),
 });
 
@@ -486,6 +489,7 @@ export function ShopProvider({ children }) {
         ...(TYPES[t].also || []).map((n) => pieces.find((p) => p.name === n)).filter(Boolean),
       ];
     });
+    byType.beds = byType.beds.map((p) => ({ ...p, look: (COLLECTIONS.find((c) => c.pieces.includes(p.name)) || { look: "wood" }).look }));
     const rooms = ROOMS.map((x) => ({
       ...x,
       types: x.types.filter((t) => byType[t].length).map((t) => ({ slug: t, ...TYPES[t], pieces: byType[t] })),

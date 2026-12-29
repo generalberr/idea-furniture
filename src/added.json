@@ -24,6 +24,12 @@
         "h": "#C9A96E",
         "photo": "/table-column-oak.jpg"
       }
+    ],
+    "views": [
+      {
+        "n": "In a dining room",
+        "photo": "/columntable-home.jpg"
+      }
     ]
   },
   {
@@ -46,6 +52,16 @@
         "n": "Natural oak",
         "h": "#C9A96E",
         "photo": "/chair-curve-oak.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "Around a dining table",
+        "photo": "/columntable-home.jpg"
+      },
+      {
+        "n": "At a desk",
+        "photo": "/office-home.jpg"
       }
     ]
   },
@@ -74,6 +90,12 @@
         "h": "#C9A96E",
         "photo": "/coffee-column-oak.jpg"
       }
+    ],
+    "views": [
+      {
+        "n": "In a living room",
+        "photo": "/columncoffee-home.jpg"
+      }
     ]
   },
   {
@@ -96,6 +118,12 @@
         "n": "Natural oak",
         "h": "#C9A96E",
         "photo": "/bedside-curve-oak.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "Next to a bed",
+        "photo": "/curvebedside-home.jpg"
       }
     ]
   },
@@ -124,6 +152,12 @@
         "h": "#C9A96E",
         "photo": "/desk-curve-oak.jpg"
       }
+    ],
+    "views": [
+      {
+        "n": "In a home office",
+        "photo": "/office-home.jpg"
+      }
     ]
   },
   {
@@ -151,6 +185,12 @@
         "h": "#C9A96E",
         "photo": "/bookcase-curve-oak.jpg"
       }
+    ],
+    "views": [
+      {
+        "n": "In a home office",
+        "photo": "/office-home.jpg"
+      }
     ]
   },
   {
@@ -168,7 +208,7 @@
       {
         "n": "Walnut, grey bouclé and wine red",
         "h": "#5B1F2A",
-        "photo": "/garnet-all.jpg"
+        "photo": "/garnet-home.jpg"
       }
     ]
   },
@@ -187,7 +227,13 @@
       {
         "n": "Cream corduroy, light blue and wine red",
         "h": "#D9CDBD",
-        "photo": "/opal-room.jpg"
+        "photo": "/opal-home.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "Closer to the corner sofa",
+        "photo": "/opal-home-close.jpg"
       }
     ]
   },
@@ -206,7 +252,7 @@
       {
         "n": "Walnut and ivory linen",
         "h": "#6B4A36",
-        "photo": "/room-curve.jpg"
+        "photo": "/curve-home.jpg"
       }
     ]
   },
@@ -280,6 +326,12 @@
         "h": "#B0654A",
         "photo": "/p/bonbon-duo.jpg"
       }
+    ],
+    "views": [
+      {
+        "n": "All four sofas together",
+        "photo": "/bonbon-home.jpg"
+      }
     ]
   },
   {
@@ -302,6 +354,12 @@
         "n": "Orange, dusty pink and a flower tapestry",
         "h": "#D0603A",
         "photo": "/p/bonbon-bloom.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "All four sofas together",
+        "photo": "/bonbon-home.jpg"
       }
     ]
   },
@@ -326,6 +384,12 @@
         "h": "#4A4F31",
         "photo": "/p/bonbon-moss.jpg"
       }
+    ],
+    "views": [
+      {
+        "n": "All four sofas together",
+        "photo": "/bonbon-home.jpg"
+      }
     ]
   },
   {
@@ -349,6 +413,12 @@
         "h": "#C99A2C",
         "photo": "/p/bonbon-mosaic.jpg"
       }
+    ],
+    "views": [
+      {
+        "n": "All four sofas together",
+        "photo": "/bonbon-home.jpg"
+      }
     ]
   },
   {
@@ -370,7 +440,17 @@
       {
         "n": "Cream corduroy",
         "h": "#D9CDBD",
-        "photo": "/opal-sofa.jpg"
+        "photo": "/opalset-sofa.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "Closer, in the living room",
+        "photo": "/opal-home-close.jpg"
+      },
+      {
+        "n": "In the living room",
+        "photo": "/opal-home.jpg"
       }
     ]
   },
@@ -389,7 +469,13 @@
       {
         "n": "Light blue with flowers",
         "h": "#AFC0CC",
-        "photo": "/opal-armchair.jpg"
+        "photo": "/opalset-armchair.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the living room",
+        "photo": "/opal-home.jpg"
       }
     ]
   },
@@ -408,7 +494,17 @@
       {
         "n": "Wine-red velvet",
         "h": "#5E2433",
-        "photo": "/opal-pouf.jpg"
+        "photo": "/opalset-pouf.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "Closer, in the living room",
+        "photo": "/opal-home-close.jpg"
+      },
+      {
+        "n": "In the living room",
+        "photo": "/opal-home.jpg"
       }
     ]
   },
@@ -427,7 +523,17 @@
       {
         "n": "Bronze mirror and beige",
         "h": "#7A6A5C",
-        "photo": "/opal-coffee.jpg"
+        "photo": "/opalset-coffee.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "Closer, in the living room",
+        "photo": "/opal-home-close.jpg"
+      },
+      {
+        "n": "In the living room",
+        "photo": "/opal-home.jpg"
       }
     ]
   },
@@ -452,6 +558,12 @@
         "h": "#B5ACA4",
         "photo": "/garnet-sofa.jpg"
       }
+    ],
+    "views": [
+      {
+        "n": "In the living room",
+        "photo": "/garnet-living.jpg"
+      }
     ]
   },
   {
@@ -471,6 +583,12 @@
         "h": "#8C6F68",
         "photo": "/garnet-armchair.jpg"
       }
+    ],
+    "views": [
+      {
+        "n": "In the living room",
+        "photo": "/garnet-living.jpg"
+      }
     ]
   },
   {
@@ -489,6 +607,12 @@
         "n": "Dark brown marble and walnut",
         "h": "#4A3026",
         "photo": "/garnet-coffee.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the living room",
+        "photo": "/garnet-living.jpg"
       }
     ]
   },
@@ -528,6 +652,16 @@
           "3-Seater": "/sofa-curve-3-oak.jpg"
         }
       }
+    ],
+    "views": [
+      {
+        "n": "In a living room",
+        "photo": "/curve-home-sofa.jpg"
+      },
+      {
+        "n": "In the living room set",
+        "photo": "/curve-home.jpg"
+      }
     ]
   },
   {
@@ -551,6 +685,12 @@
         "n": "Natural oak",
         "h": "#C9A96E",
         "photo": "/armchair-curve-oak.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the living room set",
+        "photo": "/curve-home.jpg"
       }
     ]
   },
@@ -580,6 +720,16 @@
         "h": "#C9A96E",
         "photo": "/coffee-curve-oak.jpg"
       }
+    ],
+    "views": [
+      {
+        "n": "In a living room",
+        "photo": "/curve-home-sofa.jpg"
+      },
+      {
+        "n": "In the living room set",
+        "photo": "/curve-home.jpg"
+      }
     ]
   },
   {
@@ -603,6 +753,12 @@
         "h": "#5A3B2A",
         "photo": "/garnet-dining-table.jpg"
       }
+    ],
+    "views": [
+      {
+        "n": "In the dining room",
+        "photo": "/garnet-dining.jpg"
+      }
     ]
   },
   {
@@ -621,6 +777,12 @@
         "n": "Walnut and brick-red velvet",
         "h": "#6E2620",
         "photo": "/garnet-dining-armchair.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the dining room",
+        "photo": "/garnet-dining.jpg"
       }
     ]
   },
@@ -662,7 +824,13 @@
       {
         "n": "Walnut",
         "h": "#5A3B2A",
-        "photo": "/garnet-sideboard.jpg"
+        "photo": "/garnet-credenza.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the dining room",
+        "photo": "/garnet-dining.jpg"
       }
     ]
   },
@@ -683,6 +851,12 @@
         "h": "#5B1F2A",
         "photo": "/garnet-side-table.jpg"
       }
+    ],
+    "views": [
+      {
+        "n": "In the living room",
+        "photo": "/garnet-living.jpg"
+      }
     ]
   },
   {
@@ -702,6 +876,12 @@
         "h": "#5B1F2A",
         "photo": "/garnet-floor-lamp.jpg"
       }
+    ],
+    "views": [
+      {
+        "n": "In the living room",
+        "photo": "/garnet-living.jpg"
+      }
     ]
   },
   {
@@ -720,6 +900,12 @@
         "n": "Wine red",
         "h": "#5B1F2A",
         "photo": "/garnet-table-lamp.jpg"
+      }
+    ],
+    "views": [
+      {
+        "n": "In the dining room",
+        "photo": "/garnet-dining.jpg"
       }
     ]
   },
@@ -744,6 +930,12 @@
         "h": "#CDB79C",
         "photo": "/garnet-rug.jpg"
       }
+    ],
+    "views": [
+      {
+        "n": "In the living room",
+        "photo": "/garnet-living.jpg"
+      }
     ]
   },
   {
@@ -764,26 +956,26 @@
       {
         "n": "Walnut",
         "h": "#6B4430",
-        "photo": "/kitchen-ridge-walnut.jpg"
+        "photo": "/ridge-front-walnut.jpg"
       },
       {
         "n": "Oak",
         "h": "#C49A66",
-        "photo": "/kitchen-ridge-oak.jpg"
+        "photo": "/ridge-front-oak.jpg"
       }
     ],
     "views": [
       {
         "n": "The kitchen from the side",
-        "photo": "/kitchen-ridge-side.jpg"
+        "photo": "/ridge-side.jpg"
       },
       {
         "n": "Close-up of the island",
-        "photo": "/kitchen-ridge-island.jpg"
+        "photo": "/ridge-island.jpg"
       },
       {
         "n": "An open drawer",
-        "photo": "/kitchen-ridge-drawer.jpg"
+        "photo": "/ridge-drawer.jpg"
       }
     ]
   },
@@ -805,17 +997,17 @@
       {
         "n": "Walnut",
         "h": "#6B4430",
-        "photo": "/dusk-bed-side.jpg"
+        "photo": "/dusk-bed-home.jpg"
       }
     ],
     "views": [
       {
-        "n": "The bed from the front",
-        "photo": "/dusk-room.jpg"
+        "n": "The bed from the side",
+        "photo": "/dusk-side.jpg"
       },
       {
-        "n": "Close-up of the headboard",
-        "photo": "/dusk-headboard.jpg"
+        "n": "The whole bedroom",
+        "photo": "/dusk-home.jpg"
       }
     ]
   },
@@ -838,7 +1030,7 @@
     "views": [
       {
         "n": "Next to the bed",
-        "photo": "/dusk-headboard.jpg"
+        "photo": "/dusk-bed-home.jpg"
       }
     ]
   },
@@ -865,7 +1057,7 @@
     "views": [
       {
         "n": "In the bedroom, with a drawer open",
-        "photo": "/dusk-chest-room.jpg"
+        "photo": "/dusk-chest-home.jpg"
       }
     ]
   },
@@ -887,8 +1079,8 @@
     ],
     "views": [
       {
-        "n": "Close-up of the drawers",
-        "photo": "/dusk-drawer.jpg"
+        "n": "In the bedroom",
+        "photo": "/dusk-tall-home.jpg"
       }
     ]
   },
@@ -915,7 +1107,11 @@
     "views": [
       {
         "n": "With the middle doors open",
-        "photo": "/dusk-wardrobe-open.jpg"
+        "photo": "/dusk-wardrobe-home.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/dusk-home.jpg"
       }
     ]
   },
@@ -943,7 +1139,7 @@
     "views": [
       {
         "n": "Four chairs around a round table",
-        "photo": "/stave-chair-room.jpg"
+        "photo": "/stave-home.jpg"
       },
       {
         "n": "The chair from behind",
@@ -977,16 +1173,16 @@
     "views": [
       {
         "n": "The sofa in a living room",
-        "photo": "/drift-room.jpg",
+        "photo": "/drift-home.jpg",
         "photos": {
-          "Corner on the right": "/drift-room-right.jpg"
+          "Corner on the right": "/drift-home-right.jpg"
         }
       },
       {
         "n": "Close-up of the built-in table",
-        "photo": "/drift-close.jpg",
+        "photo": "/drift-home-close.jpg",
         "photos": {
-          "Corner on the right": "/drift-close-right.jpg"
+          "Corner on the right": "/drift-home-close-right.jpg"
         }
       }
     ]
@@ -1009,22 +1205,22 @@
       {
         "n": "Smoked oak",
         "h": "#4A3426",
-        "photo": "/quill-room.jpg"
+        "photo": "/quill-bed-home.jpg"
       },
       {
         "n": "Natural oak",
         "h": "#C49A66",
-        "photo": "/quill-room-oak.jpg"
+        "photo": "/quill-bed-home-oak.jpg"
       }
     ],
     "views": [
       {
         "n": "The bed from the side",
-        "photo": "/quill-bed-side.jpg"
+        "photo": "/quill-side.jpg"
       },
       {
-        "n": "Close-up of the headboard",
-        "photo": "/quill-headboard.jpg"
+        "n": "The whole bedroom",
+        "photo": "/quill-home.jpg"
       }
     ]
   },
@@ -1047,7 +1243,7 @@
     "views": [
       {
         "n": "Next to the bed",
-        "photo": "/quill-bed-side.jpg"
+        "photo": "/quill-bed-home.jpg"
       }
     ]
   },
@@ -1074,7 +1270,7 @@
     "views": [
       {
         "n": "In the bedroom, with a drawer open",
-        "photo": "/quill-chest-room.jpg"
+        "photo": "/quill-chest-home.jpg"
       }
     ]
   },
@@ -1100,7 +1296,7 @@
     "views": [
       {
         "n": "In the bedroom",
-        "photo": "/quill-dressing-room.jpg"
+        "photo": "/quill-dressing-home.jpg"
       }
     ]
   },
@@ -1126,8 +1322,12 @@
     ],
     "views": [
       {
-        "n": "In the bedroom, with two doors open",
-        "photo": "/quill-wardrobe-open.jpg"
+        "n": "With two doors open",
+        "photo": "/quill-wardrobe-home.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/quill-home.jpg"
       }
     ]
   },
@@ -1149,22 +1349,26 @@
       {
         "n": "Cream bouclé",
         "h": "#DDD0B8",
-        "photo": "/alba-room.jpg"
+        "photo": "/alba-bed-home.jpg"
       },
       {
         "n": "Mocha bouclé",
         "h": "#7A5C48",
-        "photo": "/alba-room-mocha.jpg"
+        "photo": "/alba-bed-home-mocha.jpg"
       }
     ],
     "views": [
       {
         "n": "The bed from the side",
-        "photo": "/alba-bed-side.jpg"
+        "photo": "/alba-side.jpg"
       },
       {
         "n": "Close-up of the padding and the base",
         "photo": "/alba-corner.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/alba-home.jpg"
       }
     ]
   },
@@ -1187,7 +1391,7 @@
     "views": [
       {
         "n": "Next to the bed",
-        "photo": "/alba-bed-side.jpg"
+        "photo": "/alba-bed-home.jpg"
       }
     ]
   },
@@ -1214,7 +1418,11 @@
     "views": [
       {
         "n": "In the bedroom, with two doors open",
-        "photo": "/alba-wardrobe-open.jpg"
+        "photo": "/alba-wardrobe-home.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/alba-home.jpg"
       }
     ]
   },
@@ -1236,26 +1444,26 @@
       {
         "n": "Cream velvet",
         "h": "#D9C7AC",
-        "photo": "/pearl-bed-side.jpg"
+        "photo": "/pearl-bed-home.jpg"
       },
       {
         "n": "Dusty blue velvet",
         "h": "#8296A3",
-        "photo": "/pearl-bed-blue.jpg"
+        "photo": "/pearl-bed-home-blue.jpg"
       }
     ],
     "views": [
       {
-        "n": "The bed from the front",
-        "photo": "/pearl-room.jpg"
-      },
-      {
         "n": "With the storage open",
-        "photo": "/pearl-storage.jpg"
+        "photo": "/pearl-lift.jpg"
       },
       {
         "n": "Close-up of the headboard",
         "photo": "/pearl-headboard.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/pearl-home.jpg"
       }
     ]
   },
@@ -1278,7 +1486,7 @@
     "views": [
       {
         "n": "Next to the bed",
-        "photo": "/pearl-bed-side.jpg"
+        "photo": "/pearl-bed-home.jpg"
       }
     ]
   },
@@ -1305,7 +1513,11 @@
     "views": [
       {
         "n": "In the bedroom, with two doors open",
-        "photo": "/pearl-wardrobe-open.jpg"
+        "photo": "/pearl-wardrobe-home.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/pearl-home.jpg"
       }
     ]
   },
@@ -1327,26 +1539,26 @@
       {
         "n": "Green velvet",
         "h": "#4A5445",
-        "photo": "/jade-bed-side.jpg"
+        "photo": "/jade-bed-home.jpg"
       },
       {
         "n": "Stone grey velvet",
         "h": "#8E877D",
-        "photo": "/jade-bed-grey.jpg"
+        "photo": "/jade-bed-home-grey.jpg"
       }
     ],
     "views": [
       {
-        "n": "The bed from the front",
-        "photo": "/jade-room.jpg"
-      },
-      {
         "n": "With the storage open",
-        "photo": "/jade-storage.jpg"
+        "photo": "/jade-lift.jpg"
       },
       {
         "n": "Close-up of the headboard",
         "photo": "/jade-headboard.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/jade-home.jpg"
       }
     ]
   },
@@ -1369,7 +1581,7 @@
     "views": [
       {
         "n": "Next to the bed",
-        "photo": "/jade-bed-side.jpg"
+        "photo": "/jade-bed-home.jpg"
       }
     ]
   },
@@ -1396,7 +1608,11 @@
     "views": [
       {
         "n": "In the bedroom, with two doors open",
-        "photo": "/jade-wardrobe-open.jpg"
+        "photo": "/jade-wardrobe-home.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/jade-home.jpg"
       }
     ]
   },
@@ -1418,22 +1634,26 @@
       {
         "n": "White velvet",
         "h": "#EDEAE4",
-        "photo": "/luna-room.jpg"
+        "photo": "/luna-bed-home.jpg"
       },
       {
         "n": "Cream velvet",
         "h": "#D3C5B2",
-        "photo": "/luna-room-cream.jpg"
+        "photo": "/luna-bed-home-cream.jpg"
       }
     ],
     "views": [
       {
         "n": "The bed from the side",
-        "photo": "/luna-bed-side.jpg"
+        "photo": "/luna-side.jpg"
       },
       {
         "n": "Close-up of the headboard",
         "photo": "/luna-close.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/luna-home.jpg"
       }
     ]
   },
@@ -1456,7 +1676,7 @@
     "views": [
       {
         "n": "Next to the bed",
-        "photo": "/luna-bed-side.jpg"
+        "photo": "/luna-bed-home.jpg"
       }
     ]
   },
@@ -1483,7 +1703,11 @@
     "views": [
       {
         "n": "In the bedroom, with two doors open",
-        "photo": "/luna-wardrobe-open.jpg"
+        "photo": "/luna-wardrobe-home.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/luna-home.jpg"
       }
     ]
   },
@@ -1505,26 +1729,26 @@
       {
         "n": "Charcoal velvet",
         "h": "#4B4948",
-        "photo": "/onyx-room.jpg"
+        "photo": "/onyx-bed-home.jpg"
       },
       {
         "n": "Navy velvet",
         "h": "#25304A",
-        "photo": "/onyx-room-navy.jpg"
+        "photo": "/onyx-bed-home-navy.jpg"
       }
     ],
     "views": [
       {
-        "n": "The bed from the side",
-        "photo": "/onyx-bed-side.jpg"
-      },
-      {
         "n": "With the storage open",
-        "photo": "/onyx-storage.jpg"
+        "photo": "/onyx-lift.jpg"
       },
       {
         "n": "Close-up of the arch",
         "photo": "/onyx-close.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/onyx-home.jpg"
       }
     ]
   },
@@ -1547,7 +1771,7 @@
     "views": [
       {
         "n": "Next to the bed",
-        "photo": "/onyx-bed-side.jpg"
+        "photo": "/onyx-bed-home.jpg"
       }
     ]
   },
@@ -1574,7 +1798,11 @@
     "views": [
       {
         "n": "In the bedroom, with two doors open",
-        "photo": "/onyx-wardrobe-open.jpg"
+        "photo": "/onyx-wardrobe-home.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/onyx-home.jpg"
       }
     ]
   },
@@ -1596,26 +1824,26 @@
       {
         "n": "Oat bouclé",
         "h": "#D5C4A6",
-        "photo": "/topaz-room.jpg"
+        "photo": "/topaz-bed-home.jpg"
       },
       {
         "n": "Olive bouclé",
         "h": "#7A7349",
-        "photo": "/topaz-room-olive.jpg"
+        "photo": "/topaz-bed-home-olive.jpg"
       }
     ],
     "views": [
       {
-        "n": "The bed from the side",
-        "photo": "/topaz-bed-side.jpg"
-      },
-      {
         "n": "With the storage open",
-        "photo": "/topaz-storage.jpg"
+        "photo": "/topaz-lift.jpg"
       },
       {
         "n": "Close-up of the cushions and the base",
         "photo": "/topaz-close.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/topaz-home.jpg"
       }
     ]
   },
@@ -1638,7 +1866,7 @@
     "views": [
       {
         "n": "Next to the bed",
-        "photo": "/topaz-bed-side.jpg"
+        "photo": "/topaz-bed-home.jpg"
       }
     ]
   },
@@ -1665,7 +1893,11 @@
     "views": [
       {
         "n": "In the bedroom, with two doors open",
-        "photo": "/topaz-wardrobe-open.jpg"
+        "photo": "/topaz-wardrobe-home.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/topaz-home.jpg"
       }
     ]
   },
@@ -1687,26 +1919,26 @@
       {
         "n": "Silver grey velvet",
         "h": "#BDBDBB",
-        "photo": "/frost-room.jpg"
+        "photo": "/frost-bed-home.jpg"
       },
       {
         "n": "Taupe velvet",
         "h": "#978B7F",
-        "photo": "/frost-room-taupe.jpg"
+        "photo": "/frost-bed-home-taupe.jpg"
       }
     ],
     "views": [
       {
-        "n": "The bed from the side",
-        "photo": "/frost-bed-side.jpg"
-      },
-      {
         "n": "With the storage open",
-        "photo": "/frost-storage.jpg"
+        "photo": "/frost-lift.jpg"
       },
       {
         "n": "Close-up of the corner and the studs",
         "photo": "/frost-close.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/frost-home.jpg"
       }
     ]
   },
@@ -1729,7 +1961,7 @@
     "views": [
       {
         "n": "Next to the bed",
-        "photo": "/frost-bed-side.jpg"
+        "photo": "/frost-bed-home.jpg"
       }
     ]
   },
@@ -1756,7 +1988,11 @@
     "views": [
       {
         "n": "In the bedroom, with two doors open",
-        "photo": "/frost-wardrobe-open.jpg"
+        "photo": "/frost-wardrobe-home.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/frost-home.jpg"
       }
     ]
   },
@@ -1778,22 +2014,26 @@
       {
         "n": "Stone velvet",
         "h": "#C9BFB0",
-        "photo": "/agate-room.jpg"
+        "photo": "/agate-bed-home.jpg"
       },
       {
         "n": "Taupe velvet",
         "h": "#8B7D6C",
-        "photo": "/agate-room-taupe.jpg"
+        "photo": "/agate-bed-home-taupe.jpg"
       }
     ],
     "views": [
       {
         "n": "The bed from the side",
-        "photo": "/agate-bed-side.jpg"
+        "photo": "/agate-side.jpg"
       },
       {
         "n": "Close-up of the headboard",
         "photo": "/agate-close.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/agate-home.jpg"
       }
     ]
   },
@@ -1816,7 +2056,7 @@
     "views": [
       {
         "n": "Next to the bed",
-        "photo": "/agate-bed-side.jpg"
+        "photo": "/agate-bed-home.jpg"
       }
     ]
   },
@@ -1843,7 +2083,11 @@
     "views": [
       {
         "n": "In the bedroom, with two doors open",
-        "photo": "/agate-wardrobe-open.jpg"
+        "photo": "/agate-wardrobe-home.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/agate-home.jpg"
       }
     ]
   },
@@ -1865,26 +2109,26 @@
       {
         "n": "Navy velvet",
         "h": "#17233C",
-        "photo": "/sapphire-room.jpg"
+        "photo": "/sapphire-bed-home.jpg"
       },
       {
         "n": "Silver grey velvet",
         "h": "#B7BBC3",
-        "photo": "/sapphire-room-silver.jpg"
+        "photo": "/sapphire-bed-home-silver.jpg"
       }
     ],
     "views": [
       {
-        "n": "The bed from the side",
-        "photo": "/sapphire-bed-side.jpg"
-      },
-      {
         "n": "With the storage open",
-        "photo": "/sapphire-storage.jpg"
+        "photo": "/sapphire-lift.jpg"
       },
       {
         "n": "Close-up of the roll and the studs",
         "photo": "/sapphire-close.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/sapphire-home.jpg"
       }
     ]
   },
@@ -1907,7 +2151,7 @@
     "views": [
       {
         "n": "Next to the bed",
-        "photo": "/sapphire-bed-side.jpg"
+        "photo": "/sapphire-bed-home.jpg"
       }
     ]
   },
@@ -1934,7 +2178,11 @@
     "views": [
       {
         "n": "In the bedroom, with two doors open",
-        "photo": "/sapphire-wardrobe-open.jpg"
+        "photo": "/sapphire-wardrobe-home.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/sapphire-home.jpg"
       }
     ]
   },
@@ -1956,26 +2204,26 @@
       {
         "n": "Black velvet",
         "h": "#1B1A1B",
-        "photo": "/raven-room.jpg"
+        "photo": "/raven-bed-home.jpg"
       },
       {
         "n": "Cream velvet",
         "h": "#DCCFB6",
-        "photo": "/raven-room-cream.jpg"
+        "photo": "/raven-bed-home-cream.jpg"
       }
     ],
     "views": [
       {
-        "n": "The bed from the side",
-        "photo": "/raven-bed-side.jpg"
-      },
-      {
         "n": "With the storage open",
-        "photo": "/raven-storage.jpg"
+        "photo": "/raven-lift.jpg"
       },
       {
         "n": "Close-up of the brass strips",
         "photo": "/raven-close.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/raven-home.jpg"
       }
     ]
   },
@@ -1998,7 +2246,7 @@
     "views": [
       {
         "n": "Next to the bed",
-        "photo": "/raven-bed-side.jpg"
+        "photo": "/raven-bed-home.jpg"
       }
     ]
   },
@@ -2025,7 +2273,11 @@
     "views": [
       {
         "n": "In the bedroom, with two doors open",
-        "photo": "/raven-wardrobe-open.jpg"
+        "photo": "/raven-wardrobe-home.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/raven-home.jpg"
       }
     ]
   },
@@ -2047,26 +2299,26 @@
       {
         "n": "Navy velvet",
         "h": "#16223F",
-        "photo": "/vega-room.jpg"
+        "photo": "/vega-bed-home.jpg"
       },
       {
         "n": "Emerald velvet",
         "h": "#0F4A2E",
-        "photo": "/vega-room-emerald.jpg"
+        "photo": "/vega-bed-home-emerald.jpg"
       }
     ],
     "views": [
       {
-        "n": "The bed from the side",
-        "photo": "/vega-bed-side.jpg"
-      },
-      {
         "n": "With the storage open",
-        "photo": "/vega-storage.jpg"
+        "photo": "/vega-lift.jpg"
       },
       {
         "n": "Close-up of the brass and the pleats",
         "photo": "/vega-close.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/vega-home.jpg"
       }
     ]
   },
@@ -2089,7 +2341,7 @@
     "views": [
       {
         "n": "Next to the bed",
-        "photo": "/vega-bed-side.jpg"
+        "photo": "/vega-bed-home.jpg"
       }
     ]
   },
@@ -2116,7 +2368,11 @@
     "views": [
       {
         "n": "In the bedroom, with two doors open",
-        "photo": "/vega-wardrobe-open.jpg"
+        "photo": "/vega-wardrobe-home.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/vega-home.jpg"
       }
     ]
   },
@@ -2138,26 +2394,26 @@
       {
         "n": "Ivory velvet",
         "h": "#DDD1BC",
-        "photo": "/willow-room.jpg"
+        "photo": "/willow-bed-home.jpg"
       },
       {
         "n": "Mocha velvet",
         "h": "#6E4A31",
-        "photo": "/willow-room-mocha.jpg"
+        "photo": "/willow-bed-home-mocha.jpg"
       }
     ],
     "views": [
       {
-        "n": "The bed from the side",
-        "photo": "/willow-bed-side.jpg"
-      },
-      {
         "n": "With the storage open",
-        "photo": "/willow-storage.jpg"
+        "photo": "/willow-lift.jpg"
       },
       {
         "n": "Close-up of the headboard",
         "photo": "/willow-close.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/willow-home.jpg"
       }
     ]
   },
@@ -2180,7 +2436,7 @@
     "views": [
       {
         "n": "Next to the bed",
-        "photo": "/willow-bed-side.jpg"
+        "photo": "/willow-bed-home.jpg"
       }
     ]
   },
@@ -2207,7 +2463,11 @@
     "views": [
       {
         "n": "In the bedroom, with two doors open",
-        "photo": "/willow-wardrobe-open.jpg"
+        "photo": "/willow-wardrobe-home.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/willow-home.jpg"
       }
     ]
   },
@@ -2229,26 +2489,26 @@
       {
         "n": "Stone grey velvet",
         "h": "#B4ABA0",
-        "photo": "/slate-room.jpg"
+        "photo": "/slate-bed-home.jpg"
       },
       {
         "n": "Forest green velvet",
         "h": "#17351D",
-        "photo": "/slate-room-green.jpg"
+        "photo": "/slate-bed-home-green.jpg"
       }
     ],
     "views": [
       {
-        "n": "The bed from the side",
-        "photo": "/slate-bed-side.jpg"
-      },
-      {
         "n": "With the storage open",
-        "photo": "/slate-storage.jpg"
+        "photo": "/slate-lift.jpg"
       },
       {
         "n": "Close-up of the corner",
         "photo": "/slate-close.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/slate-home.jpg"
       }
     ]
   },
@@ -2271,7 +2531,7 @@
     "views": [
       {
         "n": "Next to the bed",
-        "photo": "/slate-bed-side.jpg"
+        "photo": "/slate-bed-home.jpg"
       }
     ]
   },
@@ -2298,7 +2558,11 @@
     "views": [
       {
         "n": "In the bedroom, with two doors open",
-        "photo": "/slate-wardrobe-open.jpg"
+        "photo": "/slate-wardrobe-home.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/slate-home.jpg"
       }
     ]
   },
@@ -2320,26 +2584,26 @@
       {
         "n": "Beige velvet",
         "h": "#C4AC8D",
-        "photo": "/hazel-room.jpg"
+        "photo": "/hazel-bed-home.jpg"
       },
       {
         "n": "Chocolate velvet",
         "h": "#42261B",
-        "photo": "/hazel-room-chocolate.jpg"
+        "photo": "/hazel-bed-home-chocolate.jpg"
       }
     ],
     "views": [
       {
-        "n": "The bed from the side",
-        "photo": "/hazel-bed-side.jpg"
-      },
-      {
         "n": "With the storage open",
-        "photo": "/hazel-storage.jpg"
+        "photo": "/hazel-lift.jpg"
       },
       {
         "n": "Close-up of the border and the studs",
         "photo": "/hazel-close.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/hazel-home.jpg"
       }
     ]
   },
@@ -2362,7 +2626,7 @@
     "views": [
       {
         "n": "Next to the bed",
-        "photo": "/hazel-bed-side.jpg"
+        "photo": "/hazel-bed-home.jpg"
       }
     ]
   },
@@ -2389,7 +2653,11 @@
     "views": [
       {
         "n": "In the bedroom, with two doors open",
-        "photo": "/hazel-wardrobe-open.jpg"
+        "photo": "/hazel-wardrobe-home.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/hazel-home.jpg"
       }
     ]
   },
@@ -2411,26 +2679,26 @@
       {
         "n": "Camel velvet",
         "h": "#C9AF8F",
-        "photo": "/amber-room.jpg"
+        "photo": "/amber-bed-home.jpg"
       },
       {
         "n": "Cognac velvet",
         "h": "#7A4B24",
-        "photo": "/amber-room-cognac.jpg"
+        "photo": "/amber-bed-home-cognac.jpg"
       }
     ],
     "views": [
       {
-        "n": "The bed from the side",
-        "photo": "/amber-bed-side.jpg"
-      },
-      {
         "n": "With the storage open",
-        "photo": "/amber-storage.jpg"
+        "photo": "/amber-lift.jpg"
       },
       {
         "n": "Close-up of the black piping",
         "photo": "/amber-close.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/amber-home.jpg"
       }
     ]
   },
@@ -2453,7 +2721,7 @@
     "views": [
       {
         "n": "Next to the bed",
-        "photo": "/amber-bed-side.jpg"
+        "photo": "/amber-bed-home.jpg"
       }
     ]
   },
@@ -2480,7 +2748,11 @@
     "views": [
       {
         "n": "In the bedroom, with two doors open",
-        "photo": "/amber-wardrobe-open.jpg"
+        "photo": "/amber-wardrobe-home.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/amber-home.jpg"
       }
     ]
   },
@@ -2502,26 +2774,26 @@
       {
         "n": "Silver grey velvet",
         "h": "#9B9C9E",
-        "photo": "/mist-room.jpg"
+        "photo": "/mist-bed-home.jpg"
       },
       {
         "n": "Dusty rose velvet",
         "h": "#BC9893",
-        "photo": "/mist-room-rose.jpg"
+        "photo": "/mist-bed-home-rose.jpg"
       }
     ],
     "views": [
       {
-        "n": "The bed from the side",
-        "photo": "/mist-bed-side.jpg"
-      },
-      {
         "n": "With the storage open",
-        "photo": "/mist-storage.jpg"
+        "photo": "/mist-lift.jpg"
       },
       {
         "n": "Close-up of the corner",
         "photo": "/mist-close.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/mist-home.jpg"
       }
     ]
   },
@@ -2544,7 +2816,7 @@
     "views": [
       {
         "n": "Next to the bed",
-        "photo": "/mist-bed-side.jpg"
+        "photo": "/mist-bed-home.jpg"
       }
     ]
   },
@@ -2571,7 +2843,11 @@
     "views": [
       {
         "n": "In the bedroom, with two doors open",
-        "photo": "/mist-wardrobe-open.jpg"
+        "photo": "/mist-wardrobe-home.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/mist-home.jpg"
       }
     ]
   },
@@ -2593,22 +2869,26 @@
       {
         "n": "Slate grey velvet",
         "h": "#707070",
-        "photo": "/storm-room.jpg"
+        "photo": "/storm-bed-home.jpg"
       },
       {
         "n": "Charcoal velvet",
         "h": "#3A3532",
-        "photo": "/storm-room-charcoal.jpg"
+        "photo": "/storm-bed-home-charcoal.jpg"
       }
     ],
     "views": [
       {
         "n": "The bed from the side",
-        "photo": "/storm-bed-side.jpg"
+        "photo": "/storm-side.jpg"
       },
       {
         "n": "Close-up of the steps and the scooped corner",
         "photo": "/storm-close.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/storm-home.jpg"
       }
     ]
   },
@@ -2631,7 +2911,7 @@
     "views": [
       {
         "n": "Next to the bed",
-        "photo": "/storm-bed-side.jpg"
+        "photo": "/storm-bed-home.jpg"
       }
     ]
   },
@@ -2658,7 +2938,11 @@
     "views": [
       {
         "n": "In the bedroom, with two doors open",
-        "photo": "/storm-wardrobe-open.jpg"
+        "photo": "/storm-wardrobe-home.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/storm-home.jpg"
       }
     ]
   },
@@ -2680,26 +2964,26 @@
       {
         "n": "Ivory bouclé",
         "h": "#DDCFBB",
-        "photo": "/bianca-room.jpg"
+        "photo": "/bianca-bed-home.jpg"
       },
       {
         "n": "Camel bouclé",
         "h": "#AD8152",
-        "photo": "/bianca-room-camel.jpg"
+        "photo": "/bianca-bed-home-camel.jpg"
       }
     ],
     "views": [
       {
-        "n": "The bed from the side",
-        "photo": "/bianca-bed-side.jpg"
-      },
-      {
         "n": "With the storage open",
-        "photo": "/bianca-storage.jpg"
+        "photo": "/bianca-lift.jpg"
       },
       {
         "n": "Close-up of the foot end",
         "photo": "/bianca-close.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/bianca-home.jpg"
       }
     ]
   },
@@ -2722,7 +3006,7 @@
     "views": [
       {
         "n": "Next to the bed",
-        "photo": "/bianca-bed-side.jpg"
+        "photo": "/bianca-bed-home.jpg"
       }
     ]
   },
@@ -2749,7 +3033,11 @@
     "views": [
       {
         "n": "In the bedroom, with two doors open",
-        "photo": "/bianca-wardrobe-open.jpg"
+        "photo": "/bianca-wardrobe-home.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/bianca-home.jpg"
       }
     ]
   },
@@ -2771,26 +3059,26 @@
       {
         "n": "Champagne velvet",
         "h": "#D5BEA3",
-        "photo": "/aurora-room.jpg"
+        "photo": "/aurora-bed-home.jpg"
       },
       {
         "n": "Dusty blue velvet",
         "h": "#7A90A4",
-        "photo": "/aurora-room-blue.jpg"
+        "photo": "/aurora-bed-home-blue.jpg"
       }
     ],
     "views": [
       {
-        "n": "The bed from the side",
-        "photo": "/aurora-bed-side.jpg"
-      },
-      {
         "n": "With the storage open",
-        "photo": "/aurora-storage.jpg"
+        "photo": "/aurora-lift.jpg"
       },
       {
         "n": "Close-up of the pattern",
         "photo": "/aurora-close.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/aurora-home.jpg"
       }
     ]
   },
@@ -2813,7 +3101,7 @@
     "views": [
       {
         "n": "Next to the bed",
-        "photo": "/aurora-bed-side.jpg"
+        "photo": "/aurora-bed-home.jpg"
       }
     ]
   },
@@ -2840,7 +3128,11 @@
     "views": [
       {
         "n": "In the bedroom, with two doors open",
-        "photo": "/aurora-wardrobe-open.jpg"
+        "photo": "/aurora-wardrobe-home.jpg"
+      },
+      {
+        "n": "The whole bedroom",
+        "photo": "/aurora-home.jpg"
       }
     ]
   },
@@ -2873,7 +3165,7 @@
     "views": [
       {
         "n": "In the living room set",
-        "photo": "/regal-set.jpg"
+        "photo": "/regal-home.jpg"
       },
       {
         "n": "Close-up of the buttons",
@@ -2910,7 +3202,7 @@
     "views": [
       {
         "n": "In the living room set",
-        "photo": "/regal-set.jpg"
+        "photo": "/regal-home.jpg"
       },
       {
         "n": "Close-up of the buttons",
@@ -2943,7 +3235,7 @@
     "views": [
       {
         "n": "In the living room set",
-        "photo": "/regal-set.jpg"
+        "photo": "/regal-home.jpg"
       },
       {
         "n": "Close-up of the buttons",
@@ -2980,7 +3272,7 @@
     "views": [
       {
         "n": "In a living room, with the table",
-        "photo": "/regal-corner-room.jpg"
+        "photo": "/regal-home-corner.jpg"
       },
       {
         "n": "Close-up of the buttons",
@@ -3012,11 +3304,11 @@
     "views": [
       {
         "n": "In the living room set",
-        "photo": "/regal-set.jpg"
+        "photo": "/regal-home.jpg"
       },
       {
         "n": "In a living room, with the table",
-        "photo": "/regal-corner-room.jpg"
+        "photo": "/regal-home-corner.jpg"
       }
     ]
   },
@@ -3044,11 +3336,11 @@
     "views": [
       {
         "n": "In a living room, with the footstool pushed in",
-        "photo": "/regal-lounge-room.jpg"
+        "photo": "/regal-home-lounge.jpg"
       },
       {
         "n": "With the footstool pulled out",
-        "photo": "/regal-lounge-open.jpg"
+        "photo": "/regal-home-lounge-out.jpg"
       },
       {
         "n": "Close-up of the buttons",
@@ -3085,7 +3377,7 @@
     "views": [
       {
         "n": "In the living room set",
-        "photo": "/cocoa-set.jpg"
+        "photo": "/cocoa-home.jpg"
       },
       {
         "n": "Close-up of the ribs and the gold line",
@@ -3122,7 +3414,7 @@
     "views": [
       {
         "n": "In the living room set",
-        "photo": "/cocoa-set.jpg"
+        "photo": "/cocoa-home.jpg"
       },
       {
         "n": "Close-up of the ribs and the gold line",
@@ -3155,7 +3447,7 @@
     "views": [
       {
         "n": "In the living room set",
-        "photo": "/cocoa-set.jpg"
+        "photo": "/cocoa-home.jpg"
       },
       {
         "n": "Close-up of the ribs and the gold line",
@@ -3192,7 +3484,7 @@
     "views": [
       {
         "n": "In a living room, with the table",
-        "photo": "/cocoa-corner-room.jpg"
+        "photo": "/cocoa-home-corner.jpg"
       },
       {
         "n": "Close-up of the ribs and the gold line",
@@ -3224,11 +3516,11 @@
     "views": [
       {
         "n": "In the living room set",
-        "photo": "/cocoa-set.jpg"
+        "photo": "/cocoa-home.jpg"
       },
       {
         "n": "In a living room, with the table",
-        "photo": "/cocoa-corner-room.jpg"
+        "photo": "/cocoa-home-corner.jpg"
       }
     ]
   },
@@ -3256,7 +3548,7 @@
     "views": [
       {
         "n": "In front of the sofa",
-        "photo": "/cocoa-ribbed-room.jpg"
+        "photo": "/cocoa-home-ribbed.jpg"
       }
     ]
   },
@@ -3289,7 +3581,7 @@
     "views": [
       {
         "n": "In the living room set",
-        "photo": "/baron-set.jpg"
+        "photo": "/baron-home.jpg"
       },
       {
         "n": "Close-up of the round arm",
@@ -3326,7 +3618,7 @@
     "views": [
       {
         "n": "In the living room set",
-        "photo": "/baron-set.jpg"
+        "photo": "/baron-home.jpg"
       },
       {
         "n": "Close-up of the round arm",
@@ -3359,7 +3651,7 @@
     "views": [
       {
         "n": "In the living room set",
-        "photo": "/baron-set.jpg"
+        "photo": "/baron-home.jpg"
       },
       {
         "n": "Close-up of the round arm",
@@ -3396,7 +3688,7 @@
     "views": [
       {
         "n": "In a living room, with the table",
-        "photo": "/baron-corner-room.jpg"
+        "photo": "/baron-home-corner.jpg"
       },
       {
         "n": "Close-up of the round arm",
@@ -3428,11 +3720,11 @@
     "views": [
       {
         "n": "In the living room set",
-        "photo": "/baron-set.jpg"
+        "photo": "/baron-home.jpg"
       },
       {
         "n": "In a living room, with the table",
-        "photo": "/baron-corner-room.jpg"
+        "photo": "/baron-home-corner.jpg"
       }
     ]
   }

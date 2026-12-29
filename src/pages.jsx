@@ -19,12 +19,12 @@ const usePlace = () => {
 
 /** The opening photos, in the order they roll past: a wide one for computers, an upright one for phones, and the piece each shows. */
 const COVERS = [
-  { wide: "/cover-garnet.jpg", tall: "/cover-garnet-tall.jpg", piece: "Garnet Sofa",
-    alt: "A curved bouclé sofa and round marble and walnut coffee tables in a bright ivory panelled room with a marble fireplace" },
-  { wide: "/cover-arc.jpg", tall: "/cover-arc-tall.jpg", piece: "Arc Sofa", tallY: "78%",
-    alt: "An ivory sofa on a walnut base and an oval walnut coffee table under a large abstract painting" },
-  { wide: "/cover-dining.jpg", tall: "/cover-dining-tall.jpg", piece: "Garnet Dining Table",
-    alt: "An oval walnut dining table with six wine-red velvet armchairs and a fluted walnut sideboard in an ivory panelled dining room" },
+  { wide: "/cover-salon.jpg", tall: "/cover-salon-tall.jpg", piece: "Garnet Sofa", tallY: "92%",
+    alt: "A curved bouclé sofa and three marble and walnut coffee tables in front of a marble fireplace with an old gilded mirror" },
+  { wide: "/cover-linen.jpg", tall: "/cover-linen-tall.jpg", piece: "Arc Sofa", tallY: "94%",
+    alt: "An ivory linen sofa on a walnut base and an oval walnut coffee table under a large abstract painting" },
+  { wide: "/cover-table.jpg", tall: "/cover-table-tall.jpg", piece: "Garnet Dining Table", tallY: "96%",
+    alt: "An oval walnut dining table with six wine-red velvet armchairs in front of a slatted walnut sideboard" },
 ];
 const COVER_SECONDS = 6;
 
@@ -121,7 +121,7 @@ export function Home() {
     const ld = {
       "@context": "https://schema.org", "@type": "FurnitureStore", name: "IDEA Furniture",
       description: "Solid-wood furniture made to order in Lebanon.",
-      url: window.location.origin, image: window.location.origin + "/share-cover.jpg",
+      url: window.location.origin, image: window.location.origin + "/share-salon.jpg",
       address: { "@type": "PostalAddress", addressCountry: "LB", ...(settings.city ? { addressLocality: settings.city } : {}), ...(settings.address ? { streetAddress: settings.address } : {}) },
       ...(settings.phone ? { telephone: settings.phone } : {}),
     };
@@ -168,7 +168,7 @@ export function Home() {
             </div>
           </div>
           <Link to="/design" className="design-band__pic" tabIndex={-1} aria-hidden="true">
-            <img src="/p/sofa-slate.jpg" alt="" loading="lazy" />
+            <img src="/arcsofa-3-slate.jpg" alt="" loading="lazy" />
           </Link>
         </div>
       </section>
@@ -279,8 +279,8 @@ export function Piece() {
   const view = views[vi];
   const big = view ? viewPhoto(view) : photo;
   const pickFinish = (i) => { setCi(i); setVi(-1); };
-  const woodless = /fully upholstered|metal|\brug\b|wine-red finish|mirror-glass/i.test(p.mat); // no bare wood in sight, so none to choose
-  const upholstered = UPHOLSTERY.test(`${p.name} ${p.mat} ${p.cat === "Bedroom" || p.cat === "Dining" || p.cat === "Office" || p.type === "coffee-tables" ? "" : p.desc}`);
+  const woodless = /fully upholstered|metal|\brug\b|wine-red finish|mirror-glass/i.test(p.mat) || (p.type === "beds" && !/walnut|oak|\bash\b|wood/i.test(p.mat)); // no bare wood in sight, so none to choose
+  const upholstered = p.type !== "lamps-and-rugs" && UPHOLSTERY.test(`${p.name} ${p.mat} ${p.cat === "Bedroom" || p.cat === "Dining" || p.cat === "Office" || p.type === "coffee-tables" ? "" : p.desc}`);
   const context = { piece: p.name, finish: color.n, size: activeSize, photo, fabric: fabric ? fabricName(fabric) : undefined, wood: wood ? woodName(wood.w, wood.f) : undefined };
   const wa = waLink(settings.whatsapp, requestText({ ...context, kind: "quote" }) + `\n${window.location.href}`);
   const partOf = collections.find((c) => c.pieces.some((x) => x.name === p.name));
@@ -317,7 +317,7 @@ export function Piece() {
       </nav>
 
       <article className="piece">
-        <div className={`gallery${p.wide || p.type === "kitchens" ? " gallery--wide" : ""}`}>
+        <div className={`gallery${p.wide || p.type === "kitchens" || p.type === "tv-units" ? " gallery--wide" : ""}`}>
           <button className="gallery__main" onClick={() => photo && setZoom(true)} aria-label="View larger photo">
             <Pic src={big} alt={view ? `${p.name}: ${view.n}` : `${p.name} in ${color.n}`} eager />
           </button>
@@ -535,7 +535,7 @@ export function Workshop() {
         </header>
       </div>
       <div className="banner">
-        <img src="/cover-dining.jpg" alt="A walnut dining table with six armchairs and a fluted sideboard, made by IDEA" loading="lazy" />
+        <img src="/curve-home-sofa.jpg" alt="The Curve sofa and coffee table, with their frames in solid walnut" loading="lazy" />
       </div>
 
       <section className="section">
@@ -609,6 +609,12 @@ export function Contact() {
             <p className="muted">Leave your number and a few words about what you need. We'll get back to you.</p>
           )}
           {wa && <a className="btn btn--wa" style={{ marginTop: 26 }} href={wa} target="_blank" rel="noreferrer"><WhatsAppIcon /> Chat on WhatsApp</a>}
+          <h2 className="h3" style={{ marginTop: 34 }}>What helps us answer</h2>
+          <ul className="notes">
+            <li><b>The piece.</b> Its name on this site, or a few words about what you have in mind.</li>
+            <li><b>The space.</b> The size of the room, or of the place where it has to fit.</li>
+            <li><b>The look.</b> The wood and the fabric you like, if you know them already.</li>
+          </ul>
         </div>
         <div className="panel" style={{ background: "var(--white)" }}>
           <h2 className="h3" style={{ fontFamily: "var(--serif)", fontWeight: 400, marginBottom: 18 }}>Send a message</h2>

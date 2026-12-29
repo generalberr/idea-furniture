@@ -209,6 +209,7 @@ main.main--flush { padding-top: 0; }
 
 @media (min-width: 1500px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (min-width: 1025px) { .grid--row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.grid.grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 /* ---------- rooms and collections ---------- */
 .rcards { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(32px, 3.6vw, 60px) clamp(16px, 2.2vw, 32px); }

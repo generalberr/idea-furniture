@@ -95,7 +95,15 @@ function ShopNav({ room, type }) {
   );
 }
 
-const Grid = ({ list, eager = 0 }) => <div className={`grid${list.length === 1 ? " grid--one" : ""}`}>{list.map((p, i) => <ProductCard key={p.id} p={p} eager={i < eager} full={list.length === 1} />)}</div>;
+/** The beds are many, so they can be narrowed down by colour, like the bedrooms on the Collections page. */
+function Beds({ list }) {
+  const [look, pick] = useLook();
+  const shown = look ? list.filter((p) => p.look === look) : list;
+  return <><LookChips list={list} look={look} onPick={pick} what="beds" /><Grid list={shown} eager={4} /></>;
+}
+
+/** Three in a row. Four fit one row on the page of a room; on the page of their own kind, two or four are shown larger, two by two. */
+const Grid = ({ list, eager = 0, alone }) => <div className={`grid${list.length === 1 ? " grid--one" : alone && (list.length === 2 || list.length === 4) ? " grid--two" : list.length === 4 ? " grid--row" : ""}`}>{list.map((p, i) => <ProductCard key={p.id} p={p} eager={i < eager} full={list.length === 1} />)}</div>;
 
 /** On the page of a whole room, a kind with many pieces shows its first six and a way to the rest. */
 const FEW = 6;
@@ -127,7 +135,7 @@ export function Shelf() {
       </header>
       <ShopNav room={room} type={type} />
 
-      {(type || single) && <Grid list={(type || room.types[0]).pieces} eager={4} />}
+      {type && type.slug === "beds" ? <Beds list={type.pieces} /> : (type || single) && <Grid list={(type || room.types[0]).pieces} eager={4} alone />}
 
       {room && !type && !single && room.types.map((t, i) => (
         <section className="shelf__group" key={t.slug}>
@@ -154,21 +162,26 @@ export function Shelf() {
 
 /* =============================================================== Collections */
 
-/** Buttons that narrow the bedrooms down by colour. The choice sits in the address, so "back" returns to it. */
-function LookChips({ list, look, onPick }) {
+/** The colour chosen with the buttons below. It sits in the address, so "back" returns to it. */
+function useLook() {
+  const [params, setParams] = useSearchParams();
+  const look = LOOKS.some((l) => l.slug === params.get("look")) ? params.get("look") : "";
+  return [look, (slug) => setParams(slug ? { look: slug } : {}, { replace: true })];
+}
+
+/** Buttons that narrow the bedrooms, or the beds, down by colour. */
+function LookChips({ list, look, onPick, what = "bedrooms" }) {
   const looks = LOOKS.map((l) => ({ ...l, count: list.filter((c) => c.look === l.slug).length })).filter((l) => l.count);
   if (looks.length < 2) return null;
   const chip = (slug, name, count) => <button key={slug} type="button" className="chip" aria-pressed={look === slug} onClick={() => onPick(slug)}>{name} <span className="chip__n">{count}</span></button>;
-  return <div className="chips croom__looks" role="group" aria-label="Show bedrooms by colour">{chip("", "All", list.length)}{looks.map((l) => chip(l.slug, l.name, l.count))}</div>;
+  return <div className="chips croom__looks" role="group" aria-label={`Show ${what} by colour`}>{chip("", "All", list.length)}{looks.map((l) => chip(l.slug, l.name, l.count))}</div>;
 }
 
 export function Collections() {
   useTitle("Collections");
   useHashScroll();
   const { collections } = useShop();
-  const [params, setParams] = useSearchParams();
-  const look = LOOKS.some((l) => l.slug === params.get("look")) ? params.get("look") : "";
-  const pick = (slug) => setParams(slug ? { look: slug } : {}, { replace: true });
+  const [look, pick] = useLook();
   return (
     <div className="wrap" style={{ paddingBottom: "clamp(56px, 8vw, 110px)" }}>
       <header className="page-head">

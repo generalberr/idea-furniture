@@ -56,7 +56,7 @@ export const DESIGNS = {
     shown: "3-Seater",
     variants: {
       "2-Seater": {
-        photo: "/p/2seater-ivory.jpg", light: "/arc2-ivory.jpg?v=2", dark: "/arc2-onyx.jpg?v=2", woodTop: 660, floorY: 690, ppc: 6.7,
+        photo: "/arcsofa-2-ivory.jpg", light: "/arc2-ivory.jpg?v=2", dark: "/arc2-onyx.jpg?v=2", woodTop: 660, floorY: 690, ppc: 6.7,
         legs: [[[240, 655], [296, 672], [304, 704], [298, 790], [240, 790]], [[1296, 655], [1241, 672], [1231, 704], [1238, 790], [1296, 790]], [[329, 703.5], [368, 703.5], [368, 730], [329, 730]], [[748, 703.5], [786, 703.5], [786, 742], [748, 742]], [[1167, 703.5], [1208, 703.5], [1208, 730], [1167, 730]]],
         view: { x: 40, y: 243, w: 1456, h: 567 },
         parts: [{ key: "cushions", label: "Back cushions", z: -1, over: 1.5, polys: [
@@ -71,7 +71,7 @@ export const DESIGNS = {
         ] }],
       },
       "3-Seater": {
-        photo: "/p/sofa-ivory.jpg", light: "/arc3-ivory.jpg", dark: "/arc3-onyx.jpg", woodTop: 636, floorY: 660, ppc: 5.7,
+        photo: "/arcsofa-3-ivory.jpg", light: "/arc3-ivory.jpg", dark: "/arc3-onyx.jpg", woodTop: 636, floorY: 660, ppc: 5.7,
         legs: [[[160, 630], [212, 645], [219, 670], [212, 745], [160, 745]], [[1376, 630], [1325, 645], [1318, 670], [1325, 745], [1376, 745]], [[236, 668.5], [274, 668.5], [274, 692], [236, 692]], [[1264, 668.5], [1302, 668.5], [1302, 692], [1264, 692]]],
         view: { x: 40, y: 240, w: 1456, h: 567 },
         // contours follow the real cushion edges. The back cushions run on behind the pillows and seats; then back pillows, front ones over them, then the seats they sit on
@@ -91,7 +91,7 @@ export const DESIGNS = {
         ] }],
       },
       "Corner L-Shape": {
-        photo: "/p/corner-ivory.jpg", light: "/corner-ivory.jpg", dark: "/corner-onyx.jpg", woodTop: 555, ppc: 4,
+        photo: "/arcsofa-corner-ivory.jpg", light: "/corner-ivory.jpg", dark: "/corner-onyx.jpg", woodTop: 555, ppc: 4,
         view: { x: 20, y: 300, w: 1150, h: 448 },
         // no cloth below this line, and the frame board by board: the shadow on this floor is as brown as the wood
         hem: [[0, 720], [196, 652], [214, 642], [231, 635], [712, 568], [735, 563], [965, 605], [1105, 579], [1124, 574], [1126, 600], [1190, 600]],

@@ -3,7 +3,7 @@
    Inputs: a light (ivory) photo, something that gives the outline, and a traced contour for
    every separately upholstered cushion. Upholstery in no part is the body. The outline is
    either a dark photo of the same shot (cfg.dark), or a ready cut-out (cfg.matte): red is
-   how much cloth covers a pixel, green how much wood.
+   how much cloth covers a pixel, green how much wood, blue marks metal, which is left alone.
    Where the photographed cloth has a strong weave of its own, `form` (cfg.shade) is the same
    photo with that weave taken out: light and shade are read from it instead.
 
@@ -290,9 +290,10 @@ export async function prepare(light, dark, cfg, scale = 1, form = null) {
   }
   if (form) { const G = read(form); for (let i = 0; i < n; i += 1) lum[i] = G[i * 4]; }
   let wd;
+  let metal = null;
   if (cfg.matte) {
     wd = new Float32Array(n);
-    for (let i = 0; i < n; i += 1) wd[i] = D[i * 4 + 1] / 255;
+    for (let i = 0; i < n; i += 1) { wd[i] = D[i * 4 + 1] / 255; if (D[i * 4 + 2] > 127) { if (!metal) metal = new Uint8Array(n); metal[i] = 1; } }
   } else if (cfg.frame) {
     // the frame was traced by hand: one shape per board, so the floor's brown shadow stays out
     const x = ctxOf(canvasOf(W, H));
@@ -332,17 +333,30 @@ export async function prepare(light, dark, cfg, scale = 1, form = null) {
   const top = new Uint8Array(N);
   const under = new Uint8Array(N);
   const cov = new Uint8Array(N).fill(255);
-  const pieces = [{ key: "body", angle: 0, order: 0 }];
+  // skin: body cloth, which only ends at the backdrop. lean: how much its threads climb in the
+  // photo per pixel across, and how much the face is narrowed by being seen from the side
+  const pieces = [{ key: "body", angle: 0, order: 0, skin: true, lean: cfg.lean }];
+  // the body can be cut into faces (front, outside of an arm), so a pattern turns the corner with it
+  (cfg.faces || []).forEach((face) => {
+    const id = pieces.length;
+    pieces.push({ key: "body", angle: 0, order: 0, skin: true, lean: face.lean });
+    const x = ctxOf(canvasOf(OW, OH));
+    trace(x, face.poly, vx, vy, scale);
+    x.fill();
+    const m = x.getImageData(0, 0, OW, OH).data;
+    for (let o = 0; o < N; o += 1) if (m[o * 4 + 3] > 127) { top[o] = id; under[o] = id; }
+  });
   // where the top of a seat turns over into its front
   const seamOf = (part, k) => {
-    if (!part.seam) return null;
+    if (!part.seam || (Array.isArray(part.seam) && !part.seam[k])) return null;
     return along(typeof part.seam === "number" ? part.seam - vy : part.seam[k].map(([x, y]) => [x - vx, y - vy]));
   };
-  [...(cfg.parts || [])].sort((a, b) => (a.z || 0) - (b.z || 0)).forEach((part, order) => {
+  // blocks: body pieces that are blocks of their own, so the cloth wraps round each one
+  [...(cfg.blocks || []), ...(cfg.parts || [])].sort((a, b) => (a.z || 0) - (b.z || 0)).forEach((part, order) => {
     part.polys.forEach((poly, k) => {
       const id = pieces.length;
       const front = !!(part.cast && part.cast[k]);
-      pieces.push({ key: part.key, angle: (part.angles && part.angles[k]) || 0, order: order + 1 + (front && !part.tucked ? 0.5 : 0), front, tucked: !!part.tucked, seam: seamOf(part, k), map: part.mesh && part.mesh[k] ? wrap(part.mesh[k]) : null, ppc: part.ppcs && part.ppcs[k], round: part.round });
+      pieces.push({ key: part.key, angle: (part.angles && part.angles[k]) || 0, order: order + 1 + (front && !part.tucked ? 0.5 : 0), front, tucked: !!part.tucked, seam: seamOf(part, k), lean: part.lean && part.lean[k], map: part.mesh && part.mesh[k] ? wrap(part.mesh[k]) : null, ppc: part.ppcs && part.ppcs[k], round: part.round });
       const xs = poly.map((q) => (q[0] - vx) * scale);
       const ys = poly.map((q) => (q[1] - vy) * scale);
       const x0 = Math.max(0, Math.floor(Math.min(...xs)) - 4); const y0 = Math.max(0, Math.floor(Math.min(...ys)) - 4);
@@ -400,6 +414,8 @@ export async function prepare(light, dark, cfg, scale = 1, form = null) {
   const some = [];
   for (let i = 0; i < n; i += 5) if (up[i] > 0.95) some.push(smooth[i]);
   const ref = percentile(some, 0.975);
+  // how brightly most of this piece is lit: that is where a cloth should have its swatch's own brightness
+  const mid = cfg.tidy ? Math.min(0.97, Math.max(0.86, percentile(some, 0.62) / ref)) : 0.92;
   const vis = new Float32Array(n);
   for (let i = 0; i < n; i += 1) {
     const s = Math.pow(clamp(smooth[i] / ref), GAMMA);
@@ -461,7 +477,7 @@ export async function prepare(light, dark, cfg, scale = 1, form = null) {
       const q = own[i];
       // its real edges: the backdrop, whatever lies behind it, and its neighbours in the row
       const outside = up[i] + wd[i] < 0.5;
-      seed[y * w + x] = outside || (q !== id && inside[i] && id !== 0 && pieces[q].order <= p.order) ? 1 : 0;
+      seed[y * w + x] = outside || (q !== id && inside[i] && !p.skin && pieces[q].order <= p.order) ? 1 : 0;
     }
     const r = p.round || ROUND[p.key] || 30;
     const R = Math.min(r, (Math.min(w, h) / 2) * 0.9);
@@ -511,6 +527,12 @@ export async function prepare(light, dark, cfg, scale = 1, form = null) {
         continue;
       }
       const rx = px - cx; const ry = py - cy;
+      if (p.lean) {
+        const [climb, narrow = 1] = p.lean;
+        U[i] = rx / (own1 * narrow); V[i] = (ry - rx * climb) / own1;
+        squeeze[i] = (s * ppc) / (own1 * Math.sqrt(narrow));
+        continue;
+      }
       U[i] = (rx * cos + ry * sin) / own1;
       V[i] = (-rx * sin + ry * cos) / own1;
       squeeze[i] = (s * ppc) / own1;
@@ -524,15 +546,19 @@ export async function prepare(light, dark, cfg, scale = 1, form = null) {
   /* --- everything to output size */
   // the ivory sofa must not peep out round the new one: carry the backdrop in under its edge
   const plate = canvasOf(W, H);
+  const clear = cfg.tidy && canvasOf(W, H); // the photo itself, without ivory in the wood's edges
   {
     const x = ctxOf(plate);
     x.drawImage(light, vx, vy, W, H, 0, 0, W, H);
     const im = x.getImageData(0, 0, W, H);
     const low = cfg.matte ? H : hem ? woodTop : floorY; // below this the floor's own shadow must stay
     const solid = new Uint8Array(n);
-    for (let i = 0; i < n; i += 1) solid[i] = up[i] + wd[i] > 0.12 ? 1 : 0;
+    for (let i = 0; i < n; i += 1) solid[i] = up[i] + wd[i] > 0.12 || (metal && metal[i]) ? 1 : 0;
     const off = distance(solid, W, H);
     const deep = distance(solid.map((v) => 1 - v), W, H);
+    // wood and metal have no ivory round them: next to those the photo stays, contact shadow and all
+    const hard = cfg.tidy && distance(wd.map((v, i) => (v > 0.5 || (metal && metal[i]) ? 1 : 0)), W, H);
+    const cloth = cfg.tidy && distance(up.map((v) => (v > 0.12 ? 1 : 0)), W, H);
     const ok = new Float32Array(n);
     const reach = cfg.matte ? 4.5 : 8;
     for (let i = 0; i < n; i += 1) ok[i] = off[i] > (cfg.matte ? 3.5 : 5) && i / W < low ? 1 : 0;
@@ -549,12 +575,26 @@ export async function prepare(light, dark, cfg, scale = 1, form = null) {
       for (let i = 0; i < n; i += 1) {
         if (i / W >= low || off[i] > reach || deep[i] > 8 || cnt[i] < 0.004) continue;
         if (still && still[i]) continue;
+        if (hard && hard[i] < 6 && hard[i] <= cloth[i] && up[i] < 0.02) continue;
         if (cfg.matte && off[i] > 1.8 && im.data[i * 4 + k] < sum[i] / cnt[i]) continue; // a real shadow
         const f = clamp((reach - off[i]) / (reach > 5 ? 3 : 2));
         let to = sum[i] / cnt[i];
         if (by && byCnt[i] > 0.01) to = Math.min(to, bySum[i] / byCnt[i]);
         im.data[i * 4 + k] += (to - im.data[i * 4 + k]) * f;
       }
+    }
+    if (cfg.tidy) {
+      // where cloth meets wood or metal the photo holds a little ivory: take the wood's own colour there
+      const or = x.getImageData(0, 0, W, H);
+      const core = Float32Array.from(distance(wd.map((v, i) => (v > 0.9 || (metal && metal[i] && up[i] < 0.1) ? 0 : 1)), W, H), (v) => (v > 1.6 ? 1 : 0));
+      const mc = blur(core, W, H, 2, 2);
+      const beside = blur(up, W, H, 2, 1);
+      for (let k = 0; k < 3; k += 1) {
+        const ms = blur(core.map((v, i) => v * or.data[i * 4 + k]), W, H, 2, 2);
+        for (let i = 0; i < n; i += 1) if (mc[i] > 0.02 && core[i] < 0.5 && (up[i] > 0.02 || beside[i] > 0.3)) { or.data[i * 4 + k] = ms[i] / mc[i]; im.data[i * 4 + k] = or.data[i * 4 + k]; }
+      }
+      const y = ctxOf(clear);
+      y.putImageData(or, 0, 0);
     }
     x.putImageData(im, 0, 0);
   }
@@ -565,7 +605,7 @@ export async function prepare(light, dark, cfg, scale = 1, form = null) {
     return x.getImageData(0, 0, OW, OH).data;
   };
   const photo = full(plate, 0, 0, W, H);
-  const original = full(light, vx, vy, W, H);
+  const original = clear ? full(clear, 0, 0, W, H) : full(light, vx, vy, W, H);
   const coded = enlarge(vis.map((v) => Math.pow(v, 1 / GAMMA) * (STEPS - 1)), W, H, OW, OH, new Uint16Array(N));
   // soften the outline a touch, then tighten it again at full size: clean curves, no steps
   const edge = (m) => {
@@ -627,7 +667,7 @@ export async function prepare(light, dark, cfg, scale = 1, form = null) {
   const cnt = hasWood ? blur(wd, W, H, soft) : null;
   const woodS = !hasWood ? null : enlarge(lum.map((v, i) => Math.min(1.35, (own1 * v + (1 - own1) * (sum[i] / Math.max(cnt[i], 0.01))) / refW)), W, H, OW, OH, new Float32Array(N));
 
-  return { W: OW, H: OH, scale, ppc, tint: cfg.tint, pieces, photo, top, under, cov, alpha, coded, rim: rimO, u: uO, v: vO, lod, wood: woodA, woodS, grain, boards, bent, original };
+  return { W: OW, H: OH, scale, ppc, tint: cfg.tint, pieces, mid, photo, top, under, cov, alpha, coded, rim: rimO, u: uO, v: vO, lod, wood: woodA, woodS, grain, boards, bent, original };
 }
 
 /* ------------------------------------------------------------------- tiles */
@@ -789,7 +829,9 @@ export function makeTile(img, opts) {
     }
     levels.push({ w: nw, h: nh, d });
   }
-  return { levels, density, mean, sheen: opts.sheen || 0, gloss: opts.gloss || 0 };
+  // a dark pile shows its sheen, a pale one hardly: it is bright already
+  const bright = (mean[0] * 0.3 + mean[1] * 0.6 + mean[2] * 0.1) / 255;
+  return { levels, density, mean, sheen: (opts.sheen || 0) * Math.min(1, Math.max(0.12, 1.3 - 1.75 * bright)), gloss: opts.gloss || 0 };
 }
 
 /** One colour from a tile at (u, v) cm, blended between the four nearest points. */
@@ -811,10 +853,11 @@ function sample(tile, u, v, level) {
 }
 
 /** Brightness of this cloth at every visibility, per colour channel. */
-function lightTable(tile) {
-  if (tile.table) return tile.table;
+function lightTable(tile, mid) {
+  if (tile.table && tile.mid === mid) return tile.table;
+  tile.mid = mid;
   const t = new Float32Array(STEPS * 3);
-  const s = Math.pow(0.92, GAMMA); // the shade that should show the swatch's own brightness
+  const s = Math.pow(mid, GAMMA); // the shade that should show the swatch's own brightness
   const v0 = (s * (1 - IVORY)) / (1 - s * IVORY);
   for (let k = 0; k < 3; k += 1) {
     const a = Math.min(0.86, Math.pow(tile.mean[k] / 255, GAMMA) * 1.05 + 0.03);
@@ -843,7 +886,7 @@ export function render(canvas, prep, tiles, opts = {}) {
   const out = img.data;
   out.set(photo);
   const cloth = prep.pieces.map((p) => (tiles.parts && tiles.parts[p.key]) || tiles.body || null);
-  const tables = cloth.map((t) => (t ? lightTable(t) : null));
+  const tables = cloth.map((t) => (t ? lightTable(t, prep.mid) : null));
   const veil = opts.woodVeil ? opts.woodVeil.match(/[\d.]+/g).map(Number) : null;
   const N = W * H;
   // pale wood throws light back into its own shadows, so they are softer than on walnut

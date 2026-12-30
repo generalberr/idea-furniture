@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
-import { useShop, ROOMS, SETS, COLLECTION_ROOMS, LOOKS, designLink, waLink, requestText } from "./data";
+import { useShop, ROOMS, SETS, COLLECTION_ROOMS, LOOKS, waLink, requestText } from "./data";
+import { DESIGN_COLLECTIONS } from "./designs";
 import { Pic, ProductCard, CardSkeletons, WhatsAppIcon, useQuote, useTitle, useHashScroll } from "./site";
 
 /* The shop floor. /furniture is the directory; /furniture/<room> shows a room sorted by kind;
@@ -231,7 +232,7 @@ export function CollectionPage() {
   useEffect(() => setTone(""), [slug]);
   if (loading) return <div className="wrap" style={{ paddingBlock: 60 }}><CardSkeletons n={3} /></div>;
   if (!c) return <Navigate to="/collections" replace />;
-  const design = c.design || (c.set && designLink(c.set));
+  const design = DESIGN_COLLECTIONS.some((x) => x.slug === c.slug) ? `/design#${c.slug}` : "";
   // the way you chose (the set, the corner sofa) and the colour it is shown in; a colour stays on when the other way has it too
   const way = c.ways && (c.ways.find((w) => w.id === params.get("as")) || c.ways[0]);
   const shown = way && (way.photos.find((x) => x.n === tone) || way.photos[0]);

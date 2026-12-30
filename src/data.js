@@ -2,6 +2,7 @@ import React, { createContext, useContext, useEffect, useMemo, useState, useCall
 import { supabase, rowToProduct } from "./supabaseClient";
 import ADDED from "./added.json"; // also read by api/share.js for link previews
 import PHOTOS from "./photos.json"; // same
+import { designFor } from "./designs";
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -197,20 +198,8 @@ export const SETS = {
   ],
 };
 
-/* Pieces with an online designer (see design.jsx): where it opens, for the chosen size. */
-const DESIGNERS = {
-  "Arc Sofa": (size) => `/design/arc-sofa${size ? `?size=${encodeURIComponent(size)}` : ""}`,
-  "Curve Living Room Set": () => "/design/curve-living-room",
-  "Bonbon Duo Sofa": () => "/design/bonbon-sofa?size=Duo",
-  "Bonbon Bloom Sofa": () => "/design/bonbon-sofa?size=Bloom",
-  "Bonbon Moss Sofa": () => "/design/bonbon-sofa?size=Moss",
-  "Bonbon Mosaic Sofa": () => "/design/bonbon-sofa?size=Mosaic",
-  "Dune Corner Sofa": (size) => `/design/dune-corner-sofa${size ? `?size=${encodeURIComponent(size)}` : ""}`,
-  "Curve Sofa": (size) => `/design/curve-living-room?size=${encodeURIComponent(size || "3-Seater")}`,
-  "Curve Armchair": () => "/design/curve-living-room?size=Armchair",
-  "Curve Coffee Table": () => `/design/curve-living-room?size=${encodeURIComponent("Coffee table")}`,
-};
-export const designLink = (p, size) => (p && DESIGNERS[p.name] ? DESIGNERS[p.name](size) : null);
+/** Pieces with an online designer (see designs.js): where it opens, for the chosen size. */
+export const designLink = (p, size) => (p ? designFor(p.name, size) : null);
 
 /** Carry size-specific photos over to a database row that predates them. */
 const withBundledPhotos = (p) => {
@@ -308,7 +297,7 @@ export const COLLECTIONS = [
     pieces: ["Curve Sofa", "Curve Armchair", "Curve Coffee Table", "Curve Dining Chair", "Curve Bedside Table", "Curve Desk", "Curve Bookcase"] },
   { slug: "opal", room: "living", name: "Opal", set: "Opal Living Room Set", photo: "/opal-home.jpg", line: "Soft round shapes in cream, light blue and wine red.",
     pieces: ["Opal Corner Sofa", "Opal Armchair", "Opal Pouf", "Opal Coffee Tables"] },
-  { slug: "bonbon", room: "living", name: "Bonbon", photo: "/bonbon-home.jpg", design: "/design/bonbon-sofa", line: "Four small sofas with soft rolls, in the colours you choose.",
+  { slug: "bonbon", room: "living", name: "Bonbon", photo: "/bonbon-home.jpg", line: "Four small sofas with soft rolls, in the colours you choose.",
     desc: "One soft, rounded seat and four ways to finish the back. Every roll and cushion can have its own fabric, so no two need to look the same.",
     pieces: ["Bonbon Duo Sofa", "Bonbon Bloom Sofa", "Bonbon Moss Sofa", "Bonbon Mosaic Sofa"] },
   { slug: "alba", room: "bedroom", look: "light", name: "Alba", photo: "/alba-home.jpg", quote: "Alba Bedroom", line: "A soft, padded bedroom in cream bouclé, walnut and brass.",

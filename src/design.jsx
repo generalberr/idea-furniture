@@ -57,10 +57,11 @@ const preps = new Map();
 const shapes = new Map();
 function getShape(slug) {
   if (!shapes.has(slug)) {
-    const url = new URL(`./shapes/${slug}.json`, import.meta.url).href;
-    const p = patient((n) => fetch(again(url, n)).then((r) => { if (!r.ok) throw new Error(url); return r.json(); }));
+    // the first time as part of the site's code; if that is held back, the same file from public/shapes
+    const p = patient((n) => (n ? fetch(again(`/shapes/${slug}.json`, n)).then((r) => { if (!r.ok) throw new Error(slug); return r.json(); })
+      : import(`./shapes/${slug}.json`).then((m) => m.default || m)));
     shapes.set(slug, p);
-    p.catch(() => { shapes.delete(slug); gaveUpOn(url); });
+    p.catch(() => shapes.delete(slug));
   }
   return shapes.get(slug);
 }

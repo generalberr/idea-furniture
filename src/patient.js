@@ -16,7 +16,7 @@ export function patient(ask) {
       n += 1; open += 1;
       clearTimeout(timer);
       timer = setTimeout(n < WAIT.length ? go : () => end(reject, new Error("late")), WAIT[k]);
-      ask(k).then((x) => end(resolve, x), (e) => {
+      new Promise((ok) => { ok(ask(k)); }).then((x) => end(resolve, x), (e) => {
         open -= 1;
         if (done) return;
         if (n < WAIT.length) { clearTimeout(timer); timer = setTimeout(go, 700); } else if (!open) end(reject, e);

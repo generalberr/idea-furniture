@@ -3,6 +3,7 @@ import { supabase, rowToProduct } from "./supabaseClient";
 import ADDED from "./added.json"; // also read by api/share.js for link previews
 import PHOTOS from "./photos.json"; // same
 import { designFor } from "./designs";
+import { getLang, tr } from "./i18n";
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -17,7 +18,8 @@ export const digits = (s) => String(s || "").replace(/\D/g, "");
 export const waLink = (number, text) => {
   const n = digits(number);
   if (n.length < 8) return null;
-  return `https://wa.me/${n}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+  const said = text && !text.includes("\n") ? tr(text) : text;
+  return `https://wa.me/${n}${said ? `?text=${encodeURIComponent(said)}` : ""}`;
 };
 
 /** "W220 × D90 × H75 cm" -> { w:220, d:90, h:75 } (null when it can't be read). */
@@ -202,6 +204,30 @@ export const SETS = {
 export const designLink = (p, size) => (p ? designFor(p.name, size) : null);
 
 /** Carry size-specific photos over to a database row that predates them. */
+/* The first pieces still have their starter text in the database ("our Beirut workshop", "Italian linen").
+   As long as nobody has edited such a piece in the admin, the site shows the text of the catalogue above.
+   The mark is a checksum of the starter text: after any edit it no longer fits, and the edited text is shown. */
+const STARTER = {
+  "Arc Sofa": "1s302ut", "Curved Bouclé Corner I": "e9rdzl", "Curved Bouclé Corner II": "b01uof", "Deep L Corner Sofa": "1rmgj9x",
+  "Classic L Corner Sofa": "xvh97a", "Clean L Corner Sofa": "t4lftj", "Grand U-Shape Sofa": "dx0d0l", "Walnut Tower Cabinet": "17lncjc",
+  "Walnut Bench": "1hpmh3r", "Oak Slim Cabinet": "1w2m37d", "Ash Sideboard": "toqvp5", "Walnut Media Wall": "1kj5wek",
+  "Noir Media Wall": "fu70fo", "Ash Media Wall": "1vxxo52", "Oak Media Wall": "1si8808", "Walnut Double Dresser": "usxca8",
+  "Walnut Low Dresser": "eafmjf", "Walnut Mid Dresser": "eqnvmr", "Ash Wide Dresser": "1vjjecd", "Oak Grand Dresser": "ks493f",
+  "Oak Tufted Bed": "vujib2", "Oak Upholstered Bed": "1e3679o", "Oak Wide Bed": "f00vwb", "Walnut Curved Bed": "1kcllzb",
+  "Walnut Boho Bed": "1m901n3", "Walnut Platform Bed": "dvo7af", "Walnut Room Bed": "1azx25",
+};
+const markOf = (p) => {
+  const s = [p.mat, p.desc, p.dims, p.sizes.join("|"), p.colors.map((c) => c.n + c.h + c.photo).join("|")].join("~");
+  let h = 7;
+  for (let i = 0; i < s.length; i += 1) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return h.toString(36);
+};
+const withOwnWords = (p) => {
+  if (!STARTER[p.name] || STARTER[p.name] !== markOf(p)) return p;
+  const { mat, desc, dims, sizes, colors } = CATALOG.find((c) => c.name === p.name);
+  return { ...p, mat, desc, dims, sizes, colors };
+};
+
 const withBundledPhotos = (p) => {
   const extra = ADDED.find((c) => c.name === p.name);
   if (extra && extra.sizeDims) return { ...p, sizeDims: extra.sizeDims };
@@ -413,7 +439,7 @@ const remember = (key, value) => { try { localStorage.setItem(key, JSON.stringif
 const recall = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } };
 
 export function ShopProvider({ children }) {
-  const [products, setProducts] = useState(() => { const c = recall("idea.products"); return Array.isArray(c) && c.length ? withAdded(c.filter((p) => !ADDED.some((a) => a.name === p.name && a.id === p.id))) : null; }); // null = still loading
+  const [products, setProducts] = useState(() => { const c = recall("idea.products"); return Array.isArray(c) && c.length ? withAdded(c.filter((p) => !ADDED.some((a) => a.name === p.name && a.id === p.id)).map(withOwnWords)) : null; }); // null = still loading
   const [source, setSource] = useState("loading"); // loading | live | offline
   const [settings, setSettings] = useState(() => ({ ...DEFAULT_SETTINGS, ...(recall("idea.settings") || {}) }));
   const [settingsLive, setSettingsLive] = useState(false);
@@ -422,7 +448,7 @@ export function ShopProvider({ children }) {
     try {
       const { data, error } = await supabase.from("products").select("*").order("id", { ascending: true });
       if (error) throw error;
-      const list = withAdded((data || []).map(rowToProduct).map(withBundledPhotos));
+      const list = withAdded((data || []).map(rowToProduct).map(withOwnWords).map(withBundledPhotos));
       setProducts(list);
       remember("idea.products", list);
       setSource("live");
@@ -518,7 +544,7 @@ export async function sendRequest(req) {
     finish: req.finish || null,
     size: req.size || null,
     message: String(req.message || "").trim().slice(0, 4000) || null,
-    details: { ...(req.details || {}), ...(req.wood ? { wood: req.wood } : {}), ...(req.fabric ? { fabric: req.fabric } : {}) },
+    details: { ...(req.details || {}), ...(req.wood ? { wood: req.wood } : {}), ...(req.fabric ? { fabric: req.fabric } : {}), ...(getLang() === "ar" ? { language: "Arabic" } : {}) },
   };
   try {
     const { error } = await supabase.from("requests").insert(row);
@@ -531,7 +557,9 @@ export async function sendRequest(req) {
 
 /** The WhatsApp text for a request, written the way a customer would write it. */
 export function requestText(req) {
-  const lines = [];
+  const text = [];
+  // an Arabic visitor writes in Arabic; the piece is named in English too, so the workshop finds it
+  const lines = { push: (...all) => text.push(...all.map((x) => (x === req.message ? x : tr(x)))) };
   if (req.kind === "bespoke") {
     lines.push("Hello IDEA, I'd like a bespoke piece made.");
     const d = req.details || {};
@@ -542,6 +570,7 @@ export function requestText(req) {
     if (d.budget) lines.push(`Budget: ${d.budget}`);
   } else if (req.piece) {
     lines.push(`Hello IDEA, I'd like a quote for the ${req.piece}.`);
+    if (getLang() === "ar") text.push(`(${req.piece})`);
     if (req.finish) lines.push(`Finish: ${req.finish}`);
     if (req.size) lines.push(`Size: ${req.size}`);
     if (req.wood) lines.push(`Wood: ${req.wood}`);
@@ -555,6 +584,6 @@ export function requestText(req) {
   }
   if (req.message) lines.push("", req.message);
   const who = [req.name, req.area].filter(Boolean).join(", ");
-  if (who) lines.push("", `— ${who}`);
-  return lines.join("\n");
+  if (who) text.push("", `— ${who}`);
+  return text.join("\n");
 }

@@ -1,8 +1,10 @@
+/** @jsxImportSource ./i18n */
 import React, { Component, Suspense, lazy } from "react";
 import { BrowserRouter, Routes, Route, Outlet, Navigate, useLocation } from "react-router-dom";
 import { ShopProvider } from "./data";
 import { Header, Footer, WhatsAppFab, ScrollToTop, QuoteProvider } from "./site";
 import { Home, Piece, Materials, Workshop, Contact, NotFound } from "./pages";
+import { useLang } from "./i18n";
 import { Furniture, Shelf, Collections, CollectionPage, OldCollection } from "./shop";
 
 /* Someone who has the site open while a new version goes live can ask for a file that is no
@@ -59,13 +61,14 @@ function SiteLayout() {
 }
 
 export default function App() {
+  const lang = useLang(); // a new language draws every page again
   return (
     <BrowserRouter>
       <ShopProvider>
         <ScrollToTop />
         <Routes>
           <Route path="/admin" element={<Safe><Suspense fallback={<div className="login" />}><Admin /></Suspense></Safe>} />
-          <Route element={<SiteLayout />}>
+          <Route element={<SiteLayout key={lang} />}>
             <Route path="/" element={<Home />} />
             <Route path="/furniture" element={<Furniture />} />
             <Route path="/furniture/:shelf" element={<Shelf />} />

@@ -239,6 +239,7 @@ function Requests({ requests, requestsOk, reload, selectedId, select, say }) {
               {sel.phone && <><dt>Phone</dt><dd><a className="link" href={`tel:${sel.phone.replace(/[^\d+]/g, "")}`}>{sel.phone}</a></dd></>}
               {sel.email && <><dt>Email</dt><dd><a className="link" href={`mailto:${sel.email}`}>{sel.email}</a></dd></>}
               {sel.area && <><dt>Area</dt><dd>{sel.area}</dd></>}
+              {d.language && <><dt>Language</dt><dd>{d.language}</dd></>}
             </dl>
             {sel.message && <p className="notice" style={{ whiteSpace: "pre-wrap" }}>{sel.message}</p>}
             {sel.phone && (

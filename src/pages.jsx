@@ -1,5 +1,7 @@
+/** @jsxImportSource ./i18n */
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link, Navigate, useLocation, useParams } from "react-router-dom";
+import { getLang } from "./i18n";
 import { useShop, money, waLink, photoFor, parseDims, requestText, designLink, SHOW_PRICES, HOME_COLLECTIONS } from "./data";
 import { Pic, ProductCard, CardSkeletons, QuoteForm, Lightbox, WhatsAppIcon, useQuote, useTitle, useHashScroll } from "./site";
 import { FabricLibrary, FabricPicker, FabricStrip, Swatch, useFabrics, fabricName, TYPE_LABEL } from "./fabrics";
@@ -67,7 +69,7 @@ function Hero({ place, products, onQuote }) {
   const swipeStart = (e) => { const t = e.touches[0]; touch.current = [t.clientX, t.clientY]; };
   const swipeEnd = (e) => {
     if (!touch.current) return;
-    const t = e.changedTouches[0], dx = t.clientX - touch.current[0], dy = t.clientY - touch.current[1];
+    const t = e.changedTouches[0], dx = (t.clientX - touch.current[0]) * (getLang() === "ar" ? -1 : 1), dy = t.clientY - touch.current[1];
     touch.current = null;
     if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) go(at + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
   };

@@ -1,4 +1,6 @@
+/** @jsxImportSource ./i18n */
 import React, { useMemo, useState } from "react";
+import { getLang } from "./i18n";
 import { useShop, waLink } from "./data";
 import { useLayer, useQuote, CloseIcon, WhatsAppIcon } from "./site";
 
@@ -255,7 +257,7 @@ export function WoodSheet({ w, mode, onClose, onPick, initialFinish = "oil" }) {
           <p className="muted" style={{ marginTop: 8 }}>{w.line}</p>
 
           <div className="wsheet__finish">
-            <span className="option__label">Finish: <span>{f.name}</span></span>
+            <span className="option__label">{getLang() === "ar" ? "التشطيب:" : "Finish:"} <span>{f.name}</span></span>
             <div className="chips">
               {FINISHES.map((x) => (
                 <button key={x.key} type="button" className="chip chip--small" aria-pressed={finish === x.key} onClick={() => setFinish(x.key)}>{x.name}</button>

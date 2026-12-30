@@ -1,5 +1,7 @@
+/** @jsxImportSource ./i18n */
 import React, { useEffect, useRef, useState, useCallback, createContext, useContext } from "react";
 import { Link, NavLink, useLocation, useNavigationType } from "react-router-dom";
+import { tr, setLang, useLang } from "./i18n";
 import { useShop, money, waLink, photoFor, sendRequest, requestText, digits, designLink, SHOW_PRICES, COLLECTION_ROOMS } from "./data";
 
 /* --------------------------------------------------------------------- icons */
@@ -33,7 +35,7 @@ export function useHashScroll() {
 
 export function useTitle(title) {
   useEffect(() => {
-    document.title = title ? `${title} — IDEA Furniture` : "IDEA — Solid-wood furniture, made in Lebanon";
+    document.title = tr(title ? `${title} — IDEA Furniture` : "IDEA — Solid-wood furniture, made in Lebanon");
   }, [title]);
 }
 
@@ -312,6 +314,22 @@ function MobileMenu({ onClose }) {
   );
 }
 
+/** The other language, in its own words. You stay at the same place on the page. */
+function LangButton() {
+  const to = useLang() === "ar" ? "en" : "ar";
+  const flip = async () => {
+    const room = () => document.documentElement.scrollHeight - window.innerHeight || 1;
+    const at = window.scrollY / room();
+    try { await setLang(to); } catch (e) { return; } // no connection: nothing changes
+    setTimeout(() => window.scrollTo(0, at * room()), 60);
+  };
+  return (
+    <button type="button" className="lang" lang={to} onClick={flip} aria-label={to === "ar" ? "عربي، اعرض الموقع بالعربية" : "English, show the site in English"}>
+      {to === "ar" ? "عربي" : "English"}
+    </button>
+  );
+}
+
 export function Header() {
   const { pathname } = useLocation();
   const openQuote = useQuote();
@@ -357,6 +375,7 @@ export function Header() {
           </nav>
           <div className="header__right">
             <button className="btn btn--small" onClick={() => openQuote({})}>Request a quote</button>
+            <LangButton />
             <button className="menu-btn" onClick={() => setMenu(true)} aria-label="Open menu" aria-expanded={menu}><MenuIcon /></button>
           </div>
         </div>

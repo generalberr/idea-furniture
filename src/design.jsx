@@ -1,3 +1,4 @@
+/** @jsxImportSource ./i18n */
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useHashScroll, useQuote, useTitle } from "./site";
@@ -6,6 +7,7 @@ import { prepare, makeTile, render } from "./configurator-engine";
 import { useFabrics, FabricPicker, Swatch, fabricImg, fabricName, TYPE_LABEL } from "./fabrics";
 import { WOODS, FINISHES, WoodPhoto, woodName } from "./woods";
 import { PIECES, DESIGN_COLLECTIONS, pieceBySlug, oldAddress } from "./designs";
+import { getLang } from "./i18n";
 import PLACES from "./shapes/index.json"; // the photo of every piece and the part of it that is shown
 
 /* The list of pieces is in designs.js. What a piece looks like from the inside is in
@@ -87,6 +89,8 @@ function useQuickPicks(list, n = 14) {
 
 function FabricStep({ title, value, onChange, picks, allowSame, same, onSame, piece, noun = "sofa" }) {
   const [browse, setBrowse] = useState(false);
+  // a fabric from the full library takes the place of the last quick pick, so the rows stay full
+  const own = value && !picks.some((p) => p.number === value.number);
   return (
     <section className="dstep">
       <div className="dstep__head">
@@ -102,10 +106,10 @@ function FabricStep({ title, value, onChange, picks, allowSame, same, onSame, pi
       {!same && (
         <>
           <div className="dpicks" role="group" aria-label={title}>
-            {value && !picks.some((p) => p.number === value.number) && (
+            {own && (
               <button type="button" className="dpick" aria-pressed="true" title={fabricName(value)} aria-label={fabricName(value)}><Swatch f={value} w={120} /></button>
             )}
-            {picks.map((f) => (
+            {(own ? picks.slice(0, -1) : picks).map((f) => (
               <button type="button" key={f.number} className="dpick" aria-pressed={value && value.number === f.number}
                 title={`${fabricName(f)}, ${f.types.slice(0, 1).map((t) => TYPE_LABEL[t]).join("")}`} aria-label={fabricName(f)} onClick={() => onChange(f)}>
                 <Swatch f={f} w={120} />
@@ -363,7 +367,7 @@ function Designer({ p }) {
         <span aria-current="page">{p.name}</span>
       </nav>
       <header className="design__head">
-        <h1 className="h1">Design your {p.name.split(" ").map((w, i) => <React.Fragment key={w}>{i ? " " : ""}<span className="nobr">{w}</span></React.Fragment>)}</h1>
+        <h1 className="h1">{getLang() === "ar" ? `Design your ${p.name}` : <>Design your {p.name.split(" ").map((w, i) => <React.Fragment key={w}>{i ? " " : ""}<span className="nobr">{w}</span></React.Fragment>)}</>}</h1>
         <p className="lead">{p.bare ? "Choose the wood and its finish." : `Choose a fabric for the whole ${noun}, then another for any part you like${p.wood ? ", and the wood" : ""}.`} The picture changes as you go.</p>
       </header>
 

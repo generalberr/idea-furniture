@@ -1,3 +1,4 @@
+/** @jsxImportSource ./i18n */
 import React, { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useShop, waLink } from "./data";
 import { useLayer, useQuote, CloseIcon, WhatsAppIcon } from "./site";

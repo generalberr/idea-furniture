@@ -1,3 +1,4 @@
+/** @jsxImportSource ./i18n */
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
 import { useShop, ROOMS, SETS, COLLECTION_ROOMS, LOOKS, waLink, requestText } from "./data";
@@ -77,7 +78,9 @@ function ShopNav({ room, type }) {
   useEffect(() => {
     document.querySelectorAll(".shopnav .tabs").forEach((row) => {
       const on = row.querySelector('[aria-current="page"]');
-      if (on) row.scrollLeft = Math.max(0, on.offsetLeft - 60);
+      if (!on) return;
+      const a = on.getBoundingClientRect(), b = row.getBoundingClientRect();
+      row.scrollLeft += document.documentElement.dir === "rtl" ? a.right - b.right + 60 : a.left - b.left - 60;
     });
   }, [room, type]);
   return (

@@ -8,6 +8,7 @@ import { useFabrics, FabricPicker, Swatch, fabricImg, fabricName, TYPE_LABEL } f
 import { WOODS, FINISHES, WoodPhoto, woodName } from "./woods";
 import { PIECES, DESIGN_COLLECTIONS, pieceBySlug, oldAddress } from "./designs";
 import { getLang } from "./i18n";
+import { again, gaveUpOn, patient } from "./patient";
 import PLACES from "./shapes/index.json"; // the photo of every piece and the part of it that is shown
 
 /* The list of pieces is in designs.js. What a piece looks like from the inside is in
@@ -21,26 +22,48 @@ import PLACES from "./shapes/index.json"; // the photo of every piece and the pa
 const images = new Map();
 function loadImage(src) {
   if (!images.has(src)) {
-    images.set(src, new Promise((resolve, reject) => {
+    const p = patient((n) => new Promise((resolve, reject) => {
       const i = new Image();
-      i.crossOrigin = "anonymous";
+      if (!src.startsWith("/")) i.crossOrigin = "anonymous"; // the site's own photos don't need it, and then share the download with the <img> on the page
       i.decoding = "async";
       i.onload = () => resolve(i);
-      i.onerror = () => { images.delete(src); reject(new Error(src)); };
-      i.src = src;
+      i.onerror = () => reject(new Error(src));
+      i.src = again(src, n);
     }));
+    images.set(src, p);
+    p.catch(() => { images.delete(src); gaveUpOn(src); });
   }
   return images.get(src);
 }
 
-// draw above the photo's own size on big screens, so the weave stays sharp
-const SCALE = typeof window !== "undefined" && window.innerWidth > 1000 ? 1.5 : 1;
+/* Many office computers run a website's code without its usual speed-up (Edge calls it "enhanced security"),
+   which makes drawing a sofa six times slower. A short sum shows which kind of computer this is. */
+const slowly = () => {
+  const sum = () => {
+    const t = performance.now();
+    let s = 7;
+    for (let i = 0; i < 7e5; i += 1) s = (s * 31 + i) | 0;
+    return s === 0.5 ? 0 : performance.now() - t; // s is used, so the sum is really done
+  };
+  return sum() > 9 && sum() > 9 && sum() > 9; // three times, because a page that has just opened can be busy for a moment
+};
+// draw above the photo's own size on big screens, so the weave stays sharp; on a slow computer below it, so it's there in time
+const SCALE = slowly() ? 0.75 : window.innerWidth > 1000 ? 1.5 : 1;
 
 // a prepared piece takes a lot of memory, so phones only keep the last two
 const KEEP = SCALE > 1 ? 4 : 2;
 const preps = new Map();
 /** A piece's outlines are loaded with its photo, when it is opened. */
-const getShape = (slug) => import(`./shapes/${slug}.json`).then((m) => m.default || m);
+const shapes = new Map();
+function getShape(slug) {
+  if (!shapes.has(slug)) {
+    const url = new URL(`./shapes/${slug}.json`, import.meta.url).href;
+    const p = patient((n) => fetch(again(url, n)).then((r) => { if (!r.ok) throw new Error(url); return r.json(); }));
+    shapes.set(slug, p);
+    p.catch(() => { shapes.delete(slug); gaveUpOn(url); });
+  }
+  return shapes.get(slug);
+}
 function getPrep(v) {
   const had = preps.get(v.light);
   const p = had || Promise.all([loadImage(v.light), loadImage(v.matte || v.dark), v.shade ? loadImage(v.shade) : null]).then(([l, d, form]) => prepare(l, d, v, SCALE, form));
@@ -258,6 +281,10 @@ function Designer({ p }) {
   const [prep, setPrep] = useState(null);
   const [busy, setBusy] = useState(true);
   const [failed, setFailed] = useState(false);
+  const [drawn, setDrawn] = useState(false); // until then a ready-made picture of the piece in its opening fabrics is shown
+  const [noStart, setNoStart] = useState(!place.start);
+  const [round, setRound] = useState(0); // "Try again"
+  const [long, setLong] = useState(false);
   const shown = useRef(null);
   const full = useRef(null);
 
@@ -265,9 +292,15 @@ function Designer({ p }) {
   useEffect(() => {
     let alive = true;
     setPrep(null); setBusy(true); setFailed(false);
-    getShape(slug).then((s) => getPrep(s).then((q) => { if (alive) { setV(s); setPrep(q); } })).catch(() => alive && setFailed(true));
+    loadImage(place.light).catch(() => {}); loadImage(place.matte).catch(() => {}); // together with the outlines, not after them
+    getShape(slug).then((s) => getPrep(s).then((q) => { if (alive) { setV(s); setPrep(q); } })).catch(() => { if (alive) { setBusy(false); setFailed(true); } });
     return () => { alive = false; };
-  }, [slug]);
+  }, [slug, place, round]);
+  useEffect(() => {
+    if (!busy) { setLong(false); return undefined; }
+    const t = setTimeout(() => setLong(true), 2500);
+    return () => clearTimeout(t);
+  }, [busy]);
 
   const f = FINISHES.find((x) => x.key === finish) || FINISHES[0];
   const partKey = p.parts.map(([k]) => `${k}:${partFabric[k] ? partFabric[k].number : "-"}`).join("|");
@@ -277,7 +310,7 @@ function Designer({ p }) {
   useEffect(() => {
     if (!prep || !v || waiting) return undefined;
     let alive = true;
-    setBusy(true);
+    setBusy(true); setFailed(false);
     const keys = p.parts.map(([k]) => k);
     const asShot = v.matte && wood.key === asPhotographed(p).key;
     Promise.all([
@@ -304,10 +337,10 @@ function Designer({ p }) {
         if (turned) { x.translate(c.width, 0); x.scale(-1, 1); }
         x.drawImage(c, 0, 0);
       }
-      setBusy(false);
+      setBusy(false); setDrawn(true);
     }).catch(() => { if (alive) { setBusy(false); setFailed(true); } });
     return () => { alive = false; };
-  }, [prep, v, body, partKey, wood, f, turned, waiting]); // eslint-disable-line
+  }, [prep, v, body, partKey, wood, f, turned, waiting, round]); // eslint-disable-line
 
   const base = p.base || noun; // what the first fabric covers
   const Base = base.replace(/^./, (c) => c.toUpperCase());
@@ -325,14 +358,14 @@ function Designer({ p }) {
   const done = family.filter((x) => kept[x.slug] && !kept[x.slug].along);
 
   const quote = (all) => {
-    let photo;
-    try {
+    let photo = noStart ? place.light : place.start;
+    if (drawn) try {
       const c = shown.current;
       const small = document.createElement("canvas");
       small.width = 1200; small.height = Math.round((1200 * c.height) / c.width);
       small.getContext("2d").drawImage(c, 0, 0, small.width, small.height);
       photo = small.toDataURL("image/jpeg", 0.85);
-    } catch (e) { photo = place.light; }
+    } catch (e) { /* the ready-made picture will do */ }
     if (!all) {
       openQuote({ piece: `${p.name}, own design`, size: [size || p.size, way].filter(Boolean).join(", ") || undefined, fabric: fabricLine || undefined, wood: woodLine || undefined, photo });
       return;
@@ -374,9 +407,11 @@ function Designer({ p }) {
       <div className="design__grid">
         <div className="design__stage">
           <div className={`design__pic${busy ? " is-busy" : ""}`} style={{ aspectRatio: `${view.w} / ${view.h}` }}>
-            {(!prep || waiting) && !failed && <img src={place.light} alt="" style={{ position: "absolute", maxWidth: "none", transform: turned ? "scaleX(-1)" : "none", height: "auto", width: `${(1536 / view.w) * 100}%`, left: `${((turned ? view.x + view.w - 1536 : -view.x) / view.w) * 100}%`, top: `${(-view.y / view.h) * 100}%` }} />}
-            <canvas ref={shown} role="img" aria-label={`${p.name}: ${[way, fabricLine, woodLine].filter(Boolean).join(", ")}`} hidden={!prep || waiting} />
-            {failed && <p className="design__fail">The preview couldn't load. You can still choose and send your design below.</p>}
+            {!drawn && !noStart && <img src={place.start} alt="" className="design__start" style={turned ? { transform: "scaleX(-1)" } : undefined} onError={() => setNoStart(true)} />}
+            {!drawn && noStart && <img src={place.light} alt="" style={{ position: "absolute", maxWidth: "none", transform: turned ? "scaleX(-1)" : "none", height: "auto", width: `${(1536 / view.w) * 100}%`, left: `${((turned ? view.x + view.w - 1536 : -view.x) / view.w) * 100}%`, top: `${(-view.y / view.h) * 100}%` }} />}
+            <canvas ref={shown} role="img" aria-label={`${p.name}: ${[way, fabricLine, woodLine].filter(Boolean).join(", ")}`} hidden={!drawn} />
+            {long && <p className="design__wait" role="status">Getting the picture ready…</p>}
+            {failed && <p className="design__fail" role="alert">The live picture didn't load, so your choices don't show in it. You can still send your design. <button type="button" className="link" onClick={() => { setFailed(false); setRound((n) => n + 1); }}>Try again</button></p>}
           </div>
           <dl className="design__sum">
             {!p.bare && <div><dt>{Base}</dt><dd>{body ? fabricName(body) : "Plain ivory, as shown"}</dd></div>}
@@ -442,7 +477,7 @@ function Designer({ p }) {
           <div className="design__cta">
             <button className="btn btn--block" onClick={() => quote(false)}>Request a quote for this design</button>
             {done.length > 1 && <button className="btn btn--ghost btn--block" onClick={() => quote(true)}>Quote for {done.length === 2 ? "both" : `all ${done.length}`} {collection.slug === "corners" ? "" : `${collection.name} `}pieces you designed</button>}
-            {prep && !failed && <button className="btn btn--ghost btn--block" onClick={save}>Save the picture</button>}
+            {drawn && !failed && <button className="btn btn--ghost btn--block" onClick={save}>Save the picture</button>}
             {status === "error" && <p className="small muted">The fabric library is offline right now; you can still send your design.</p>}
           </div>
         </div>

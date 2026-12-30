@@ -39,25 +39,33 @@ function percentile(values, p) {
   return s[Math.min(s.length - 1, Math.floor(s.length * p))];
 }
 
-/** Box blur. */
+/** Box blur. Written out in full (no helper calls inside the loops, columns done row by row): it is most of the work on a slow computer. */
 function blur(src, w, h, r, passes = 2, ry = r) {
   let a = src;
   const k = 1 / (2 * r + 1);
   const ky = 1 / (2 * ry + 1);
-  const at = (i, n) => (i < 0 ? 0 : i >= n ? n - 1 : i);
   for (let pass = 0; pass < passes; pass += 1) {
     const t = new Float32Array(w * h);
     for (let y = 0; y < h; y += 1) {
-      const o = y * w;
+      const o = y * w; const end = o + w - 1;
       let s = 0;
-      for (let x = -r; x <= r; x += 1) s += a[o + at(x, w)];
-      for (let x = 0; x < w; x += 1) { t[o + x] = s * k; s += a[o + at(x + r + 1, w)] - a[o + at(x - r, w)]; }
+      for (let x = -r; x <= r; x += 1) s += a[x < 0 ? o : x >= w ? end : o + x];
+      for (let i = o, on = o + r + 1, off = o - r; i <= end; i += 1, on += 1, off += 1) {
+        t[i] = s * k;
+        s += a[on > end ? end : on] - a[off < o ? o : off];
+      }
     }
     const b = new Float32Array(w * h);
-    for (let x = 0; x < w; x += 1) {
-      let s = 0;
-      for (let y = -ry; y <= ry; y += 1) s += t[at(y, h) * w + x];
-      for (let y = 0; y < h; y += 1) { b[y * w + x] = s * ky; s += t[at(y + ry + 1, h) * w + x] - t[at(y - ry, h) * w + x]; }
+    const S = new Float64Array(w);
+    for (let y = -ry; y <= ry; y += 1) {
+      const o = (y < 0 ? 0 : y >= h ? h - 1 : y) * w;
+      for (let x = 0; x < w; x += 1) S[x] += t[o + x];
+    }
+    for (let y = 0; y < h; y += 1) {
+      const o = y * w;
+      const on = (y + ry + 1 >= h ? h - 1 : y + ry + 1) * w;
+      const off = (y - ry < 0 ? 0 : y - ry) * w;
+      for (let x = 0; x < w; x += 1) { const v = S[x]; b[o + x] = v * ky; S[x] = v + (t[on + x] - t[off + x]); }
     }
     a = b;
   }
@@ -84,19 +92,30 @@ function calm(src, w, h, r, eps) {
 function distance(seed, w, h) {
   const d = new Float32Array(w * h).fill(1e6);
   const D = 1.4142;
+  const X = w - 1;
   for (let i = 0; i < d.length; i += 1) if (seed[i]) d[i] = 0;
-  for (let y = 0; y < h; y += 1) for (let x = 0; x < w; x += 1) {
-    const i = y * w + x;
+  for (let y = 0, i = 0; y < h; y += 1) for (let x = 0; x < w; x += 1, i += 1) {
     let v = d[i];
-    if (x) v = Math.min(v, d[i - 1] + 1);
-    if (y) { v = Math.min(v, d[i - w] + 1); if (x) v = Math.min(v, d[i - w - 1] + D); if (x < w - 1) v = Math.min(v, d[i - w + 1] + D); }
+    if (v === 0) continue;
+    let q;
+    if (x) { q = d[i - 1] + 1; if (q < v) v = q; }
+    if (y) {
+      q = d[i - w] + 1; if (q < v) v = q;
+      if (x) { q = d[i - w - 1] + D; if (q < v) v = q; }
+      if (x < X) { q = d[i - w + 1] + D; if (q < v) v = q; }
+    }
     d[i] = v;
   }
-  for (let y = h - 1; y >= 0; y -= 1) for (let x = w - 1; x >= 0; x -= 1) {
-    const i = y * w + x;
+  for (let y = h - 1, i = w * h - 1; y >= 0; y -= 1) for (let x = X; x >= 0; x -= 1, i -= 1) {
     let v = d[i];
-    if (x < w - 1) v = Math.min(v, d[i + 1] + 1);
-    if (y < h - 1) { v = Math.min(v, d[i + w] + 1); if (x) v = Math.min(v, d[i + w - 1] + D); if (x < w - 1) v = Math.min(v, d[i + w + 1] + D); }
+    if (v === 0) continue;
+    let q;
+    if (x < X) { q = d[i + 1] + 1; if (q < v) v = q; }
+    if (y < h - 1) {
+      q = d[i + w] + 1; if (q < v) v = q;
+      if (x) { q = d[i + w - 1] + D; if (q < v) v = q; }
+      if (x < X) { q = d[i + w + 1] + D; if (q < v) v = q; }
+    }
     d[i] = v;
   }
   return d;

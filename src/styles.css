@@ -609,6 +609,8 @@ button.dbase { width: 100%; padding: 0; text-align: start; }
 .design__pic::after { content: ""; position: absolute; inset-inline-end: 14px; top: 14px; width: 18px; height: 18px; border: 2px solid rgba(26, 23, 20, .25); border-top-color: var(--ink); border-radius: 50%; opacity: 0; transition: opacity .2s; animation: spin .8s linear infinite; }
 .design__pic.is-busy::after { opacity: 1; }
 @keyframes spin { to { transform: rotate(360deg); } }
+.design__start { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.design__wait { position: absolute; top: 12px; inset-inline-end: 42px; font-size: 0.85rem; line-height: 22px; color: var(--ink-2); }
 .design__fail { position: absolute; inset: auto 16px 16px; background: var(--white); padding: 10px 14px; font-size: 0.9rem; }
 .design__sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
 .design__sum dt { font-size: 0.8rem; color: var(--ink-2); }

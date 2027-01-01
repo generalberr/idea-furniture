@@ -155,6 +155,7 @@ export const WOODS = [
   ...w,
   page: w.page || `https://commons.wikimedia.org/wiki/File:${w.path.split("/").pop()}`,
   small: img(w.path, 500),
+  sharp: img(w.path, 960), // for screens with fine dots
   large: img(w.path, 1280),
 }));
 
@@ -192,7 +193,7 @@ export function WoodPhoto({ w, finish, large, className = "" }) {
           <img src={src} alt="" hidden onLoad={() => setOk(true)} />
         </span>
       ) : (
-        <img className="wph__img" src={src} alt="" loading="lazy" decoding="async" style={{ filter }}
+        <img className="wph__img" src={src} srcSet={large ? undefined : `${w.small} 1x, ${w.sharp} 2x`} alt="" loading="lazy" decoding="async" style={{ filter }}
           onLoad={() => setOk(true)} ref={(el) => { if (el && el.complete && el.naturalWidth && !ok) setOk(true); }} />
       )}
       {f.veil && <span className="wph__veil" style={{ background: f.veil }} />}

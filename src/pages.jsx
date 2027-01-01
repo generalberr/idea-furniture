@@ -19,13 +19,15 @@ const usePlace = () => {
 
 /* ====================================================================== Home */
 
-/** The opening photos, in the order they roll past: a wide one for computers, an upright one for phones, and the piece each shows. */
+/** The opening photos, in the order they roll past: a wide one for computers, an upright one for phones, and the piece each shows.
+    Each is there in several widths (/hero-salon-1920.jpg, …), and the browser takes the one that fits the screen, up to 4K. */
+const widths = (name, ...w) => w.map((x) => `/hero-${name}-${x}.jpg ${x}w`).join(", ");
 const COVERS = [
-  { wide: "/cover-salon.jpg", tall: "/cover-salon-tall.jpg", piece: "Garnet Sofa", tallY: "92%",
+  { name: "salon", piece: "Garnet Sofa", tallY: "92%",
     alt: "A curved bouclé sofa and three marble and walnut coffee tables in front of a marble fireplace with an old gilded mirror" },
-  { wide: "/cover-linen.jpg", tall: "/cover-linen-tall.jpg", piece: "Arc Sofa", tallY: "94%",
+  { name: "linen", piece: "Arc Sofa", tallY: "94%",
     alt: "An ivory linen sofa on a walnut base and an oval walnut coffee table under a large abstract painting" },
-  { wide: "/cover-table.jpg", tall: "/cover-table-tall.jpg", piece: "Garnet Dining Table", tallY: "96%",
+  { name: "table", piece: "Garnet Dining Table", tallY: "96%",
     alt: "An oval walnut dining table with six wine-red velvet armchairs in front of a slatted walnut sideboard" },
 ];
 const COVER_SECONDS = 6;
@@ -79,10 +81,10 @@ function Hero({ place, products, onQuote }) {
     <section className="hero" ref={box} onTouchStart={swipeStart} onTouchEnd={swipeEnd} onTouchCancel={() => { touch.current = null; }}>
       <div className="hero__stage" style={{ "--dir": dir }}>
         {COVERS.map((c, i) => (i === 0 || more) && (
-          <div key={c.wide} className={`hero__slide${i === at ? " is-on" : ""}${from !== null && i === at ? " is-in" : ""}${i === from ? " is-out" : ""}`} style={c.tallY && { "--y": c.tallY }} aria-hidden={i !== at}>
+          <div key={c.name} className={`hero__slide${i === at ? " is-on" : ""}${from !== null && i === at ? " is-in" : ""}${i === from ? " is-out" : ""}`} style={c.tallY && { "--y": c.tallY }} aria-hidden={i !== at}>
             <picture>
-              <source media="(max-width: 860px) and (orientation: portrait)" srcSet={c.tall} />
-              <img className="hero__img" src={c.wide} alt={c.alt} draggable={false} {...(i === 0 ? { fetchpriority: "high", onLoad: firstIn } : {})} />
+              <source media="(max-width: 860px) and (orientation: portrait)" srcSet={widths(`${c.name}-tall`, 1080, 1600)} sizes="100vw" />
+              <img className="hero__img" src={`/hero-${c.name}-1920.jpg`} srcSet={widths(c.name, 1920, 2880, 3840)} sizes="100vw" alt={c.alt} draggable={false} {...(i === 0 ? { fetchpriority: "high", onLoad: firstIn } : {})} />
             </picture>
           </div>
         ))}
@@ -537,7 +539,7 @@ export function Workshop() {
         </header>
       </div>
       <div className="banner">
-        <img src="/curve-home-sofa.jpg" alt="The Curve sofa and coffee table, with their frames in solid walnut" loading="lazy" />
+        <img src="/curve-home-sofa.jpg" srcSet="/curve-home-sofa.jpg 1536w, /curve-home-sofa-4k.jpg 3840w" sizes="100vw" alt="The Curve sofa and coffee table, with their frames in solid walnut" loading="lazy" />
       </div>
 
       <section className="section">

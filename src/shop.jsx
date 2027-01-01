@@ -42,10 +42,10 @@ export function CollectionCards({ room, look, skip, only, big, as: H = "h2" }) {
   const many = big && shown.length > 6 ? ` ccards--many${["", " ccards--lead", " ccards--duo"][shown.length % 3]}` : "";
   return (
     <ul className={`ccards ccards--${shown.length}${big ? " ccards--big" : ""}${many}`}>
-      {shown.map((c) => (
+      {shown.map((c, i) => (
         <li key={c.slug}>
           <Link className="ccard" to={`/collections/${c.slug}`}>
-            <Pic src={c.photo} alt="" />
+            <Pic src={c.photo} alt="" sizes={big && i === 0 && / ccards--lead/.test(many) ? "88vw" : undefined} />
             <H className="h3">{c.name}</H>
             <span>{c.line}</span>
           </Link>

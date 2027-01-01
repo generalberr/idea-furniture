@@ -20,8 +20,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://iqqdoswqrqqykskidakv.supabase.co" crossorigin />
-    <link rel="preload" as="image" href="%PUBLIC_URL%/cover-salon.jpg" media="(min-width: 861px), (orientation: landscape)" />
-    <link rel="preload" as="image" href="%PUBLIC_URL%/cover-salon-tall.jpg" media="(max-width: 860px) and (orientation: portrait)" />
+    <script>
+      // the cover starts loading straight away, but only on the page that shows it
+      if (location.pathname === "/") [["", [1920, 2880, 3840], "(min-width: 861px), (orientation: landscape)"], ["-tall", [1080, 1600], "(max-width: 860px) and (orientation: portrait)"]].forEach(function (c) {
+        var l = document.createElement("link"), f = function (w) { return "%PUBLIC_URL%/hero-salon" + c[0] + "-" + w + ".jpg"; };
+        l.rel = "preload"; l.as = "image"; l.media = c[2]; l.setAttribute("imagesizes", "100vw");
+        l.setAttribute("imagesrcset", c[1].map(function (w) { return f(w) + " " + w + "w"; }).join(", "));
+        document.head.appendChild(l);
+      });
+    </script>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
     <style>html{background:#F4F1ED}</style>
   </head>

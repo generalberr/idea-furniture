@@ -71,6 +71,9 @@ export function useLayer(onClose) {
 
 /* ------------------------------------------------------------------- picture */
 
+/** Photos that are also there in 4K, for the places where they fill (nearly) the whole screen: give <Pic> its `sizes` there. */
+const BIG = { "/regal-home.jpg": "/regal-home-4k.jpg" };
+
 export function Pic({ src, alt = "", eager = false, className = "", sizes, children }) {
   const [state, setState] = useState("loading");
   useEffect(() => setState("loading"), [src]);
@@ -81,7 +84,7 @@ export function Pic({ src, alt = "", eager = false, className = "", sizes, child
     <span className={`pic ${className}`}>
       {children}
       <img
-        src={src} alt={alt} sizes={sizes}
+        src={src} alt={alt} {...(sizes && BIG[src] ? { srcSet: `${src} 1536w, ${BIG[src]} 3840w`, sizes } : {})}
         loading={eager ? "eager" : "lazy"} decoding="async"
         className={state === "in" ? "is-in" : ""}
         ref={(el) => { if (el && el.complete && el.naturalWidth && state === "loading") setState("in"); }}
